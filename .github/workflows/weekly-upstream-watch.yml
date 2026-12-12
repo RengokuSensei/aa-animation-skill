@@ -1,0 +1,39 @@
+name: Weekly Upstream Animation Repo Watch
+
+on:
+  schedule:
+    - cron: '0 4 * * 1'   # Every Monday 04:00 UTC (09:30 AM IST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout skill repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check watched upstream animation repositories
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/check_upstream_repos.py --write-state --md-report UPSTREAM_WATCH_REPORT.md
+
+      - name: Commit updated upstream state and weekly digest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add references/upstream_state.json UPSTREAM_WATCH_REPORT.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(upstream): weekly check across watched animation repos"
+            git push
+          else
+            echo "No upstream changes this week."
+          fi

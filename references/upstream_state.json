@@ -1,0 +1,283 @@
+{
+  "last_checked": "2026-12-12T04:51:56Z",
+  "repos": {
+    "iart-ai/motion-skills": {
+      "head_sha": "eaa73411fc",
+      "head_date": "2026-12-09T00:18:38Z",
+      "head_message": "docs(readme): expand All 19 packs table and restore TikTok/YouTube in intro (#15)",
+      "recent": [
+        {
+          "sha": "eaa73411fc",
+          "date": "2026-12-09T00:18:38Z",
+          "message": "docs(readme): expand All 19 packs table and restore TikTok/YouTube in intro (#15)"
+        },
+        {
+          "sha": "18940c52ec",
+          "date": "2026-12-08T16:46:48Z",
+          "message": "docs(readme): add npx iart-motion local studio entry (#14)"
+        },
+        {
+          "sha": "5551ec2e97",
+          "date": "2026-12-08T16:16:13Z",
+          "message": "fix(iart): publish as iart-motion (npm rejects \"iart\" as too similar to tar/yarn/vary) (#13)"
+        }
+      ]
+    },
+    "syklayou-glitch/video-shotcraft": {
+      "head_sha": "2b87b812ad",
+      "head_date": "2026-08-26T05:32:43Z",
+      "head_message": "feat: release video-shotcraft open-source toolkit baseline",
+      "recent": [
+        {
+          "sha": "2b87b812ad",
+          "date": "2026-08-26T05:32:43Z",
+          "message": "feat: release video-shotcraft open-source toolkit baseline"
+        }
+      ]
+    },
+    "Remocn/remocn": {
+      "head_sha": "dcb684f238",
+      "head_date": "2026-12-06T17:56:17Z",
+      "head_message": "Merge pull request #411 from Remocn/claude/geo-task-204-mxaelrdh",
+      "recent": [
+        {
+          "sha": "dcb684f238",
+          "date": "2026-12-06T17:56:17Z",
+          "message": "Merge pull request #411 from Remocn/claude/geo-task-204-mxaelrdh"
+        },
+        {
+          "sha": "d97b556820",
+          "date": "2026-12-05T12:47:08Z",
+          "message": "docs(captions): make caption-stamp and caption-underline findable by how they look"
+        },
+        {
+          "sha": "a19879d3f9",
+          "date": "2026-12-04T17:36:08Z",
+          "message": "Merge pull request #410 from Remocn/feat/remotion-sponsor"
+        }
+      ]
+    },
+    "heygen-com/hyperframes": {
+      "head_sha": "4bad3c687b",
+      "head_date": "2026-12-12T03:28:37Z",
+      "head_message": "perf(ci): speed up Producer bun tests and balance integration shards (#10045)",
+      "recent": [
+        {
+          "sha": "4bad3c687b",
+          "date": "2026-12-12T03:28:37Z",
+          "message": "perf(ci): speed up Producer bun tests and balance integration shards (#10045)"
+        },
+        {
+          "sha": "8de37e7a0f",
+          "date": "2026-12-12T01:53:51Z",
+          "message": "fix(studio-server): a project's codec cache keeps only its own files, by relative paths (#10035)"
+        },
+        {
+          "sha": "a0cec0c965",
+          "date": "2026-12-12T01:23:45Z",
+          "message": "perf(ci): extract packed tarballs once and parse each JS file once in verify-packed-manifests (#10040)"
+        }
+      ]
+    },
+    "awesomeguy2323/keep-warm": {
+      "head_sha": "9d7b3b0cae",
+      "head_date": "2026-11-30T19:27:04Z",
+      "head_message": "Keep Warm: a 20-second animated short generated entirely by code",
+      "recent": [
+        {
+          "sha": "9d7b3b0cae",
+          "date": "2026-11-30T19:27:04Z",
+          "message": "Keep Warm: a 20-second animated short generated entirely by code"
+        }
+      ]
+    },
+    "mrdoob/three.js": {
+      "head_sha": "540bf9f0ec",
+      "head_date": "2026-12-11T22:36:23Z",
+      "head_message": "MeshletDrawingPipeline: Support reversedDepthBuffer (#35897)",
+      "recent": [
+        {
+          "sha": "540bf9f0ec",
+          "date": "2026-12-11T22:36:23Z",
+          "message": "MeshletDrawingPipeline: Support reversedDepthBuffer (#35897)"
+        },
+        {
+          "sha": "19185f4fe8",
+          "date": "2026-12-11T21:34:52Z",
+          "message": "Update bot.yml"
+        },
+        {
+          "sha": "9acefd93da",
+          "date": "2026-12-11T18:56:43Z",
+          "message": "TSL: Generate unused function calls as statements (#35933)"
+        }
+      ]
+    },
+    "ManimCommunity/manim": {
+      "head_sha": "637c86fd63",
+      "head_date": "2026-11-30T10:10:34Z",
+      "head_message": "Fix a hex parameter name and drop a stale kwargs entry (#5187)",
+      "recent": [
+        {
+          "sha": "637c86fd63",
+          "date": "2026-11-30T10:10:34Z",
+          "message": "Fix a hex parameter name and drop a stale kwargs entry (#5187)"
+        },
+        {
+          "sha": "8c258a0082",
+          "date": "2026-11-26T12:56:53Z",
+          "message": "Import `itertools` always as `it`"
+        },
+        {
+          "sha": "18320e2f0f",
+          "date": "2026-11-25T19:37:37Z",
+          "message": "refactor: use attribute access for the global config in manim/mobject/graphing (#5181)"
+        }
+      ]
+    },
+    "motion-canvas/motion-canvas": {
+      "head_sha": "7b91435c30",
+      "head_date": "2026-07-02T20:01:32Z",
+      "head_message": "refactor(docs): update domain (#1231)",
+      "recent": [
+        {
+          "sha": "7b91435c30",
+          "date": "2026-07-02T20:01:32Z",
+          "message": "refactor(docs): update domain (#1231)"
+        },
+        {
+          "sha": "00639cd4cc",
+          "date": "2025-02-16T11:03:57Z",
+          "message": "feat(ui): bring back audio offset editing (#1166)"
+        },
+        {
+          "sha": "7bed8ccbad",
+          "date": "2025-02-16T10:27:48Z",
+          "message": "fix(ui): handle multiple shortcut registrations (#1165)"
+        }
+      ]
+    },
+    "AmadeusBio-ai/Molecular_Animation": {
+      "head_sha": "14bf9e4902",
+      "head_date": "2026-10-24T20:42:25Z",
+      "head_message": "Guard against stale Blender API habits: probe, lint and build notes",
+      "recent": [
+        {
+          "sha": "14bf9e4902",
+          "date": "2026-10-24T20:42:25Z",
+          "message": "Guard against stale Blender API habits: probe, lint and build notes"
+        },
+        {
+          "sha": "bbb1341956",
+          "date": "2026-10-22T10:40:33Z",
+          "message": "README FAQ: how to load an AlphaFold model, and tag it as predicted"
+        },
+        {
+          "sha": "597f943eb8",
+          "date": "2026-10-22T10:38:13Z",
+          "message": "Discoverability: README FAQ and comparison, CITATION.cff, llms.txt, social preview"
+        }
+      ]
+    },
+    "Vincentwei1021/anything2explainer": {
+      "head_sha": "0c118b3ca2",
+      "head_date": "2026-12-09T09:14:46Z",
+      "head_message": "Merge pull request #43 from Vincentwei1021/codex/wechat-group-9-20261209",
+      "recent": [
+        {
+          "sha": "0c118b3ca2",
+          "date": "2026-12-09T09:14:46Z",
+          "message": "Merge pull request #43 from Vincentwei1021/codex/wechat-group-9-20261209"
+        },
+        {
+          "sha": "a5979b7a48",
+          "date": "2026-12-09T08:26:32Z",
+          "message": "Update WeChat community to group 9"
+        },
+        {
+          "sha": "b6f1cae370",
+          "date": "2026-12-09T08:22:08Z",
+          "message": "Merge pull request #42 from Vincentwei1021/codex/harden-short-chapter-labels"
+        }
+      ]
+    },
+    "Daniel-Goatman/MotionExplainer": {
+      "head_sha": "4f6bed858d",
+      "head_date": "2026-10-27T10:34:25Z",
+      "head_message": "Initial MotionExplainer workspace",
+      "recent": [
+        {
+          "sha": "4f6bed858d",
+          "date": "2026-10-27T10:34:25Z",
+          "message": "Initial MotionExplainer workspace"
+        }
+      ]
+    },
+    "RobLe3/cc-blender-skill": {
+      "head_sha": "a2634b588e",
+      "head_date": "2026-10-12T15:38:45Z",
+      "head_message": "Merge pull request #3 from RobLe3/feat/dual-mcp-unreal-export",
+      "recent": [
+        {
+          "sha": "a2634b588e",
+          "date": "2026-10-12T15:38:45Z",
+          "message": "Merge pull request #3 from RobLe3/feat/dual-mcp-unreal-export"
+        },
+        {
+          "sha": "8bb177456e",
+          "date": "2026-10-12T15:38:22Z",
+          "message": "release: publish v1.4.0 status"
+        },
+        {
+          "sha": "6298ba1323",
+          "date": "2026-10-12T15:36:15Z",
+          "message": "docs: invite v1.4.0 validation feedback"
+        }
+      ]
+    },
+    "OpenSpace/OpenSpace": {
+      "head_sha": "af3e86a80d",
+      "head_date": "2026-12-11T14:14:15Z",
+      "head_message": "Include Intel Arc into the image testing",
+      "recent": [
+        {
+          "sha": "af3e86a80d",
+          "date": "2026-12-11T14:14:15Z",
+          "message": "Include Intel Arc into the image testing"
+        },
+        {
+          "sha": "71b2bc7dce",
+          "date": "2026-12-11T13:18:56Z",
+          "message": "Add empty function parameters to lambdas"
+        },
+        {
+          "sha": "e7c72ceb1d",
+          "date": "2026-12-11T08:48:07Z",
+          "message": "Cull globe tiles correctly (#4416)"
+        }
+      ]
+    },
+    "yt-project/yt": {
+      "head_sha": "69531117b4",
+      "head_date": "2026-12-10T14:55:00Z",
+      "head_message": "Compare just the unit name if we can",
+      "recent": [
+        {
+          "sha": "69531117b4",
+          "date": "2026-12-10T14:55:00Z",
+          "message": "Compare just the unit name if we can"
+        },
+        {
+          "sha": "f838de967f",
+          "date": "2026-12-10T23:02:48Z",
+          "message": "Merge pull request #5583 from matthewturk/nose-migration/sample-registry"
+        },
+        {
+          "sha": "444f18c345",
+          "date": "2026-12-10T20:26:46Z",
+          "message": "Merge pull request #5656 from chrishavlin/cholla-answer-test-fix"
+        }
+      ]
+    }
+  }
+}

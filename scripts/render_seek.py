@@ -1,0 +1,340 @@
+#!/usr/bin/env python3
+"""Deterministic Playwright + FFmpeg renderer for HTML/Canvas/Three.js scenes.
+
+Works out-of-the-box with Python Playwright + SwiftShader/EGL WebGL.
+Supports parallel multi-worker chunk rendering (--workers 4) for fast 1080p export.
+
+Page contract:
+  window.seek(t_seconds, skipRaf)  # async or sync pure render function of time t
+  window.FPS                       # frame rate (default 30)
+  window.DUR                       # duration in seconds
+  window.READY                     # true when fonts/images/shaders finished loading
+  window.LAYOUT                    # optional layout boxes [{id, kind, x, y, w, h}]
+
+Usage:
+  render_seek.py scene.html --stills 1.5,8.0,15.0 --out-dir out/stills
+  render_seek.py scene.html --sheet out/contact.png --every 2.0
+  render_seek.py scene.html --layout-check
+  render_seek.py scene.html --render out/clip.mp4 [--audio audio.mp3] [--draft] [--workers 4]
+"""
+import argparse
+import functools
+import http.server
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, format, *args):
+        pass
+
+
+def start_local_server(root_dir: Path):
+    handler = functools.partial(QuietHandler, directory=str(root_dir))
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    port = srv.server_address[1]
+    t = threading.Thread(target=srv.serve_forever, daemon=True)
+    t.start()
+    return srv, port
+
+
+def launch_browser(p, use_gpu: bool = True):
+    env = os.environ.copy()
+    has_nvidia = use_gpu and Path("/dev/nvidia0").exists()
+    if has_nvidia:
+        env["__NV_PRIME_RENDER_OFFLOAD"] = "1"
+        env["__GLX_VENDOR_LIBRARY_NAME"] = "nvidia"
+        args = [
+            "--use-gl=angle",
+            "--use-angle=gl",
+            "--enable-webgl",
+            "--ignore-gpu-blocklist",
+        ]
+    else:
+        args = [
+            "--use-gl=angle",
+            "--use-angle=swiftshader",
+            "--enable-unsafe-swiftshader",
+            "--enable-webgl",
+            "--ignore-gpu-blocklist",
+        ]
+    return p.chromium.launch(args=args, env=env)
+
+
+def wait_ready(page):
+    page.wait_for_function("() => window.READY === true", timeout=30000)
+
+
+def check_layout(page, dur: float, fps: int, step_s: float = 0.25):
+    """Check window.LAYOUT for text-vs-text or text-vs-subtitle-band overlaps."""
+    times = [round(i * step_s, 3) for i in range(int(dur / step_s) + 1)]
+    hits = {}
+    sub_hits = []
+    all_boxes = page.evaluate(
+        """async (ts) => {
+            const out = [];
+            for (const t of ts) {
+                if (window.seek) await window.seek(t, true);
+                else if (window.draw) window.draw(Math.round(t * (window.FPS || 30)));
+                out.push(window.LAYOUT || []);
+            }
+            return out;
+        }""",
+        times,
+    )
+    for t, boxes in zip(times, all_boxes):
+        texts = [b for b in boxes if b.get("kind") == "text" and b.get("w", 0) > 0 and b.get("h", 0) > 0]
+        keeps = [b for b in boxes if b.get("kind") == "keep" and b.get("w", 0) > 0 and b.get("h", 0) > 0]
+        for i in range(len(texts)):
+            a = texts[i]
+            for j in range(i + 1, len(texts)):
+                b = texts[j]
+                ox = max(0.0, min(a["x"] + a["w"], b["x"] + b["w"]) - max(a["x"], b["x"]))
+                oy = max(0.0, min(a["y"] + a["h"], b["y"] + b["h"]) - max(a["y"], b["y"]))
+                if ox >= 4 and oy >= 4:
+                    key = f"{a['id']} x {b['id']}"
+                    hits.setdefault(key, []).append(t)
+            for k in keeps:
+                ox = max(0.0, min(a["x"] + a["w"], k["x"] + k["w"]) - max(a["x"], k["x"]))
+                oy = max(0.0, min(a["y"] + a["h"], k["y"] + k["h"]) - max(a["y"], k["y"]))
+                if ox >= 6 and oy >= 6:
+                    inside = (
+                        a["x"] >= k["x"] - 2 and a["y"] >= k["y"] - 2
+                        and a["x"] + a["w"] <= k["x"] + k["w"] + 2
+                        and a["y"] + a["h"] <= k["y"] + k["h"] + 2
+                    )
+                    if not inside:
+                        key = f"{a['id']} straddles {k['id']}"
+                        hits.setdefault(key, []).append(t)
+            if "subtitle" not in a["id"].lower():
+                if a["y"] + a["h"] > 930 and a["y"] < 1045:
+                    sub_hits.append((a["id"], t, round(a["y"]), round(a["y"] + a["h"])))
+    if not hits and not sub_hits:
+        print(f"LAYOUT_CHECK: CLEAN ({len(times)} sampled timestamps)")
+        return True
+    for k, ts in hits.items():
+        print(f"COLLISION: {k} at t={ts[:6]}")
+    for sid, t, y0, y1 in sub_hits[:10]:
+        print(f"SUBTITLE_BAND_INTRUSION: {sid} (y={y0}..{y1}) at t={t}")
+    return False
+
+
+def render_chunk_worker(task):
+    """Render frames [start_f, end_f) to a near-lossless BT.709 video chunk."""
+    url, vw, vh, fps, start_f, end_f, chunk_mp4, crf, draft, use_gpu = task
+    ff_cmd = [
+        "ffmpeg", "-y", "-loglevel", "error",
+        "-f", "image2pipe", "-framerate", str(fps), "-c:v", "mjpeg", "-i", "-",
+        "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p",
+        "-c:v", "libx264", "-preset", "ultrafast" if draft else "fast",
+        "-crf", "10" if not draft else "15", "-pix_fmt", "yuv420p",
+        "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
+        "-threads", "4",
+        chunk_mp4,
+    ]
+    proc = subprocess.Popen(ff_cmd, stdin=subprocess.PIPE)
+    errors = []
+    with sync_playwright() as p:
+        browser = launch_browser(p, use_gpu=use_gpu)
+        page = browser.new_page(viewport={"width": vw, "height": vh}, device_scale_factor=1)
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(url)
+        wait_ready(page)
+        try:
+            for f in range(start_f, end_f):
+                t = f / float(fps)
+                page.evaluate("async (t) => { await window.seek(t, true); }", t)
+                jpg_bytes = page.screenshot(
+                    type="jpeg",
+                    quality=92 if draft else 96,
+                    animations="disabled",
+                    timeout=120000,
+                )
+                proc.stdin.write(jpg_bytes)
+                if (f - start_f) > 0 and (f - start_f) % (fps * 5) == 0:
+                    print(f"[chunk {start_f}-{end_f}] frame {f}/{end_f}", flush=True)
+            proc.stdin.close()
+            rc = proc.wait()
+            if rc != 0:
+                raise RuntimeError(f"FFmpeg chunk {start_f}-{end_f} exited {rc}")
+        except Exception:
+            proc.kill()
+            raise
+        finally:
+            browser.close()
+    return errors
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("html", help="Path to HTML file")
+    ap.add_argument("--stills", help="Comma-separated timestamps in seconds (e.g. 1.0,5.5,12.0)")
+    ap.add_argument("--out-dir", default="out/stills", help="Directory for --stills PNGs")
+    ap.add_argument("--sheet", help="Output PNG path for overview contact sheet")
+    ap.add_argument("--every", type=float, default=2.0, help="Seconds interval for --sheet")
+    ap.add_argument("--layout-check", action="store_true", help="Run automated text collision check")
+    ap.add_argument("--render", help="Output MP4 path")
+    ap.add_argument("--audio", help="Optional audio file to mux with --render")
+    ap.add_argument("--draft", action="store_true", help="Render fast 960x540 draft")
+    ap.add_argument("--workers", type=int, default=3, help="Parallel render workers (default 3)")
+    ap.add_argument("--swiftshader", action="store_true", help="Force CPU SwiftShader instead of NVIDIA GL offload")
+    ap.add_argument("--crf", type=int, default=16)
+    args = ap.parse_args()
+
+    html_path = Path(args.html).resolve()
+    if not html_path.is_file():
+        print(f"HTML not found: {html_path}", file=sys.stderr)
+        return 2
+
+    vw, vh = (960, 540) if args.draft else (1920, 1080)
+
+    repo_root = html_path.parent
+    for parent in html_path.parents:
+        if (parent / ".agents").is_dir() or (parent / "GEMINI.md").exists():
+            repo_root = parent
+            break
+    rel_url = html_path.relative_to(repo_root).as_posix()
+    srv, port = start_local_server(repo_root)
+    url = f"http://127.0.0.1:{port}/{rel_url}?render=1"
+
+    use_gpu = not args.swiftshader
+    try:
+        with sync_playwright() as p:
+            browser = launch_browser(p, use_gpu=use_gpu)
+            page = browser.new_page(viewport={"width": vw, "height": vh}, device_scale_factor=1)
+            page.goto(url)
+            wait_ready(page)
+            meta = page.evaluate("() => ({ fps: window.FPS || 30, dur: window.DUR || 10 })")
+            fps = int(meta["fps"])
+            dur = float(meta["dur"])
+            total_frames = int(round(dur * fps))
+
+            if args.layout_check:
+                ok = check_layout(page, dur, fps)
+                browser.close()
+                return 0 if ok else 1
+
+            if args.stills:
+                out_dir = Path(args.out_dir)
+                out_dir.mkdir(parents=True, exist_ok=True)
+                ts_list = [float(x.strip()) for x in args.stills.split(",") if x.strip()]
+                for idx, t in enumerate(ts_list):
+                    page.evaluate("async (t) => { await window.seek(t); }", t)
+                    out_png = out_dir / f"still_{idx:02d}_t{t:.2f}s.png"
+                    page.screenshot(path=str(out_png), animations="disabled", timeout=120000)
+                    print(f"Wrote {out_png}")
+                browser.close()
+                return 0
+
+            if args.sheet:
+                out_sheet = Path(args.sheet)
+                out_sheet.parent.mkdir(parents=True, exist_ok=True)
+                tmp = Path(tempfile.mkdtemp(prefix="sheet_"))
+                try:
+                    times = []
+                    t = 0.5
+                    while t < dur:
+                        times.append(round(t, 3))
+                        t += args.every
+                    for i, ts in enumerate(times):
+                        page.evaluate("async (t) => { await window.seek(t); }", ts)
+                        page.evaluate(
+                            """(ts) => {
+                                let el = document.getElementById('__qc_ts');
+                                if (!el) {
+                                    el = document.createElement('div');
+                                    el.id = '__qc_ts';
+                                    el.style.cssText = 'position:fixed;top:12px;left:12px;padding:6px 12px;background:rgba(0,0,0,0.78);color:#fff;font:700 22px monospace;z-index:999999;border-radius:6px;';
+                                    document.body.appendChild(el);
+                                }
+                                el.textContent = ts.toFixed(2) + 's';
+                            }""",
+                            ts,
+                        )
+                        page.screenshot(path=str(tmp / f"f_{i:04d}.png"), animations="disabled", timeout=120000)
+                    cols = 4 if len(times) <= 16 else 5
+                    rows = (len(times) + cols - 1) // cols
+                    subprocess.run(
+                        [
+                            "ffmpeg", "-y", "-loglevel", "error",
+                            "-i", str(tmp / "f_%04d.png"),
+                            "-vf", f"scale=480:-1,tile={cols}x{rows}",
+                            "-frames:v", "1", str(out_sheet),
+                        ],
+                        check=True,
+                    )
+                    print(f"Wrote contact sheet ({len(times)} frames): {out_sheet}")
+                finally:
+                    shutil.rmtree(tmp, ignore_errors=True)
+                browser.close()
+                return 0
+
+            browser.close()
+
+        if args.render:
+            out_mp4 = Path(args.render)
+            out_mp4.parent.mkdir(parents=True, exist_ok=True)
+            workers = max(1, min(args.workers, 8))
+            if total_frames < 150:
+                workers = 1
+            chunk_dir = Path(tempfile.mkdtemp(prefix="chunks_"))
+            try:
+                step = (total_frames + workers - 1) // workers
+                tasks = []
+                chunk_paths = []
+                for w in range(workers):
+                    sf = w * step
+                    ef = min(total_frames, (w + 1) * step)
+                    if sf >= ef:
+                        continue
+                    cpath = str(chunk_dir / f"chunk_{w:02d}.mp4")
+                    chunk_paths.append(cpath)
+                    tasks.append((url, vw, vh, fps, sf, ef, cpath, args.crf, args.draft, use_gpu))
+
+                backend = "NVIDIA ANGLE GL" if (use_gpu and Path("/dev/nvidia0").exists()) else "SwiftShader"
+                print(f"Rendering {total_frames} frames @ {fps}fps ({vw}x{vh}) across {len(tasks)} workers [{backend}]...", flush=True)
+                all_errs = []
+                with ProcessPoolExecutor(max_workers=len(tasks)) as ex:
+                    for errs in ex.map(render_chunk_worker, tasks):
+                        all_errs.extend(errs)
+
+                concat_txt = chunk_dir / "concat.txt"
+                concat_txt.write_text("".join(f"file '{p}'\n" for p in chunk_paths))
+                merged_vid = chunk_dir / "merged_silent.mp4"
+                subprocess.run(
+                    ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c", "copy", str(merged_vid)],
+                    check=True,
+                )
+
+                ff_mux = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(merged_vid)]
+                if args.audio:
+                    ff_mux += ["-i", str(Path(args.audio).resolve()), "-c:a", "aac", "-b:a", "256k", "-shortest"]
+                else:
+                    ff_mux += ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000", "-c:a", "aac", "-b:a", "128k", "-shortest"]
+                ff_mux += [
+                    "-c:v", "libx264", "-preset", "fast" if args.draft else "slow",
+                    "-crf", str(args.crf), "-pix_fmt", "yuv420p",
+                    "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
+                    "-threads", "10", "-movflags", "+faststart", str(out_mp4),
+                ]
+                subprocess.run(ff_mux, check=True)
+                if all_errs:
+                    print("PAGE_ERRORS:", all_errs[:10], file=sys.stderr)
+                print(f"Render complete: {out_mp4} ({total_frames} frames @ {fps}fps)", flush=True)
+            finally:
+                shutil.rmtree(chunk_dir, ignore_errors=True)
+            return 0
+        return 0
+    finally:
+        srv.shutdown()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

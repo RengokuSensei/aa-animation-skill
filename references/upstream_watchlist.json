@@ -1,0 +1,75 @@
+{
+  "check_cadence": "weekly",
+  "watchlist": [
+    {
+      "repo": "iart-ai/motion-skills",
+      "url": "https://github.com/iart-ai/motion-skills.git",
+      "focus": "Deterministic seek(t), seeded PRNG, collision/placeFree, paper/ink styling"
+    },
+    {
+      "repo": "syklayou-glitch/video-shotcraft",
+      "url": "https://github.com/syklayou-glitch/video-shotcraft.git",
+      "focus": "Broadcast aesthetic rules R1-R4, Q1-Q11 safe zones, final pixel gate"
+    },
+    {
+      "repo": "Remocn/remocn",
+      "url": "https://github.com/Remocn/remocn.git",
+      "focus": "Remotion UI/editorial components, cards, transitions"
+    },
+    {
+      "repo": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes.git",
+      "focus": "Vector Law seams (cut-the-curve, zoom-through, nudgeCurve), seam audit"
+    },
+    {
+      "repo": "awesomeguy2323/keep-warm",
+      "url": "https://github.com/awesomeguy2323/keep-warm.git",
+      "focus": "Spline keyframes, Blender procedural utilities, automated audits"
+    },
+    {
+      "repo": "mrdoob/three.js",
+      "url": "https://github.com/mrdoob/three.js.git",
+      "focus": "WebGL/Three.js core, particle shaders, instancing, postprocessing"
+    },
+    {
+      "repo": "ManimCommunity/manim",
+      "url": "https://github.com/ManimCommunity/manim.git",
+      "focus": "Mathematical equations, vector fields, geometry morphs"
+    },
+    {
+      "repo": "motion-canvas/motion-canvas",
+      "url": "https://github.com/motion-canvas/motion-canvas.git",
+      "focus": "Coroutine animation sequencing, signals, 2D canvas primitives"
+    },
+    {
+      "repo": "AmadeusBio-ai/Molecular_Animation",
+      "url": "https://github.com/AmadeusBio-ai/Molecular_Animation.git",
+      "focus": "Blender 5.x nodes, AgX/lookdev, AST bpy_lint rules"
+    },
+    {
+      "repo": "Vincentwei1021/anything2explainer",
+      "url": "https://github.com/Vincentwei1021/anything2explainer.git",
+      "focus": "Explainer pacing, lighting/composition, frame_metrics & motion_check"
+    },
+    {
+      "repo": "Daniel-Goatman/MotionExplainer",
+      "url": "https://github.com/Daniel-Goatman/MotionExplainer.git",
+      "focus": "Design tokens, educational animation pipeline & verification"
+    },
+    {
+      "repo": "RobLe3/cc-blender-skill",
+      "url": "https://github.com/RobLe3/cc-blender-skill.git",
+      "focus": "Blender quality gates, lighting/scale/bevel discipline"
+    },
+    {
+      "repo": "OpenSpace/OpenSpace",
+      "url": "https://github.com/OpenSpace/OpenSpace.git",
+      "focus": "Astrophysics visualization, NASA catalog shaders, planetary atmospheres"
+    },
+    {
+      "repo": "yt-project/yt",
+      "url": "https://github.com/yt-project/yt.git",
+      "focus": "Volumetric cosmology/astrophysics simulation data rendering"
+    }
+  ]
+}

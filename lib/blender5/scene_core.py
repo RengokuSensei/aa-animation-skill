@@ -1,0 +1,159 @@
+"""Blender 5.2/5.3 core scene, GPU, compositor, shader, and mesh utilities.
+
+Synthesized from Molecular_Animation (molanim/blender) and keep-warm (src/bl.py).
+All calls avoid deprecated 2.8-4.x APIs (no .use_nodes, no CompositorNodeComposite,
+no BLENDER_EEVEE_NEXT, no default node lookup by translated name).
+"""
+import bpy
+import numpy as np
+
+
+def by_type(tree, kind: str):
+    """Find first node in `tree` matching bl_rna/node.type (language-safe)."""
+    return next(n for n in tree.nodes if n.type == kind)
+
+
+def gpu_setup(prefer='CUDA'):
+    """Enable NVIDIA CUDA/OptiX GPU for Cycles without crashing in headless mode."""
+    try:
+        prefs = bpy.context.preferences.addons['cycles'].preferences
+        for backend in (prefer, 'OPTIX', 'CUDA', 'NONE'):
+            try:
+                prefs.compute_device_type = backend
+                prefs.get_devices()
+                gpus = [d for d in prefs.devices if d.type != 'CPU']
+                if gpus:
+                    for d in prefs.devices:
+                        d.use = (d.type != 'CPU')
+                    return backend
+            except Exception:
+                continue
+    except Exception:
+        pass
+    return 'CPU'
+
+
+def setup_eevee(scene, width=1920, height=1080, fps=24, samples=24, motion_blur=True):
+    """Configure Blender 5.2/5.3 EEVEE with AgX color management."""
+    scene.render.engine = 'BLENDER_EEVEE'
+    scene.eevee.taa_render_samples = samples
+    scene.eevee.use_raytracing = True
+    scene.render.resolution_x = width
+    scene.render.resolution_y = height
+    scene.render.resolution_percentage = 100
+    scene.render.fps = fps
+    scene.render.use_motion_blur = motion_blur
+    scene.render.motion_blur_shutter = 0.5
+    scene.view_settings.view_transform = 'AgX'
+    scene.view_settings.look = 'AgX - Medium High Contrast'
+
+
+def setup_cycles(scene, width=1920, height=1080, fps=24, samples=48, max_bounces=4):
+    """Configure Cycles for 4GB VRAM GTX 1650 budget with OpenImageDenoise + AgX."""
+    backend = gpu_setup('CUDA')
+    scene.render.engine = 'CYCLES'
+    scene.cycles.device = 'GPU' if backend != 'CPU' else 'CPU'
+    scene.cycles.samples = samples
+    scene.cycles.use_adaptive_sampling = True
+    scene.cycles.adaptive_threshold = 0.02
+    scene.cycles.use_denoising = True
+    scene.cycles.denoiser = 'OPENIMAGEDENOISE'
+    scene.cycles.max_bounces = max_bounces
+    scene.cycles.diffuse_bounces = 2
+    scene.cycles.glossy_bounces = 2
+    scene.cycles.transmission_bounces = 4
+    scene.cycles.volume_bounces = 0
+    scene.cycles.sample_clamp_indirect = 4.0
+    scene.render.use_persistent_data = True
+    scene.render.resolution_x = width
+    scene.render.resolution_y = height
+    scene.render.resolution_percentage = 100
+    scene.render.fps = fps
+    scene.render.use_motion_blur = True
+    scene.render.motion_blur_shutter = 0.5
+    scene.view_settings.view_transform = 'AgX'
+    scene.view_settings.look = 'AgX - Medium High Contrast'
+
+
+def setup_bloom(scene, name='StudioCompositor', threshold=1.1, strength=0.35, size=0.55, quality='HIGH'):
+    """Blender 5.x CompositorNodeTree bloom (no CompositorNodeComposite)."""
+    old = bpy.data.node_groups.get(name)
+    if old and old.users == 0:
+        bpy.data.node_groups.remove(old)
+    ng = bpy.data.node_groups.new(name, 'CompositorNodeTree')
+    ng.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
+    rl = ng.nodes.new('CompositorNodeRLayers')
+    rl.scene = scene
+    glare = ng.nodes.new('CompositorNodeGlare')
+    glare.inputs['Type'].default_value = 'Bloom'
+    glare.inputs['Quality'].default_value = quality
+    glare.inputs['Threshold'].default_value = threshold
+    glare.inputs['Strength'].default_value = strength
+    glare.inputs['Size'].default_value = size
+    out = ng.nodes.new('NodeGroupOutput')
+    ng.links.new(rl.outputs['Image'], glare.inputs['Image'])
+    ng.links.new(glare.outputs['Image'], out.inputs['Image'])
+    scene.compositing_node_group = ng
+    scene.render.use_compositing = True
+    return ng
+
+
+def add_distance_haze(mat, haze_rgb=(0.02, 0.03, 0.06), near_dist=12.0, far_dist=60.0, max_mix=0.65):
+    """Fast zero-noise closed-form distance haze in shader nodes (replaces expensive volumetrics)."""
+    nt = mat.node_tree
+    out = by_type(nt, 'OUTPUT_MATERIAL')
+    surf_link = out.inputs['Surface'].links[0] if out.inputs['Surface'].is_linked else None
+    if surf_link is None:
+        return
+    orig_socket = surf_link.from_socket
+    nt.links.remove(surf_link)
+
+    cam_data = nt.nodes.new('ShaderNodeCameraData')
+    map_r = nt.nodes.new('ShaderNodeMapRange')
+    map_r.interpolation_type = 'SMOOTHSTEP'
+    map_r.clamp = True
+    map_r.inputs['From Min'].default_value = near_dist
+    map_r.inputs['From Max'].default_value = far_dist
+    map_r.inputs['To Min'].default_value = 0.0
+    map_r.inputs['To Max'].default_value = max_mix
+
+    haze_bsdf = nt.nodes.new('ShaderNodeEmission')
+    haze_bsdf.inputs['Color'].default_value = (*haze_rgb, 1.0)
+    haze_bsdf.inputs['Strength'].default_value = 1.0
+
+    # Only affect camera rays so haze doesn't act as a light source in Cycles
+    lp = nt.nodes.new('ShaderNodeLightPath')
+    cam_fac = nt.nodes.new('ShaderNodeMath')
+    cam_fac.operation = 'MULTIPLY'
+
+    mix_sh = nt.nodes.new('ShaderNodeMixShader')
+    nt.links.new(cam_data.outputs['View Z Depth'], map_r.inputs['Value'])
+    nt.links.new(map_r.outputs['Result'], cam_fac.inputs[0])
+    nt.links.new(lp.outputs['Is Camera Ray'], cam_fac.inputs[1])
+    nt.links.new(cam_fac.outputs['Value'], mix_sh.inputs['Fac'])
+    nt.links.new(orig_socket, mix_sh.inputs[1])
+    nt.links.new(haze_bsdf.outputs['Emission'], mix_sh.inputs[2])
+    nt.links.new(mix_sh.outputs['Shader'], out.inputs['Surface'])
+
+
+def mesh_from_arrays(name, vertices, faces, smooth=True, collection=None, material=None):
+    """Fast mesh creation via foreach_set (no bpy.ops)."""
+    me = bpy.data.meshes.new(name)
+    V = np.asarray(vertices, np.float32)
+    F = np.asarray(faces, np.int32)
+    k = F.shape[1]
+    me.vertices.add(len(V))
+    me.vertices.foreach_set('co', V.ravel())
+    me.loops.add(F.size)
+    me.loops.foreach_set('vertex_index', F.ravel())
+    me.polygons.add(len(F))
+    me.polygons.foreach_set('loop_start', np.arange(0, F.size, k, dtype=np.int32))
+    me.update(calc_edges=True)
+    if smooth:
+        me.polygons.foreach_set('use_smooth', np.ones(len(F), dtype=bool))
+    me.validate()
+    obj = bpy.data.objects.new(name, me)
+    (collection or bpy.context.scene.collection).objects.link(obj)
+    if material is not None:
+        me.materials.append(material)
+    return obj
