@@ -103,3 +103,4 @@ Never force one tool to do another tool's job. Pick the engine per shot from the
 - `scripts/check_upstream_repos.py` & `references/upstream_watchlist.json` — Weekly upstream repo tracker checking all watched motion/3D/science repositories via GitHub API.
 - `scripts/contact_sheet.sh` & `scripts/probe_mp4.sh` — FFmpeg contact sheets & MP4 broadcast assertions.
 - `references/motion-grammar.md` & `references/engine-recipes.md` — Detailed easing/Vector Law/Blender/FFmpeg reference.
+- `references/director-pattern.md` — 4-rule director checklist (Disney movement, single-key chiaroscuro lighting, hero/close-up/wide camera variety, action-locked sound) for both `16:9` documentary scenes and `9:16` self-contained Shorts/HTML.
