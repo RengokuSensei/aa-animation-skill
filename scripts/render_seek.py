@@ -72,6 +72,23 @@ def wait_ready(page):
     page.wait_for_function("() => window.READY === true", timeout=30000)
 
 
+def fit_draft_viewport(page, vw: int, vh: int, is_draft: bool):
+    """Prevent CSS viewport overflow in --draft (960x540) if scene uses fixed 1920x1080 CSS."""
+    if not is_draft:
+        return
+    page.evaluate(
+        """([vw, vh]) => {
+            const de = document.documentElement;
+            if (de.scrollWidth > vw + 2 || de.scrollHeight > vh + 2) {
+                const z = Math.min(vw / de.scrollWidth, vh / de.scrollHeight);
+                de.style.zoom = String(z);
+                de.style.overflow = 'hidden';
+            }
+        }""",
+        [vw, vh],
+    )
+
+
 def check_layout(page, dur: float, fps: int, step_s: float = 0.25):
     """Check window.LAYOUT for text-vs-text or text-vs-subtitle-band overlaps."""
     times = [round(i * step_s, 3) for i in range(int(dur / step_s) + 1)]
@@ -147,6 +164,7 @@ def render_chunk_worker(task):
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(url)
         wait_ready(page)
+        fit_draft_viewport(page, vw, vh, draft)
         try:
             for f in range(start_f, end_f):
                 t = f / float(fps)
@@ -209,8 +227,13 @@ def main():
         with sync_playwright() as p:
             browser = launch_browser(p, use_gpu=use_gpu)
             page = browser.new_page(viewport={"width": vw, "height": vh}, device_scale_factor=1)
+            main_errs = []
+            page.on("pageerror", lambda e: main_errs.append(str(e)))
             page.goto(url)
             wait_ready(page)
+            fit_draft_viewport(page, vw, vh, args.draft)
+            if main_errs:
+                print("PAGE_ERRORS:", main_errs[:10], file=sys.stderr)
             meta = page.evaluate("() => ({ fps: window.FPS || 30, dur: window.DUR || 10 })")
             fps = int(meta["fps"])
             dur = float(meta["dur"])

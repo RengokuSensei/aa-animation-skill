@@ -31,8 +31,13 @@ window.seek = async (t) => {
 };
 ```
 
-- **Headless WebGL (Three.js):** Launch Chromium with `--use-gl=angle --use-angle=swiftshader --enable-webgl` so WebGL frames never render black.
-- **Fonts & Images:** Wait for `await document.fonts.ready` and all `img.decode()` before setting `window.ready = true`.
+- **Headless WebGL (Three.js):** Use `render_seek.py` (which tries NVIDIA ANGLE GL offload first and falls back to SwiftShader).
+- **Three.js ESM Import Rule:** Import ONLY `three.module.min.js` inside `<script type="module">`. NEVER add a separate `<script>` tag for `three.core.min.js` (`three.module.min.js` imports `./three.core.min.js` internally; loading it directly causes an ESM `SyntaxError`).
+- **Circular Star Sprites:** Always pass `new THREE.CanvasTexture(StageCore.createStarSpriteCanvas())` as `map` on `THREE.PointsMaterial` and keep particle `z` coordinates strictly in front of the camera (`z < camera.position.z - 20`), otherwise points render as giant grey squares.
+- **Responsive Viewport (`--draft` `960x540` safety):** Always size stage/canvas CSS as `width: 100%; height: 100%; overflow: hidden;` while keeping canvas buffer attributes `width="1920" height="1080"`.
+- **CartoonRig Signature:** `CartoonRig.drawCartoonScientist(ctx, x, y, scale, spec, pose, t)` always takes `scale` as the 4th argument before `spec`, `pose`, and `t`.
+- **Visual Plate Hygiene:** Always inspect archival/NASA/JWST image plates before building a scene; never rely on filename labels alone.
+- **Fonts & Images:** Wait for `await document.fonts.ready` and all `img.decode()` before setting `window.READY = true`.
 
 ---
 
