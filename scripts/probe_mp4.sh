@@ -64,6 +64,15 @@ if [ -n "$AUDIO" ]; then
   LUFS=$(echo "$EBUR" | awk '/I:/{val=$2} END{print val}')
   PEAK=$(echo "$EBUR" | awk '/Peak:/{val=$2} END{print val}')
   echo "Audio loudness: I=${LUFS:-?} LUFS | True Peak=${PEAK:-?} dBFS (target -14 LUFS, <= -1.0 dBFS)"
+  if [ -n "${PEAK:-}" ] && awk "BEGIN{exit !($PEAK > -0.2)}"; then
+    echo "FAIL: Encoded AAC True Peak (${PEAK} dBFS) exceeds -0.2 dBFS ceiling!" >&2
+    exit 1
+  fi
+fi
+
+CSPACE=$(echo "$INFO" | awk -F= '/^color_space=/{print $2}')
+if [ -n "${CSPACE:-}" ] && [ "$CSPACE" != "bt709" ] && [ "$CSPACE" != "unknown" ]; then
+  echo "WARN: color_space is '$CSPACE' (expected bt709)"
 fi
 
 echo "PASS: Technical probe complete"

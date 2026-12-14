@@ -1,0 +1,40 @@
+---
+name: aa-animation-qc
+description: 5-stage visual, temporal, text-reading, motion, and broadcast loudness quality-gate protocol for aa-animation-skill v4.0.
+---
+
+# Quality Gate & Adversarial Inspection Protocol
+
+A build script exiting `0` is NEVER proof of a finished film. Every render must clear both **machine probes** and **human visual inspection via `read_file`**.
+
+## 1. Automated Gate Commands (Run in Order)
+
+```bash
+# 1. Pre-render HTML layout, subtitle margin, Frame-0 poster & reading hold verification
+python3 scripts/render_seek.py scene.html --layout-check
+
+# 2. Keyframe stills + contact sheet before batch render
+python3 scripts/render_seek.py scene.html --stills 0,5.0,15.0 --out-dir out/stills
+python3 scripts/render_seek.py scene.html --sheet out/contact.png --every 2.0
+
+# 3. Full render checks (flash, motion freezes/chroma, indigo slop, technical probe + true peak)
+python3 scripts/flash_check.py out/final.mp4
+python3 scripts/motion_audit.py out/final.mp4
+python3 scripts/slop_lint.py out/final.mp4 --html scene.html --precut out/precut.png
+bash scripts/probe_mp4.sh out/final.mp4 1920x1080 30
+```
+
+## 2. Reading-Time Contract (`readcheck` inside `render_seek.py --layout-check`)
+
+Register readable text blocks in `window.LAYOUT` with `{ id, kind: "text", text: "FULL TEXT", x, y, w, h }` **or** expose `window.TEXTS(t)` returning `[{ id, text, x0, y0, x1, y1 }]`:
+- Every block must fit completely inside `0..1920` x `0..1080` with zero collisions and clear the subtitle band (`y = 930..1045`).
+- Continuous unobstructed visibility must satisfy `hold >= max(1.5, cjk/4.5 + latin/15 + 1.5)` seconds.
+- For typewriter reveals, report the **complete string** from frame 1 under `text` so timing accumulates cleanly.
+
+## 3. "Look, Name, Change" Visual Inspection (`make-the-film` Rule)
+
+After rendering stills, contact sheet, and final decoded frames (`ffmpeg -ss ... -i final.mp4 -frames:v 1`), inspect them directly using `read_file`:
+1. **Frame 0 & Final Frame:** Legible hero, zero accidental fade-ins from black, crisp hierarchy.
+2. **Both Sides of Every Join (`out/precut.png`):** Confirm Vector Law velocity/direction matches or motivated cut clears visual clutter cleanly.
+3. **Fastest Motion & Small Text:** Verify legibility on mobile-scaled previews (`>= 32px` labels, `>= 56px` titles).
+4. **Root Fix Rule:** Never patch clarity with cheap camera zooms; fix geometry, palette contrast, timing, or font weight directly in code.

@@ -180,6 +180,61 @@
       "repo": "m-bain/whisperX",
       "url": "https://github.com/m-bain/whisperX.git",
       "focus": "Forced phoneme/word-level timestamp alignment for voice-locked motion & captions"
+    },
+    {
+      "repo": "Leonxlnx/earshot",
+      "url": "https://github.com/Leonxlnx/earshot.git",
+      "focus": "922 CPU-synthesized SFX catalogue, empirical pro-motion spectral physics & realness judge"
+    },
+    {
+      "repo": "Clipwing/skills",
+      "url": "https://github.com/Clipwing/skills.git",
+      "focus": "real-sfx luma+chroma motion moment finder, tonal chord matching & voice-safe audio ducking"
+    },
+    {
+      "repo": "acamposuribe/p5.brush",
+      "url": "https://github.com/acamposuribe/p5.brush.git",
+      "focus": "Standalone v3.3.2 painterly watercolor/charcoal/hatch & vector flowfields without p5.js"
+    },
+    {
+      "repo": "47thtechcorner/RayCodes_Forma",
+      "url": "https://github.com/47thtechcorner/RayCodes_Forma.git",
+      "focus": "Pure-Rust/WASM watertight CSG CAD pipe engine & cross-engine goal planner"
+    },
+    {
+      "repo": "wrong-nebula/sculta",
+      "url": "https://github.com/wrong-nebula/sculta.git",
+      "focus": "Pure-Rust/WASM polyhedral CAD (Sculta-Pipe) with .glb/.step/.blend/.svg export"
+    },
+    {
+      "repo": "wrong-nebula/hullyeah",
+      "url": "https://github.com/wrong-nebula/hullyeah.git",
+      "focus": "Pure-Rust/WASM mesh repair, QEM decimation, UV packing, ORM bake & convex collision hulls"
+    },
+    {
+      "repo": "wrong-nebula/bonedry",
+      "url": "https://github.com/wrong-nebula/bonedry.git",
+      "focus": "Headless 3D/2D rigging, kinematics, XPBD cloth simulation & swept collision lint"
+    },
+    {
+      "repo": "wrong-nebula/jolteon",
+      "url": "https://github.com/wrong-nebula/jolteon.git",
+      "focus": "Pure-Rust/WASM OpenPBR v1.1.2 + AgX headless renderer with 9-invariant strict oracle"
+    },
+    {
+      "repo": "WordPress/openverse",
+      "url": "https://github.com/WordPress/openverse.git",
+      "focus": "Openly licensed (CC0/PDM/CC-BY) image & audio API sourcing with attribution metadata"
+    },
+    {
+      "repo": "JamesDimachkie/make-the-film",
+      "url": "https://github.com/JamesDimachkie/make-the-film.git",
+      "focus": "Lean progressive-disclosure production skill & Look-Name-Change film QC discipline"
+    },
+    {
+      "repo": "lemomo-ai/lemo-opuscar",
+      "url": "https://github.com/lemomo-ai/lemo-opuscar.git",
+      "focus": "Three.js CoC DoF postprocessing, Karplus-Strong waveguide pluck & readcheck timing validation"
     }
   ]
 }

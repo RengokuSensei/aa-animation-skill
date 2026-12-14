@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-14T03:02:09Z",
+  "last_checked": "2026-12-14T12:41:07Z",
   "repos": {
     "JamesDimachkie/make-the-film": {
       "head_sha": "04f6df4952",
@@ -68,10 +68,15 @@
       ]
     },
     "kaomei/stickman-video-director": {
-      "head_sha": "931e883655",
-      "head_date": "2026-12-14T02:21:37Z",
-      "head_message": "docs(providers,b-mode): prioritize gpt-image-2 as default B-mode image recommendation",
+      "head_sha": "912bd3bc3e",
+      "head_date": "2026-12-14T07:44:26Z",
+      "head_message": "chore: migrate repository, CDN, and Pages links to doorlessai",
       "recent": [
+        {
+          "sha": "912bd3bc3e",
+          "date": "2026-12-14T07:44:26Z",
+          "message": "chore: migrate repository, CDN, and Pages links to doorlessai"
+        },
         {
           "sha": "931e883655",
           "date": "2026-12-14T02:21:37Z",
@@ -81,11 +86,6 @@
           "sha": "b45664e186",
           "date": "2026-12-13T13:39:50Z",
           "message": "docs(providers): standardize video API quotes to 720p per-second and Seedance 2.0 Mini only"
-        },
-        {
-          "sha": "ef15124bd7",
-          "date": "2026-12-13T13:29:16Z",
-          "message": "docs(providers): make A-mode API guidance proactively helpful and strictly style-filtered"
         }
       ]
     },
@@ -244,24 +244,24 @@
       ]
     },
     "Vincentwei1021/video-shotcraft": {
-      "head_sha": "a05b9b1bd8",
-      "head_date": "2026-12-13T08:14:39Z",
-      "head_message": "Merge pull request #168 from maxcardoso-git/i18n-pt-br",
+      "head_sha": "16e66b021d",
+      "head_date": "2026-12-14T07:24:27Z",
+      "head_message": "Merge pull request #198 from Vincentwei1021/codex/wechat-group-10-20261214",
       "recent": [
+        {
+          "sha": "16e66b021d",
+          "date": "2026-12-14T07:24:27Z",
+          "message": "Merge pull request #198 from Vincentwei1021/codex/wechat-group-10-20261214"
+        },
+        {
+          "sha": "598a0c0770",
+          "date": "2026-12-14T06:23:43Z",
+          "message": "Update WeChat community to group 10"
+        },
         {
           "sha": "a05b9b1bd8",
           "date": "2026-12-13T08:14:39Z",
           "message": "Merge pull request #168 from maxcardoso-git/i18n-pt-br"
-        },
-        {
-          "sha": "6ef6db74ec",
-          "date": "2026-12-13T08:04:03Z",
-          "message": "fix(workbench): translate cut transitions to Brazilian Portuguese"
-        },
-        {
-          "sha": "952a6cb176",
-          "date": "2026-12-13T08:03:25Z",
-          "message": "Merge main into Brazilian Portuguese workbench branch"
         }
       ]
     },
@@ -415,46 +415,46 @@
       ]
     },
     "heygen-com/hyperframes": {
-      "head_sha": "1d942b4516",
-      "head_date": "2026-12-14T02:28:40Z",
-      "head_message": "ci(publish): catch a lost or staged npm upload in minutes instead of waiting it out (#10185)",
+      "head_sha": "23bea59cbd",
+      "head_date": "2026-12-14T11:19:48Z",
+      "head_message": "fix(studio): the share panel starts on an audience so Create share link works at once (#10214)",
       "recent": [
         {
-          "sha": "1d942b4516",
-          "date": "2026-12-14T02:28:40Z",
-          "message": "ci(publish): catch a lost or staged npm upload in minutes instead of waiting it out (#10185)"
+          "sha": "23bea59cbd",
+          "date": "2026-12-14T11:19:48Z",
+          "message": "fix(studio): the share panel starts on an audience so Create share link works at once (#10214)"
         },
         {
-          "sha": "94498f8862",
-          "date": "2026-12-14T02:17:45Z",
-          "message": "test: a test that times out says what it was still waiting on (#10201)"
+          "sha": "f3cf3dc210",
+          "date": "2026-12-14T10:13:33Z",
+          "message": "feat(skills): add agent-wrapped, a community skill for a personal Wrapped film (#10206)"
         },
         {
-          "sha": "76b3dc168a",
-          "date": "2026-12-14T02:15:39Z",
-          "message": "test(share): three persistence tests ride out a CI runner stall (#10202)"
+          "sha": "fb5002c831",
+          "date": "2026-12-14T09:29:40Z",
+          "message": "fix(cli): name the skipped project ffmpeg in the real CLI, not only in tests (#10207)"
         }
       ]
     },
     "mrdoob/three.js": {
-      "head_sha": "61de141e9c",
-      "head_date": "2026-12-13T18:38:25Z",
-      "head_message": "TSL: Declare the functions called by layout functions in every shader. (#35950)",
+      "head_sha": "f5438f1ad4",
+      "head_date": "2026-12-14T09:50:46Z",
+      "head_message": "NodeMaterialObserver: Refactor `updateMaterialData()` to `equalsMaterialData()`. (#35963)",
       "recent": [
         {
-          "sha": "61de141e9c",
-          "date": "2026-12-13T18:38:25Z",
-          "message": "TSL: Declare the functions called by layout functions in every shader. (#35950)"
+          "sha": "f5438f1ad4",
+          "date": "2026-12-14T09:50:46Z",
+          "message": "NodeMaterialObserver: Refactor `updateMaterialData()` to `equalsMaterialData()`. (#35963)"
         },
         {
-          "sha": "33a5c2c2d8",
-          "date": "2026-12-13T18:35:03Z",
-          "message": "chore(deps): update devdependencies (non-major) (#35953)"
+          "sha": "43139abe47",
+          "date": "2026-12-14T09:33:25Z",
+          "message": "NodeMaterialObserver: Check material properties by index. (#35945)"
         },
         {
-          "sha": "0d709eeded",
-          "date": "2026-12-13T18:34:28Z",
-          "message": "chore(deps): update github/codeql-action digest to 8195958 (#35952)"
+          "sha": "72971865fc",
+          "date": "2026-12-14T09:15:36Z",
+          "message": "BatchedMesh: Test the bounding sphere first in raycast() (#35962)"
         }
       ]
     },
@@ -503,10 +503,15 @@
       ]
     },
     "OpenSpace/OpenSpace": {
-      "head_sha": "419178ff00",
-      "head_date": "2026-12-13T22:38:54Z",
-      "head_message": "Do not forward events for property trees that are pruned in the same frame",
+      "head_sha": "0feb4db228",
+      "head_date": "2026-12-14T09:47:07Z",
+      "head_message": "Fix compile issue (closes #4419)",
       "recent": [
+        {
+          "sha": "0feb4db228",
+          "date": "2026-12-14T09:47:07Z",
+          "message": "Fix compile issue (closes #4419)"
+        },
         {
           "sha": "419178ff00",
           "date": "2026-12-13T22:38:54Z",
@@ -516,11 +521,6 @@
           "sha": "a9aa9baa80",
           "date": "2026-12-13T21:45:38Z",
           "message": "Mention units in the fileSize method"
-        },
-        {
-          "sha": "f0d7abe764",
-          "date": "2026-12-13T21:40:49Z",
-          "message": "Disable printing of repeated scripts to the log by default"
         }
       ]
     },
@@ -652,24 +652,24 @@
       ]
     },
     "Vincentwei1021/mg-styles-15": {
-      "head_sha": "16afcb761f",
-      "head_date": "2026-12-09T09:14:51Z",
-      "head_message": "Merge pull request #17 from Vincentwei1021/codex/wechat-group-9-20261209",
+      "head_sha": "d3b1e16f0a",
+      "head_date": "2026-12-14T07:24:43Z",
+      "head_message": "Merge pull request #18 from Vincentwei1021/codex/wechat-group-10-20261214",
       "recent": [
+        {
+          "sha": "d3b1e16f0a",
+          "date": "2026-12-14T07:24:43Z",
+          "message": "Merge pull request #18 from Vincentwei1021/codex/wechat-group-10-20261214"
+        },
+        {
+          "sha": "87730539c2",
+          "date": "2026-12-14T06:23:44Z",
+          "message": "Update WeChat community to group 10"
+        },
         {
           "sha": "16afcb761f",
           "date": "2026-12-09T09:14:51Z",
           "message": "Merge pull request #17 from Vincentwei1021/codex/wechat-group-9-20261209"
-        },
-        {
-          "sha": "cd66851602",
-          "date": "2026-12-09T08:26:32Z",
-          "message": "Update WeChat community to group 9"
-        },
-        {
-          "sha": "3d7fcf76ec",
-          "date": "2026-12-05T14:35:20Z",
-          "message": "Merge pull request #16 from Vincentwei1021/codex/wechat-group-8-20261205"
         }
       ]
     },
@@ -780,6 +780,194 @@
           "sha": "7840073bf9",
           "date": "2026-11-12T17:21:40Z",
           "message": "feat: handle CTranslate2 device fallback for non-CUDA accelerators"
+        }
+      ]
+    },
+    "Leonxlnx/earshot": {
+      "head_sha": "7a7f7c5c70",
+      "head_date": "2026-11-20T21:32:54Z",
+      "head_message": "release: 1.0.0 (#51)",
+      "recent": [
+        {
+          "sha": "7a7f7c5c70",
+          "date": "2026-11-20T21:32:54Z",
+          "message": "release: 1.0.0 (#51)"
+        },
+        {
+          "sha": "e19dd0e4a3",
+          "date": "2026-11-20T21:32:48Z",
+          "message": "the README links the site that plays all 922 sounds"
+        },
+        {
+          "sha": "6e5c33c818",
+          "date": "2026-11-20T21:29:35Z",
+          "message": "the changelog dates 1.0.0: 2026-11-20"
+        }
+      ]
+    },
+    "Clipwing/skills": {
+      "head_sha": "edbefcbc34",
+      "head_date": "2026-10-21T10:00:47Z",
+      "head_message": "feat: add real-sfx skill",
+      "recent": [
+        {
+          "sha": "edbefcbc34",
+          "date": "2026-10-21T10:00:47Z",
+          "message": "feat: add real-sfx skill"
+        },
+        {
+          "sha": "6512de8952",
+          "date": "2026-10-15T07:10:22Z",
+          "message": "fix: drop arrow from hyperframes-to-after-effects headings"
+        },
+        {
+          "sha": "7f796cd0b5",
+          "date": "2026-10-13T15:15:56Z",
+          "message": "Redirect public catalog to branded clipwing.pro pages"
+        }
+      ]
+    },
+    "acamposuribe/p5.brush": {
+      "head_sha": "df7e4a47e3",
+      "head_date": "2026-11-30T16:17:39Z",
+      "head_message": "Release 3.3.2: spray dots draw as full-opacity pixels, as in 2.x",
+      "recent": [
+        {
+          "sha": "df7e4a47e3",
+          "date": "2026-11-30T16:17:39Z",
+          "message": "Release 3.3.2: spray dots draw as full-opacity pixels, as in 2.x"
+        },
+        {
+          "sha": "83538e1f89",
+          "date": "2026-11-30T16:01:29Z",
+          "message": "3.3.1: custom tips draw in pixels again, with ink by default"
+        },
+        {
+          "sha": "bba52b0ed3",
+          "date": "2026-11-30T15:43:18Z",
+          "message": "Release 3.3.1: spray keeps crisp specks at density 1"
+        }
+      ]
+    },
+    "47thtechcorner/RayCodes_Forma": {
+      "head_sha": "ee50e9dc99",
+      "head_date": "2026-12-05T18:01:20Z",
+      "head_message": "Initial commit: Forma 3D engine setup, inputs, and interactive viewers",
+      "recent": [
+        {
+          "sha": "ee50e9dc99",
+          "date": "2026-12-05T18:01:20Z",
+          "message": "Initial commit: Forma 3D engine setup, inputs, and interactive viewers"
+        }
+      ]
+    },
+    "wrong-nebula/sculta": {
+      "head_sha": "f50ff23afa",
+      "head_date": "2026-12-14T09:00:36Z",
+      "head_message": "Mark post-release builds as 0.4.8-dev (#746)",
+      "recent": [
+        {
+          "sha": "f50ff23afa",
+          "date": "2026-12-14T09:00:36Z",
+          "message": "Mark post-release builds as 0.4.8-dev (#746)"
+        },
+        {
+          "sha": "72f85d57e7",
+          "date": "2026-12-14T08:53:18Z",
+          "message": "Release Sculta 0.4.7 with tested npm and native packages (#376)"
+        },
+        {
+          "sha": "0458c438b5",
+          "date": "2026-12-14T08:41:18Z",
+          "message": "Mark post-release builds as 0.4.8-dev and document the weekly release checks"
+        }
+      ]
+    },
+    "wrong-nebula/hullyeah": {
+      "head_sha": "da43dee73d",
+      "head_date": "2026-12-09T06:39:12Z",
+      "head_message": "Make uv_pack near-linear on dense meshes with thousands of charts",
+      "recent": [
+        {
+          "sha": "da43dee73d",
+          "date": "2026-12-09T06:39:12Z",
+          "message": "Make uv_pack near-linear on dense meshes with thousands of charts"
+        },
+        {
+          "sha": "5813da586f",
+          "date": "2026-12-05T15:58:07Z",
+          "message": "Repair winding across GLB shading seams per part (#11)"
+        },
+        {
+          "sha": "f762877261",
+          "date": "2026-12-05T15:09:25Z",
+          "message": "Describe general cross-engine goal planning (#10)"
+        }
+      ]
+    },
+    "wrong-nebula/bonedry": {
+      "head_sha": "be28c17ceb",
+      "head_date": "2026-12-10T21:38:51Z",
+      "head_message": "chore(release): align v0.2.0 versions, fix macOS release runners, and update SKILL.md",
+      "recent": [
+        {
+          "sha": "be28c17ceb",
+          "date": "2026-12-10T21:38:51Z",
+          "message": "chore(release): align v0.2.0 versions, fix macOS release runners, and update SKILL.md"
+        },
+        {
+          "sha": "336d4b4876",
+          "date": "2026-12-09T18:50:30Z",
+          "message": "fix(tx,mcp): clear undo history, checkpoints, and session buffers on tx reset"
+        },
+        {
+          "sha": "8a24102c8b",
+          "date": "2026-12-09T11:50:03Z",
+          "message": "feat: PIS refiner port and Phase 0 sweep (PIS RFC step 3: FAIL) (#14)"
+        }
+      ]
+    },
+    "wrong-nebula/jolteon": {
+      "head_sha": "211fdc43be",
+      "head_date": "2026-12-10T16:38:55Z",
+      "head_message": "Merge pull request #33 from wrong-nebula/feat/sculta-quality-pipeline",
+      "recent": [
+        {
+          "sha": "211fdc43be",
+          "date": "2026-12-10T16:38:55Z",
+          "message": "Merge pull request #33 from wrong-nebula/feat/sculta-quality-pipeline"
+        },
+        {
+          "sha": "ec07c2727c",
+          "date": "2026-12-10T16:38:06Z",
+          "message": "Merge remote-tracking branch 'origin/main' into feat/sculta-quality-pipeline"
+        },
+        {
+          "sha": "f54039cc7c",
+          "date": "2026-12-10T16:31:09Z",
+          "message": "feat(ir,cpu,gpu,dsl): Phases 2-5 photorealism pipeline (bevel/wear/joint RT probes, OBB foil decals, C2 Nyquis"
+        }
+      ]
+    },
+    "WordPress/openverse": {
+      "head_sha": "3bfeb014b8",
+      "head_date": "2026-12-14T10:07:58Z",
+      "head_message": "Upgrade the API to Django 6.0 and serve media views asynchronously (#5936)",
+      "recent": [
+        {
+          "sha": "3bfeb014b8",
+          "date": "2026-12-14T10:07:58Z",
+          "message": "Upgrade the API to Django 6.0 and serve media views asynchronously (#5936)"
+        },
+        {
+          "sha": "be28078912",
+          "date": "2026-12-11T18:39:47Z",
+          "message": "Load related media only on the client (#5930)"
+        },
+        {
+          "sha": "a4898ca025",
+          "date": "2026-12-11T18:30:00Z",
+          "message": "Skip the staging Playwright and k6 runs after staging frontend deploys (#5929)"
         }
       ]
     }

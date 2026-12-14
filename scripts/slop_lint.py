@@ -83,15 +83,20 @@ def inspect_mp4_slop(mp4: Path, end_hold_max: float, allow_indigo: bool, precut_
             flat_run = 0
 
     diffs = np.mean(np.abs(luma[1:] - luma[:-1]), axis=(1, 2))
+    # Also measure chroma delta (Clipwing fine motion detector) so pastel/hue-only animations aren't missed
+    chroma_u = rgb[..., 0] - rgb[..., 1]
+    chroma_v = rgb[..., 2] - rgb[..., 1]
+    chroma_diffs = np.mean(np.abs(chroma_u[1:] - chroma_u[:-1]) + np.abs(chroma_v[1:] - chroma_v[:-1]), axis=(1, 2)) * 255.0
+    motion_diffs = np.maximum(diffs, chroma_diffs * 0.85)
     end_still_samples = 0
-    for d in reversed(diffs):
+    for d in reversed(motion_diffs):
         if d < 0.35:
             end_still_samples += 1
         else:
             break
     end_hold_s = round(end_still_samples / sample_fps, 2)
 
-    cuts = [round((i + 1) / sample_fps, 2) for i, d in enumerate(diffs) if d > 16.0]
+    cuts = [round((i + 1) / sample_fps, 2) for i, d in enumerate(motion_diffs) if d > 16.0]
     if precut_out and cuts:
         export_precut_strip(mp4, cuts[:6], precut_out)
 

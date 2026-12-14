@@ -108,23 +108,30 @@ def fit_draft_viewport(page, vw: int, vh: int, is_draft: bool):
 
 
 def check_layout(page, dur: float, fps: int, step_s: float = 0.25):
-    """Check window.LAYOUT for text-vs-text or text-vs-subtitle-band overlaps."""
+    """Check window.LAYOUT / window.TEXTS for overlaps, subtitle intrusions, and reading-time holds."""
     times = [round(i * step_s, 3) for i in range(int(dur / step_s) + 1)]
     hits = {}
     sub_hits = []
-    all_boxes = page.evaluate(
+    vw_wh = page.evaluate("() => ({ w: innerWidth, h: innerHeight, hasTexts: typeof window.TEXTS === 'function' })")
+    VW, VH = int(vw_wh["w"]), int(vw_wh["h"])
+    sampled = page.evaluate(
         """async (ts) => {
             const out = [];
             for (const t of ts) {
                 if (window.seek) await window.seek(t, true);
                 else if (window.draw) window.draw(Math.round(t * (window.FPS || 30)));
-                out.push(window.LAYOUT || []);
+                const extraTexts = typeof window.TEXTS === 'function' ? (window.TEXTS(t) || []) : [];
+                out.push({ layout: window.LAYOUT || [], extraTexts });
             }
             return out;
         }""",
         times,
     )
-    for t, boxes in zip(times, all_boxes):
+
+    seen_text = {}
+    partial_text = {}
+    for t, sample in zip(times, sampled):
+        boxes = sample["layout"]
         texts = [b for b in boxes if b.get("kind") == "text" and b.get("w", 0) > 0 and b.get("h", 0) > 0]
         keeps = [b for b in boxes if b.get("kind") == "keep" and b.get("w", 0) > 0 and b.get("h", 0) > 0]
         for i in range(len(texts)):
@@ -151,13 +158,54 @@ def check_layout(page, dur: float, fps: int, step_s: float = 0.25):
             if "subtitle" not in a["id"].lower():
                 if a["y"] + a["h"] > 930 and a["y"] < 1045:
                     sub_hits.append((a["id"], t, round(a["y"]), round(a["y"] + a["h"])))
-    if not hits and not sub_hits:
-        print(f"LAYOUT_CHECK: CLEAN ({len(times)} sampled timestamps)")
+
+        # Accumulate readcheck hold spans for any text items exposing `.text` or via `window.TEXTS(t)`
+        read_items = [
+            {"id": str(b["id"]), "text": b["text"], "x0": b["x"], "y0": b["y"], "x1": b["x"] + b["w"], "y1": b["y"] + b["h"], "pass": bool(b.get("pass"))}
+            for b in texts if b.get("text")
+        ] + [
+            {"id": str(b["id"]), "text": b.get("text", ""), "x0": b["x0"], "y0": b["y0"], "x1": b["x1"], "y1": b["y1"], "pass": bool(b.get("pass"))}
+            for b in sample["extraTexts"] if b.get("text")
+        ]
+        vis_keys = set()
+        for b in read_items:
+            if b["pass"]:
+                continue
+            key = f"{b['id']}\0{b['text']}"
+            in_bounds = b["x0"] >= 0 and b["y0"] >= 0 and b["x1"] <= VW and b["y1"] <= VH
+            if not in_bounds:
+                partial_text.setdefault(key, {"id": b["id"], "text": b["text"], "t0": t})
+                continue
+            vis_keys.add(key)
+            rec = seen_text.setdefault(key, {"id": b["id"], "text": b["text"], "t0": t, "run": 0.0, "done": False})
+            if not rec["done"]:
+                rec["run"] = min(t + step_s, dur) - rec["t0"]
+        for k, rec in seen_text.items():
+            if k not in vis_keys:
+                rec["done"] = True
+
+    read_fails = []
+    for k, rec in seen_text.items():
+        partial_text.pop(k, None)
+        chars = [ch for ch in rec["text"] if not ch.isspace()]
+        cjk = sum(1 for ch in chars if "\u4e00" <= ch <= "\u9fff" or "\u3040" <= ch <= "\u30ff" or "\uac00" <= ch <= "\ud7af")
+        other = len(chars) - cjk
+        need = max(1.5, cjk / 4.5 + other / 15.0 + 1.5)
+        if rec["run"] + 1e-6 < need:
+            read_fails.append(f"READCHECK_TOO_BRIEF: {rec['id']} at {rec['t0']:.2f}s got {rec['run']:.2f}s < need {need:.2f}s ({rec['text'][:24]!r})")
+    for rec in partial_text.values():
+        read_fails.append(f"READCHECK_OUT_OF_FRAME: {rec['id']} at {rec['t0']:.2f}s ({rec['text'][:24]!r})")
+
+    if not hits and not sub_hits and not read_fails:
+        extra = f", readcheck={len(seen_text)} texts" if seen_text else ""
+        print(f"LAYOUT_CHECK: CLEAN ({len(times)} sampled timestamps{extra})")
         return True
     for k, ts in hits.items():
         print(f"COLLISION: {k} at t={ts[:6]}")
     for sid, t, y0, y1 in sub_hits[:10]:
         print(f"SUBTITLE_BAND_INTRUSION: {sid} (y={y0}..{y1}) at t={t}")
+    for rf in read_fails[:10]:
+        print(rf)
     return False
 
 

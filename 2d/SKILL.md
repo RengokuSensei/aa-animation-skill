@@ -1,0 +1,26 @@
+---
+name: aa-animation-2d
+description: 2D animation and editorial diagram modules for aa-animation-skill v4.0 (p5.brush v3.3.2 standalone painterly watercolor/hatch/flowfield engine, DoodleRig animate-on-twos ink, CartoonRig cel characters, DiagramKit 4-tone isometric instrumentation, Exploded Axonometric SVG, Manim math, and BoneDry 2D XPBD/IK vector rigging).
+---
+
+# 2D Animation & Diagram Production Guide
+
+Pick the exact 2D tool that fits the visual metaphor — never render sterile boxes or hand-drawn gradients when painterly media or sharp engineering schematics clarify the story better.
+
+## 1. Engine Matrix
+
+| Visual Style | Module / Tool | Key Rule |
+|---|---|---|
+| **Painterly watercolor washes, charcoal, pastel, hatched editorial illustrations** | `lib/vendor/brush.js` (`p5.brush v3.3.2` Standalone) + `2d/p5_brush_bridge.js` | **Zero p5.js required.** Create once per draw, call `brush.seed(k)` deterministically for `window.seek(t)`, clear (`brush.clear()`) and always flush with `brush.render()`! |
+| **Hand-drawn whiteboard ink, woodcut hatch & sequential pen reveals** | `lib/motion_engine/doodle_rig.js` + `StageCore.animateOnTwos(t, 12)` | Animate character/stroke cel boil at **12 fps (on-twos)** while moving camera smoothly at **30/60 fps** (`lemo-opuscar` craft rule). Freeze hatch vertices on creation. |
+| **2D cel-shaded scientists, expressions, props & chalkboards** | `lib/motion_engine/cartoon_rig.js` + `StageCore` | Drive blinking/speech bounce via `StageCore.mulberry32` and rhythmic cues via `beatPunch`. |
+| **Isometric engineering apparatus, pipelines & circuit signals** | `lib/motion_engine/diagram_kit.js` | 4-tone cel shading, signal pulse particles (`drawSignalEdge`), monospace `tabular-nums` live readouts (`StageCore.formatCounter`). |
+| **Exploded mechanical/software stacks (SVG)** | 2:1 dimetric SVG (`x - y, (x + y)/2 - z`) | `4/10` visual density (`<=9` nodes), max `1-2` accent parts, **zero shadows**, horizontal non-crossing leaders (`diagram-design` rules). |
+| **Vector derivations, equations & symbolic proofs** | `Manim` / `StageCore.drawPolylineProgress` + `lib/vendor/katex.min.js` | Composite clean alpha plates over V1/V2 backgrounds using Screen/Normal blend. |
+| **2D articulated vector skeletons, ragdolls & XPBD cloth** | `bonedry` (`assembly_2d()`, `load_svg()`, `ik_track`, `cloth_sim`) | Export clean `.anim.svg`, `.spine.json`, or transparent PNG sprite strips into `StageCore`. |
+
+## 2. Paint Order & Readability Floor
+
+- Titles `>= 56px`, labels `>= 32px` (mobile phone readable).
+- Register every on-screen text block with `StageCore.claimText(ctx, id, fullText, x, y, w, h)` so `render_seek.py --layout-check` verifies both **zero collisions** and **`readcheck` minimum screen hold** (`max(1.5s, cjk/4.5 + latin/15 + 1.5s)`).
+- Pair `StageCore.LOOKS` (`wall`, `paper`, `slate`, `charcoal`, `studio`, `blueprint`, `night`) consistently across `p5.brush`, `DiagramKit`, and typography.

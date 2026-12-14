@@ -260,12 +260,83 @@ def clock(seed: int, dur: float = 4.0):
     return out
 
 
+def whoosh_sub(seed: int, dur: float = 0.48):
+    """earshot-calibrated pro motion whoosh: warm 35-145Hz anchor, falling spectral centroid (-2.3 oct), peak straddles cut."""
+    n = n_of(dur)
+    t = np.arange(n) / SR
+    u = t / max(dur, 1e-6)
+    swell = np.sin(np.pi * np.clip(u ** 0.85, 0.0, 1.0)) ** 1.4
+    air = band_noise(n, sweep(420, 95, n, 0.7), sweep(2800, 480, n, 0.7), swell, seed=seed, tilt=-0.8) * 0.62
+    sub = np.sin(2 * np.pi * np.cumsum(sweep(115, 42, n, 0.75)) / SR) * swell * 0.55
+    return air + sub
+
+
+def riser_stutter(seed: int, dur: float = 1.6):
+    """earshot 3-layer pro riser: stutter-gated air (24ms->20ms), rising tone 1.4->6.2kHz, 55->190Hz sub drone."""
+    n = n_of(dur)
+    t = np.arange(n) / SR
+    u = t / max(dur, 1e-6)
+    concave = u ** 2.6
+    # Accelerating stutter gate modulation (~41Hz -> 50Hz)
+    gate_phase = np.cumsum(sweep(41.0, 50.0, n, 1.0) / SR)
+    gate = 0.55 + 0.45 * np.where((gate_phase % 1.0) < 0.65, 1.0, 0.12)
+    air = band_noise(n, sweep(300, 1800, n, 1.3), sweep(1400, 8200, n, 1.3), concave * gate, seed=seed) * 0.65
+    tone = np.sin(2 * np.pi * np.cumsum(sweep(1400, 6200, n, 1.8)) / SR) * (concave ** 1.2) * 0.16
+    drone = np.sin(2 * np.pi * np.cumsum(sweep(55, 190, n, 1.5)) / SR) * concave * 0.45
+    return (air + tone + drone) * envelope([(0, 0), (0.985, 1), (1, 0)], n)
+
+
+def impact_gated(seed: int, dur: float = 0.46):
+    """earshot pro impact: 82->44Hz sub punch + crisp click transient + hard-gated tail cutout."""
+    n = n_of(dur)
+    t = np.arange(n) / SR
+    gate = np.where(t < dur * 0.86, 1.0, np.clip((dur - t) / max(dur * 0.14, 1e-4), 0.0, 1.0))
+    sub = np.sin(2 * np.pi * np.cumsum(sweep(88, 44, n, 0.45)) / SR) * np.exp(-t / 0.16) * 0.90
+    transient = hit(n, 900, 4600, 0.012, seed) * 0.55
+    body = band_noise(n, 70, 260, np.exp(-t / 0.11), seed=seed + 3, tilt=-0.7) * 0.45
+    return (sub + transient + body) * gate
+
+
+def pluck(seed: int, dur: float = 1.4, freq: float = 293.66):
+    """Extended Karplus-Strong waveguide sting (D4=293.66Hz default): soft finger excitation + one-pole damping."""
+    n = n_of(dur)
+    rng = np.random.default_rng(seed)
+    period = max(8, int(round(SR / max(55.0, min(freq, 1760.0)))))
+    # Triangular plucked-string displacement + soft filtered noise burst
+    exc = np.linspace(0.0, 1.0, period)
+    mid = max(2, period // 4)
+    exc[:mid] = np.linspace(0.0, 1.0, mid)
+    exc[mid:] = np.linspace(1.0, 0.0, period - mid)
+    noise = rng.uniform(-0.35, 0.35, period)
+    ring = (exc * 0.65 + noise * 0.35).tolist()
+    out = np.zeros(n, dtype=np.float64)
+    prev = 0.0
+    loss = 0.9965 if dur >= 1.0 else 0.992
+    lp = 0.38
+    buf_len = len(ring)
+    for i in range(n):
+        idx = i % buf_len
+        cur = ring[idx]
+        nxt = ring[(idx + 1) % buf_len]
+        val = 0.5 * (cur + nxt)
+        filtered = (1.0 - lp) * val + lp * prev
+        prev = filtered
+        sample = loss * filtered
+        ring[idx] = sample
+        out[i] = sample
+    tail_n = min(n, n_of(0.06))
+    if tail_n > 0:
+        out[-tail_n:] *= np.linspace(1.0, 0.0, tail_n)
+    mx = float(np.max(np.abs(out)))
+    return out / mx * 0.85 if mx > 1e-8 else out
+
+
 SOUNDS = {
-    "whoosh": whoosh, "pop": pop, "slide": slide, "marker": marker,
+    "whoosh": whoosh, "whoosh_sub": whoosh_sub, "pop": pop, "slide": slide, "marker": marker,
     "pencil": pencil, "tick": tick, "snip": snip, "click": click,
-    "stamp": stamp, "impact": impact, "boom": boom, "ticks": ticks,
-    "shimmer": shimmer, "drop": drop, "riser": riser,
-    "heartbeat": heartbeat, "clock": clock,
+    "stamp": stamp, "impact": impact, "impact_gated": impact_gated, "boom": boom, "ticks": ticks,
+    "shimmer": shimmer, "drop": drop, "riser": riser, "riser_stutter": riser_stutter,
+    "pluck": pluck, "heartbeat": heartbeat, "clock": clock,
 }
 
 
@@ -361,7 +432,12 @@ def main() -> int:
     bed = Bed(total)
     for i, c in enumerate(cue_list):
         fn = SOUNDS[c["type"]]
-        kw = {"dur": float(c["dur"])} if "dur" in c and "dur" in inspect.signature(fn).parameters else {}
+        sig_params = inspect.signature(fn).parameters
+        kw = {}
+        if "dur" in c and "dur" in sig_params:
+            kw["dur"] = float(c["dur"])
+        if "freq" in c and "freq" in sig_params:
+            kw["freq"] = float(c["freq"])
         bed.add(
             fn(seed=100 + i, **kw),
             max(float(c["t"]), 0.0),

@@ -1,8 +1,21 @@
-# AA Animation Skill (`aa-animation-skill`)
+# AA Animation Skill (`aa-animation-skill` v4.0)
 
-A code-backed, quality-gated AI video & scientific animation studio skill for creating documentaries, technical explainers, isometric engineering figures, 2D character stories, Three.js / WebGL2 parallax visuals, Blender 5.x 3D sequences, and broadcast-compliant `1920x1080` BT.709 H.264 MP4 deliverables.
+A code-backed, domain-organized, quality-gated AI video & scientific animation studio skill for documentaries, painterly 2D illustration, isometric & exploded engineering schematics, 2D character stories, Three.js CoC DoF / WebGL2 `depthShot` visuals, Blender 5.x 3D sequences, pure-Rust CAD/mesh workflows, `earshot`-calibrated foley, and broadcast `1920x1080` BT.709 H.264 MP4 delivery.
 
-Designed for **Google Antigravity**, **ADVANCED ANALYSIS (`aa`)**, **Claude Code**, **OpenAI Codex**, or direct CLI usage — **without requiring proprietary cloud video subscriptions or external audio sample packs**.
+---
+
+## Organized Architecture (`v4.0`)
+
+Structured with **progressive disclosure** (`SKILL.md` lean router -> domain guides):
+
+- [`SKILL.md`](SKILL.md) — Lean top-level domain router & 5 Non-Negotiable Craft Floors
+- [`TOOLING.md`](TOOLING.md) — Hardware (`GTX 1650 4GB VRAM`), Flatpak NVIDIA offload, FFmpeg BT.709 & AAC headroom rules
+- [`2d/`](2d/SKILL.md) — `p5.brush` (`v3.3.2` standalone painterly engine + `2d/p5_brush_bridge.js`), `DoodleRig` (12 fps animate-on-twos cel + 30 fps camera), `CartoonRig`, `DiagramKit`, Exploded Axonometric SVG, `Manim`, `BoneDry` 2D
+- [`3d/`](3d/SKILL.md) — `Blender 5.2+` (`lib/blender5/`), `Three.js` + `3d/three_post.js` (96/48-tap physical CoC DoF bokeh + dual-pass bloom + filmic grade), `depthShot` 2.5D, `Sculta`/`Forma`, `Hullyeah`, `BoneDry`, `Jolteon` (`3d/cad_mesh_bridge.py`)
+- [`audio/`](audio/SKILL.md) — `build_sfx.py` (`21` procedural SFX incl. `whoosh_sub`, `riser_stutter`, `impact_gated`, Karplus-Strong `pluck`), `moment_finder.py --fine` (luma + chroma event detection), `extract_audio_slice.py`
+- [`qc/`](qc/SKILL.md) — `render_seek.py` (`--layout-check` + `readcheck` hold-duration verifier), `flash_check.py`, `motion_audit.py`, `slop_lint.py` (chroma + luma freeze & indigo-slop detector), `probe_mp4.sh` (true-peak & stream integrity), *Look-Name-Change* loop
+- [`sourcing/`](sourcing/openverse_fetch.py) — Openverse CC0/PDM/CC-BY media & audio search/downloader + `CREDITS.md` ledger, plus `freefield` quantized local model guard (`gpu_vram_guard.py`)
+- [`lib/`](lib/) & [`scripts/`](scripts/) — Backward-compatible runtime core (`stage_core.js`, `depthshot.js`, `diagram_kit.js`, `cartoon_rig.js`, `doodle_rig.js`, `blender5/`, `vendor/brush.js`, `vendor/three.module.min.js`)
 
 ---
 
