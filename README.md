@@ -6,6 +6,15 @@ Designed for **Google Antigravity**, **ADVANCED ANALYSIS (`aa`)**, **Claude Code
 
 ---
 
+## Official Showcase Trailer (`1080p30`, with Sound)
+
+[![AA Animation Skill v3 Showcase Trailer](assets/trailer_preview.webp)](https://github.com/RengokuSensei/aa-animation-skill/releases/download/v3.0.0/AA_SKILL_TRAILER_V3_1080P.mp4)
+
+- **Watch / Download Full `1080p30` Master (with Sound, `36.0s`, `33 MiB`):** https://github.com/RengokuSensei/aa-animation-skill/releases/download/v3.0.0/AA_SKILL_TRAILER_V3_1080P.mp4
+- **Engines Demonstrated:** Blender 5.3 Geometry Nodes + WebGL2 `depthShot` + `DoodleRig` + `CartoonRig` + `DiagramKit` + Three.js GLSL + `-14 LUFS` Procedural SFX
+
+---
+
 ## How to Use
 
 ### 1. Install Into Your Project or Agent Harness
