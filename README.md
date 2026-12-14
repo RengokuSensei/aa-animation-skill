@@ -21,11 +21,10 @@ Structured with **progressive disclosure** (`SKILL.md` lean router -> domain gui
 
 ## Official Showcase Trailer (`1080p30`, with Sound)
 
-[![AA Animation Skill v3 Showcase Trailer](assets/trailer_preview.webp)](https://github.com/RengokuSensei/aa-animation-skill/releases/download/v3.0.0/AA_SKILL_TRAILER_V3_1080P.mp4)
+[![AA Animation Skill v4 Showcase Trailer](assets/trailer_v4_preview.webp)](https://github.com/RengokuSensei/aa-animation-skill/releases/download/v4.0.0/AA_SKILL_TRAILER_V4_1080P.mp4)
 
-- **Watch / Download `1080p30` V3 Master (with Sound, `36.0s`, `33 MiB`):** https://github.com/RengokuSensei/aa-animation-skill/releases/download/v3.0.0/AA_SKILL_TRAILER_V3_1080P.mp4
-- **Latest V4 Showcase Preview (`1080p30`, `18.0s`, `-14.6 LUFS`):** Built locally in `03_motion_studio/aa_skill_showcase_v4/` (`p5.brush v3.3.2` watercolor wash -> `2:1` Exploded Axonometric stack -> `Sculta` WASM CAD + `three_post.js` physical CoC DoF bokeh -> `DoodleRig`/`CartoonRig` on-twos `12fps` cel over `30fps` thin-lens camera -> `earshot` foley + Karplus-Strong `pluck`) -> `assets/trailer_v4_preview.webp`!
-- **Engines Demonstrated:** Blender 5.3 Geometry Nodes + WebGL2 `depthShot` + `DoodleRig` + `CartoonRig` + `DiagramKit` + Three.js GLSL + `-14 LUFS` Procedural SFX
+- **Watch / Download Full `1080p30` Master (with Sound, `18.0s`, `8.5 MiB`, `-14.6 LUFS`):** https://github.com/RengokuSensei/aa-animation-skill/releases/download/v4.0.0/AA_SKILL_TRAILER_V4_1080P.mp4
+- **Engines Demonstrated:** `p5.brush v3.3.2` Standalone Watercolor Wash -> `2:1` Exploded Axonometric Stack -> Pure-Rust `Sculta` WASM CAD + `three_post.js` Physical CoC Bokeh & Glow Bloom -> `DoodleRig`/`CartoonRig` `12 fps` Animate-On-Twos over `30 fps` Thin-Lens Camera -> `earshot`-Calibrated Foley + Karplus-Strong `pluck` (`readcheck`, `flash_check`, `motion_audit`, `slop_lint`, `probe_mp4` Passed)
 
 ---
 
