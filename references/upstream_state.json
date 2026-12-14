@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-14T01:41:56Z",
+  "last_checked": "2026-12-14T02:05:12Z",
   "repos": {
     "JamesDimachkie/make-the-film": {
       "head_sha": "04f6df4952",
@@ -543,6 +543,28 @@
           "sha": "444f18c345",
           "date": "2026-12-10T20:26:46Z",
           "message": "Merge pull request #5656 from chrishavlin/cholla-answer-test-fix"
+        }
+      ]
+    },
+    "neuregex/freefield": {
+      "head_sha": "7a84ebdd86",
+      "head_date": "2026-12-09T22:57:29Z",
+      "head_message": "Docs: add FREEFIELD_BACKEND_NAME to the own-studio .env and the pod log (#34)",
+      "recent": [
+        {
+          "sha": "7a84ebdd86",
+          "date": "2026-12-09T22:57:29Z",
+          "message": "Docs: add FREEFIELD_BACKEND_NAME to the own-studio .env and the pod log (#34)"
+        },
+        {
+          "sha": "d66aadeba4",
+          "date": "2026-12-09T22:51:15Z",
+          "message": "Keep Windows downloads running while the Models panel polls (#30)"
+        },
+        {
+          "sha": "b9540bc7e6",
+          "date": "2026-11-30T09:55:22Z",
+          "message": "Gateway: on RunPod, job and output links use the pod's public URL (#26)"
         }
       ]
     }

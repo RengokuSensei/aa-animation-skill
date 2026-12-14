@@ -125,6 +125,11 @@
       "repo": "yt-project/yt",
       "url": "https://github.com/yt-project/yt.git",
       "focus": "Volumetric cosmology/astrophysics simulation data rendering"
+    },
+    {
+      "repo": "neuregex/freefield",
+      "url": "https://github.com/neuregex/freefield.git",
+      "focus": "Open-weights ComfyUI schema/workflow packs, quantized lite VRAM tiering, MoGe-2 depth maps & GPU preflight patterns"
     }
   ]
 }

@@ -45,6 +45,12 @@ The agent automatically follows the **5-Stage Quality-Gated Pipeline**:
 
 ### 3. Direct CLI Workflow (Step-by-Step Commands)
 
+#### Step 0 — Preflight GPU VRAM & Engine Budget (`freefield`-inspired Guard)
+```bash
+python3 scripts/gpu_vram_guard.py --engine blender
+python3 scripts/gpu_vram_guard.py --engine comfy_moge_depth --variant lite
+```
+
 #### Step A — Slice Narration & Detect Pauses + BPM Beats
 ```bash
 python3 scripts/extract_audio_slice.py input.mp3 \
@@ -107,7 +113,8 @@ bash scripts/probe_mp4.sh out/final.mp4 1920x1080 30
 
 | Path | Capability |
 |---|---|
-| [`SKILL.md`](SKILL.md) | 7-Engine Production Router, 5-Stage Pipeline & Anti-Slop Rules |
+| [`SKILL.md`](SKILL.md) | 8-Engine Production Router, 5-Stage Pipeline & Anti-Slop Rules |
+| [`scripts/gpu_vram_guard.py`](scripts/gpu_vram_guard.py) | Live NVIDIA VRAM, RAM, disk & quantized `lite`/cloud ComfyUI preflight router (`freefield` pattern) |
 | [`lib/motion_engine/stage_core.js`](lib/motion_engine/stage_core.js) | Seeded `mulberry32`, 7 editorial `LOOKS`, `logZoom`, `beatGrid`/`beatPunch`, Vector Law cut transitions, collision guards (`claimBox`/`placeFree`), Ken Burns plates, tabular counters |
 | [`lib/motion_engine/depthshot.js`](lib/motion_engine/depthshot.js) | WebGL2 2.5D depth-parallax still camera (true dolly `pz`, water shimmer, sway, energy line pulses, depth sprites) |
 | [`lib/motion_engine/diagram_kit.js`](lib/motion_engine/diagram_kit.js) | Isometric 4-tone mechanical/scientific projector, cylinders, animated signal traces & framed diagram plates |

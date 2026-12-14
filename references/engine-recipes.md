@@ -112,3 +112,18 @@ __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia \
 
 - **Manim (`3b1b/manim` & `ManimCommunity/manim`):** Use for mathematical derivations, orbital proofs, quantum tunneling wave-functions; export transparent alpha overlays (`manim -t`) and composite in Chromium/FFmpeg/Kdenlive.
 - **Rapier3D / Physics / Cutaways:** Pre-bake multi-body collisions, orbital N-body tracks, or mechanical linkages deterministically into typed keyframes so `seek(t)` replays backwards and forwards cleanly without physics history drift.
+
+---
+
+## 6. Engine 8: Generative Plates, MoGe-2 Depth & VRAM Guardrails (`neuregex/freefield` pattern)
+
+Adapted from open-weights ComfyUI orchestration (`freefield`):
+1. **Preflight VRAM Routing Before Heavy Passes (`scripts/gpu_vram_guard.py`):**
+   ```bash
+   python3 scripts/gpu_vram_guard.py --engine blender --variant lite
+   python3 scripts/gpu_vram_guard.py --engine comfy_ltx25 --variant lite
+   ```
+   - On `micro_4gb` GPUs (e.g. GTX 1650 Max-Q 4 GB), `gpu_vram_guard.py` enforces `<=2048px` textures, `<=24` EEVEE samples, and `<=3` Playwright workers.
+   - `MoGe-2` depth estimation (`depth-map`, `0.66 GB` peak) fits locally even on 4 GB cards and outputs grayscale depth maps ready for WebGL2 `depthshot.js`.
+   - Heavy diffusion workflows (`Wan 2.2 Fun Camera` `15.3 GB` full / `9.1 GB` lite; `FLUX 3 Klein` / `Qwen Relight` `5.3–21.5 GB`; `LTX-2.5` `27.3 GB` full / `17.8 GB` `w4a8` lite) route automatically to quantized `lite` packs (`nvfp4`/`w4a8`/`w6a8`) or Modal/RunPod offload when local VRAM is insufficient, evicting VRAM between engine switches (`POST /free` pattern).
+2. **Schema-Driven Plate & Look Grammar (`cinema-video` / `relight`):** Combine ordered camera moves (`prefix + <=3 ordered moves + prompt + tempo + lens + lighting + palette`) when generating still plates or relit historical layers before compositing them deterministically under `depthshot.js` or Blender `Footage as Light`.

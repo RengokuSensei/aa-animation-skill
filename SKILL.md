@@ -16,9 +16,9 @@ description: >-
 Produce broadcast-grade, narration-locked, physically honest animations using deterministic code engines and real QC measurements — **never raw primitive placeholders, static bullet slides, or uninspected renders**.
 **A script that exits 0 is NOT a finished video. The rendered pixels, motion curves, cut seams, and audio mix are the product.**
 
-## 1. The 7-Engine Production Router
+## 1. The 8-Engine Production Router
 
-Never force one renderer to do another engine's job. Pick the engine per shot from the **Shot Table**:
+Never force one renderer to do another engine's job. Always run `scripts/gpu_vram_guard.py` before heavy 3D/AI passes, and pick the engine per shot from the **Shot Table**:
 
 | Shot Need | Engine & Bundled Library | When to Use |
 |---|---|---|
@@ -29,6 +29,7 @@ Never force one renderer to do another engine's job. Pick the engine per shot fr
 | **3D particles, GLSL shaders, interactive cosmos** | **Three.js + `stage_core.js`** | Expanding galaxies, cosmic webs, instanced physics/fields rendered deterministically via `window.seek(t)` |
 | **Equations, orbital derivations & vector proofs** | **Manim / SVG `drawPolylineProgress`** | Transparent equation derivations and vector proofs composited cleanly over backgrounds |
 | **Beat sync, procedural foley, mix & master QC** | **`build_sfx.py` + `extract_audio_slice.py` + FFmpeg/Kdenlive** | Zero-sample 48 kHz procedural SFX, BPM/drop sync, `-14 LUFS` loudnorm, `flash_check.py`, `motion_audit.py`, `probe_mp4.sh` |
+| **Open-weights ComfyUI stills, MoGe-2 depth & relighting** | **ComfyUI / `freefield` schema + `gpu_vram_guard.py`** | Local `0.66 GB` MoGe-2 depth maps (`depthshot.js` input) or offloaded `lite` FLUX/Wan/LTX-2.5 plates gated by live GPU VRAM |
 
 **Core Craft Rules:**
 - **Frame 0 Is the Poster:** Never open on black; Frame `0` must be a clean, legible, composed visual (`YAVG > 6.0`).
@@ -92,5 +93,5 @@ Run the *"Look, Name, Change"* audit on Frame 0, final frame, both sides of ever
 - `lib/motion_engine/diagram_kit.js` — Isometric 4-tone instrumentation, cylindrical parts, animated signal traces, diagram cards.
 - `lib/motion_engine/cartoon_rig.js` — Articulated 2D cartoon scientists, painterly cosmos, chalkboards, props.
 - `lib/blender5/` — `scene_core.py` & `anim_curves.py` (Blender 5.2+ channelbag/AgX/CompositorNodeTree toolkit).
-- `scripts/` — `extract_audio_slice.py`, `render_seek.py`, `build_sfx.py`, `flash_check.py`, `motion_audit.py`, `bpy_52_lint.py`, `probe_mp4.sh`, `contact_sheet.sh`, `check_upstream_repos.py`.
+- `scripts/` — `gpu_vram_guard.py`, `extract_audio_slice.py`, `render_seek.py`, `build_sfx.py`, `flash_check.py`, `motion_audit.py`, `bpy_52_lint.py`, `probe_mp4.sh`, `contact_sheet.sh`, `check_upstream_repos.py`.
 - `references/` — `motion-grammar.md`, `camera-and-story.md`, `engine-recipes.md`, `director-pattern.md`, `upstream_watchlist.json`.
