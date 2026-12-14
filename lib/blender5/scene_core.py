@@ -75,7 +75,7 @@ def setup_cycles(scene, width=1920, height=1080, fps=24, samples=48, max_bounces
     scene.view_settings.look = 'AgX - Medium High Contrast'
 
 
-def setup_bloom(scene, name='StudioCompositor', threshold=1.1, strength=0.35, size=0.55, quality='HIGH'):
+def setup_bloom(scene, name='StudioCompositor', threshold=1.1, strength=0.35, size=0.55, quality='High'):
     """Blender 5.x CompositorNodeTree bloom (no CompositorNodeComposite)."""
     old = bpy.data.node_groups.get(name)
     if old and old.users == 0:
@@ -86,7 +86,7 @@ def setup_bloom(scene, name='StudioCompositor', threshold=1.1, strength=0.35, si
     rl.scene = scene
     glare = ng.nodes.new('CompositorNodeGlare')
     glare.inputs['Type'].default_value = 'Bloom'
-    glare.inputs['Quality'].default_value = quality
+    glare.inputs['Quality'].default_value = quality.title() if isinstance(quality, str) else quality
     glare.inputs['Threshold'].default_value = threshold
     glare.inputs['Strength'].default_value = strength
     glare.inputs['Size'].default_value = size
