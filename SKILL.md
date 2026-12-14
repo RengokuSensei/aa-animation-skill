@@ -81,6 +81,7 @@ Run the *"Look, Name, Change"* audit on Frame 0, final frame, both sides of ever
    python3 .agents/skills/aa-animation-skill/scripts/render_seek.py scene.html --shutter-subframes 4 --render out/final.mp4 --audio mix.m4a --workers 3
    python3 .agents/skills/aa-animation-skill/scripts/flash_check.py out/final.mp4
    python3 .agents/skills/aa-animation-skill/scripts/motion_audit.py out/final.mp4
+   python3 .agents/skills/aa-animation-skill/scripts/slop_lint.py out/final.mp4 --html scene.html --precut out/precut.png
    bash .agents/skills/aa-animation-skill/scripts/probe_mp4.sh out/final.mp4 1920x1080 30
    ```
 
@@ -92,6 +93,7 @@ Run the *"Look, Name, Change"* audit on Frame 0, final frame, both sides of ever
 - `lib/motion_engine/depthshot.js` — WebGL2 2.5D depth-parallax camera (`px/py/pz`, water/sway/energy masks, sprites).
 - `lib/motion_engine/diagram_kit.js` — Isometric 4-tone instrumentation, cylindrical parts, animated signal traces, diagram cards.
 - `lib/motion_engine/cartoon_rig.js` — Articulated 2D cartoon scientists, painterly cosmos, chalkboards, props.
-- `lib/blender5/` — `scene_core.py` & `anim_curves.py` (Blender 5.2+ channelbag/AgX/CompositorNodeTree toolkit).
-- `scripts/` — `gpu_vram_guard.py`, `extract_audio_slice.py`, `render_seek.py`, `build_sfx.py`, `flash_check.py`, `motion_audit.py`, `bpy_52_lint.py`, `probe_mp4.sh`, `contact_sheet.sh`, `check_upstream_repos.py`.
-- `references/` — `motion-grammar.md`, `camera-and-story.md`, `engine-recipes.md`, `director-pattern.md`, `upstream_watchlist.json`.
+- `lib/motion_engine/doodle_rig.js` — Hand-drawn tapered ink strokes, clipped woodcut hatching & sequential pen curves (`anidoodle` pattern).
+- `lib/blender5/` — `scene_core.py` & `anim_curves.py` (Blender 5.2/5.3 channelbag/AgX, `CompositorNodeTree`, `build_gn_tree`, `audit_mesh_integrity`).
+- `scripts/` — `gpu_vram_guard.py`, `extract_audio_slice.py` (`--whisperx`), `render_seek.py`, `build_sfx.py`, `flash_check.py`, `motion_audit.py`, `slop_lint.py`, `bpy_52_lint.py`, `probe_mp4.sh`, `contact_sheet.sh`, `check_upstream_repos.py`.
+- `references/` — `motion-grammar.md`, `style-recipes.md`, `huggingface-models.md`, `camera-and-story.md`, `engine-recipes.md`, `director-pattern.md`, `upstream_watchlist.json`.

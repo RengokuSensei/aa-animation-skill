@@ -198,3 +198,53 @@ def setup_terminator_rim(mat, rim_rgb=(0.35, 0.65, 1.0), strength=1.4, power=7.0
     nt.links.new(emit.outputs['Emission'], mix_sh.inputs[2])
     nt.links.new(mix_sh.outputs['Shader'], out.inputs['Surface'])
     return mat
+
+
+def audit_mesh_integrity(obj):
+    """Verify Blender 5.2/5.3 mesh asset hygiene (scale, empty materials, degenerate/zero-area faces)."""
+    issues = []
+    if obj.type != 'MESH':
+        return {'object': obj.name, 'ok': True, 'issues': []}
+    sx, sy, sz = obj.scale
+    if min(sx, sy, sz) < 0:
+        issues.append(f'negative_scale:{(round(sx, 3), round(sy, 3), round(sz, 3))}')
+    if any(abs(v - 1.0) > 0.02 for v in (sx, sy, sz)):
+        issues.append(f'unapplied_scale:{(round(sx, 3), round(sy, 3), round(sz, 3))}')
+    if not obj.data.materials or any(m is None for m in obj.data.materials):
+        issues.append('missing_material_slot')
+    zero_area = sum(1 for p in obj.data.polygons if p.area < 1e-8)
+    if zero_area:
+        issues.append(f'zero_area_faces:{zero_area}')
+    return {'object': obj.name, 'ok': not issues, 'polys': len(obj.data.polygons), 'issues': issues}
+
+
+def build_gn_tree(spec, apply_to=None):
+    """Compile a declarative EL4CTEO/blender-skills JSON GeometryNodeTree onto a datablock or modifier."""
+    name = spec.get('name', 'GN_Procedural')
+    ng = bpy.data.node_groups.new(name, 'GeometryNodeTree')
+    for direction, key in (('INPUT', 'inputs'), ('OUTPUT', 'outputs')):
+        for item in spec.get(key, []):
+            sock = ng.interface.new_socket(item[0], in_out=direction, socket_type=f'NodeSocket{item[1].title()}' if not item[1].startswith('NodeSocket') else item[1])
+            if len(item) >= 3 and hasattr(sock, 'default_value'):
+                sock.default_value = item[2]
+    g_in = ng.nodes.new('NodeGroupInput')
+    g_out = ng.nodes.new('NodeGroupOutput')
+    node_map = {'in': g_in, 'out': g_out}
+    for nid, nspec in spec.get('nodes', {}).items():
+        node = ng.nodes.new(nspec[0])
+        for prop, val in (nspec[1] if len(nspec) > 1 else {}).items():
+            setattr(node, prop, val)
+        for in_name, val in (nspec[2] if len(nspec) > 2 else {}).items():
+            if in_name in node.inputs:
+                node.inputs[in_name].default_value = val
+        node_map[nid] = node
+    for src, dst in spec.get('links', []):
+        sn, ss = src.split('.', 1)
+        dn, ds = dst.split('.', 1)
+        ng.links.new(node_map[sn].outputs[ss], node_map[dn].inputs[ds])
+    if apply_to is not None:
+        mod = apply_to.modifiers.new(name=name, type='NODES')
+        mod.node_group = ng
+        return ng, mod
+    return ng
+

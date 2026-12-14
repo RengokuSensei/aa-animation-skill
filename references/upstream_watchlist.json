@@ -130,6 +130,56 @@
       "repo": "neuregex/freefield",
       "url": "https://github.com/neuregex/freefield.git",
       "focus": "Open-weights ComfyUI schema/workflow packs, quantized lite VRAM tiering, MoGe-2 depth maps & GPU preflight patterns"
+    },
+    {
+      "repo": "Tejashmakwana/motionmaxxing",
+      "url": "https://github.com/Tejashmakwana/motionmaxxing.git",
+      "focus": "Anti-slop G0-G5 DOM & render gates, 4,300 frame-measured motion curves & causal film critique"
+    },
+    {
+      "repo": "EL4CTEO/blender-skills",
+      "url": "https://github.com/EL4CTEO/blender-skills.git",
+      "focus": "Blender 5.2/5.3 Geometry Nodes JSON recipes, PBR baking & automated mesh integrity QA"
+    },
+    {
+      "repo": "alchaincyf/huashu-art-motion",
+      "url": "https://github.com/alchaincyf/huashu-art-motion.git",
+      "focus": "36 painterly art styles, HSV blue-purple slop pixel detector & storyboard number cross-check"
+    },
+    {
+      "repo": "alexgreensh/anidoodle",
+      "url": "https://github.com/alexgreensh/anidoodle.git",
+      "focus": "Deterministic hand-drawn ink profiles, clipped hatching, woodcut/chalk mediums & multi-critic QA"
+    },
+    {
+      "repo": "Vincentwei1021/mg-styles-15",
+      "url": "https://github.com/Vincentwei1021/mg-styles-15.git",
+      "focus": "15 editorial motion design presets & typographic style palettes"
+    },
+    {
+      "repo": "LottieFiles/motion-design-skill",
+      "url": "https://github.com/LottieFiles/motion-design-skill.git",
+      "focus": "3-layer motion intent, optical choreography & personality-matched spring easings"
+    },
+    {
+      "repo": "Alchemist0823/three.quarks",
+      "url": "https://github.com/Alchemist0823/three.quarks.git",
+      "focus": "GPU-batched Three.js VFX particle emitter systems & turbulence trails"
+    },
+    {
+      "repo": "storytold/effectcraft",
+      "url": "https://github.com/storytold/effectcraft.git",
+      "focus": "Open-source Rust 308-effect motion graphics & headless compositing runtime"
+    },
+    {
+      "repo": "OpenMontageInc/OpenMontage",
+      "url": "https://github.com/OpenMontageInc/OpenMontage.git",
+      "focus": "Agentic 12-pipeline video production & reference clip deconstruction workflows"
+    },
+    {
+      "repo": "m-bain/whisperX",
+      "url": "https://github.com/m-bain/whisperX.git",
+      "focus": "Forced phoneme/word-level timestamp alignment for voice-locked motion & captions"
     }
   ]
 }

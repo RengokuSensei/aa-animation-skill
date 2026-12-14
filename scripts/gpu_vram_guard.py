@@ -31,6 +31,13 @@ ENGINE_PROFILES = {
     "comfy_flux_klein": {"vram_gb": 11.6, "lite_gb": 5.3, "note": "FLUX 3 Klein / Qwen Image Edit (needs >=8-12 GB or RAM offload)"},
     "comfy_wan_camera": {"vram_gb": 15.3, "lite_gb": 9.1, "note": "Wan 2.2 Fun Camera (9.1 GB lite; offload >=12 GB / Modal)"},
     "comfy_ltx25": {"vram_gb": 27.3, "lite_gb": 17.8, "note": "LTX-2.5 video + Klein still (17.8 GB w4a8 lite; L40S/H100)"},
+    "hf_kokoro_82m": {"vram_gb": 0.35, "lite_gb": 0.35, "note": "hexgrad/Kokoro-82M neural draft TTS (runs locally on 4GB/CPU)"},
+    "hf_depth_anything_v2": {"vram_gb": 0.25, "lite_gb": 0.20, "note": "Depth-Anything-V2-Small monocular depth -> depthShot (local 4GB OK)"},
+    "hf_whisperx_align": {"vram_gb": 2.4, "lite_gb": 1.6, "note": "m-bain/whisperX word-level alignment (fits 4GB in int8/small)"},
+    "hf_chatterbox": {"vram_gb": 3.4, "lite_gb": 2.8, "note": "ResembleAI/chatterbox TTS (tight 4GB / CPU offload recommended)"},
+    "hf_wan22_ti2v_5b": {"vram_gb": 10.5, "lite_gb": 6.8, "note": "QuantStack/Wan2.2-TI2V-5B-GGUF Q4 (>=8GB / cloud GPU)"},
+    "hf_ace_step_15": {"vram_gb": 12.0, "lite_gb": 8.5, "note": "Comfy-Org/ACE-Step-1.5 music/audio gen (cloud / 12GB+ GPU)"},
+    "hf_trellis2_3d": {"vram_gb": 18.0, "lite_gb": 14.0, "note": "microsoft/TRELLIS.2-4B image-to-3D GLB (cloud / 16-24GB GPU)"},
 }
 
 

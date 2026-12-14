@@ -12,6 +12,7 @@ Usage:
 import argparse
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -130,6 +131,28 @@ def detect_beats_and_drop(audio_path: Path):
     }
 
 
+def try_whisperx(wav_path: Path, lang: str = "en"):
+    """Optional forced word-level alignment via m-bain/whisperX CLI when installed."""
+    if not shutil.which("whisperx"):
+        return None
+    out_dir = wav_path.parent / "_wx_tmp"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    cmd = ["whisperx", str(wav_path), "--output_format", "json", "--output_dir", str(out_dir), "--compute_type", "int8", "--language", lang]
+    try:
+        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=180)
+        jfile = out_dir / (wav_path.stem + ".json")
+        if jfile.exists():
+            data = json.loads(jfile.read_text(encoding="utf-8"))
+            words = []
+            for seg in data.get("segments", []):
+                for w in seg.get("words", []):
+                    words.append({"word": w.get("word", ""), "start": w.get("start"), "end": w.get("end")})
+            return {"segments": data.get("segments", []), "word_timestamps": words}
+    except (subprocess.SubprocessError, OSError, json.JSONDecodeError):
+        return None
+    return None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("audio", help="Input audio file")
@@ -138,6 +161,8 @@ def main() -> int:
     ap.add_argument("--out", help="Output sliced WAV/MP3 path")
     ap.add_argument("--analyze", action="store_true", help="Print JSON speech pause + transcript timing")
     ap.add_argument("--beats", action="store_true", help="Extract BPM, beat grid, 4/4 bars, and musical drop")
+    ap.add_argument("--whisperx", action="store_true", help="Attempt WhisperX forced word-level alignment when available")
+    ap.add_argument("--lang", default="en", help="Language code for WhisperX (e.g. en, hi)")
     ap.add_argument("--json-out", help="Write timing JSON to file")
     args = ap.parse_args()
 
@@ -160,9 +185,13 @@ def main() -> int:
         target = out_p
         print(f"Sliced audio -> {target}")
 
-    if args.analyze or args.beats or args.json_out:
-        info = detect_pauses(target) if (args.analyze or args.json_out) else {}
-        if args.analyze or args.json_out:
+    if args.analyze or args.beats or args.whisperx or args.json_out:
+        info = detect_pauses(target) if (args.analyze or args.whisperx or args.json_out) else {}
+        if args.whisperx:
+            wx = try_whisperx(target, args.lang)
+            if wx:
+                info.update(wx)
+        if ("segments" not in info) and (args.analyze or args.json_out):
             words = try_whisper(target)
             if words is not None:
                 info["segments"] = words

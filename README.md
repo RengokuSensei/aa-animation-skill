@@ -100,10 +100,11 @@ __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia \
   flatpak run org.blender.Blender -b --factory-startup scene.blend -P render.py --python-exit-code 1
 ```
 
-#### Step F — Quality-Control Gate (Mandatory Before Publishing)
+#### Step F — Quality-Control & Anti-Slop Gates (Mandatory Before Publishing)
 ```bash
 python3 scripts/flash_check.py out/final.mp4
 python3 scripts/motion_audit.py out/final.mp4
+python3 scripts/slop_lint.py out/final.mp4 --html scene.html --precut out/precut.png
 bash scripts/probe_mp4.sh out/final.mp4 1920x1080 30
 ```
 
@@ -114,13 +115,18 @@ bash scripts/probe_mp4.sh out/final.mp4 1920x1080 30
 | Path | Capability |
 |---|---|
 | [`SKILL.md`](SKILL.md) | 8-Engine Production Router, 5-Stage Pipeline & Anti-Slop Rules |
-| [`scripts/gpu_vram_guard.py`](scripts/gpu_vram_guard.py) | Live NVIDIA VRAM, RAM, disk & quantized `lite`/cloud ComfyUI preflight router (`freefield` pattern) |
+| [`scripts/gpu_vram_guard.py`](scripts/gpu_vram_guard.py) | Live NVIDIA VRAM, RAM, disk, quantized `lite` ComfyUI & Hugging Face model tier router |
+| [`scripts/slop_lint.py`](scripts/slop_lint.py) | Anti-Slop Gates (`G2/G3/G5` debug chrome, indigo-purple pixel detector & precut seam strips) |
+| [`scripts/extract_audio_slice.py`](scripts/extract_audio_slice.py) | Precision FFmpeg WAV slicing + pauses + BPM/drop grid + `--whisperx` forced alignment |
 | [`lib/motion_engine/stage_core.js`](lib/motion_engine/stage_core.js) | Seeded `mulberry32`, 7 editorial `LOOKS`, `logZoom`, `beatGrid`/`beatPunch`, Vector Law cut transitions, collision guards (`claimBox`/`placeFree`), Ken Burns plates, tabular counters |
 | [`lib/motion_engine/depthshot.js`](lib/motion_engine/depthshot.js) | WebGL2 2.5D depth-parallax still camera (true dolly `pz`, water shimmer, sway, energy line pulses, depth sprites) |
 | [`lib/motion_engine/diagram_kit.js`](lib/motion_engine/diagram_kit.js) | Isometric 4-tone mechanical/scientific projector, cylinders, animated signal traces & framed diagram plates |
 | [`lib/motion_engine/cartoon_rig.js`](lib/motion_engine/cartoon_rig.js) | Articulated 2D cel-shaded cartoon scientists & storybook props |
-| [`lib/blender5/scene_core.py`](lib/blender5/scene_core.py) | Blender 5.2+ `BLENDER_EEVEE` / CUDA Cycles, AgX, `CompositorNodeTree` bloom, distance haze, `mix_color_node`, terminator atmospheric rim |
+| [`lib/motion_engine/doodle_rig.js`](lib/motion_engine/doodle_rig.js) | Hand-drawn tapered calligraphic strokes, clipped pen/woodcut hatching & sequential drawing engine |
+| [`lib/blender5/scene_core.py`](lib/blender5/scene_core.py) | Blender 5.2/5.3 `BLENDER_EEVEE`/Cycles, AgX, bloom, haze, terminator rim, `build_gn_tree`, `audit_mesh_integrity` |
 | [`lib/blender5/anim_curves.py`](lib/blender5/anim_curves.py) | Fritsch-Carlson `monotone_cubic` splines, damped springs, moving holds, Blender 5.x channelbag F-curve baking |
+| [`references/style-recipes.md`](references/style-recipes.md) | Editorial 8-palette cookbook, 3 motion layers & anti-slop discipline |
+| [`references/huggingface-models.md`](references/huggingface-models.md) | Open-weights HF local (`Kokoro-82M`, `Depth-Anything-V2`, `WhisperX`) vs cloud (`Wan2.2`, `TRELLIS.2`) tiers |
 | [`references/camera-and-story.md`](references/camera-and-story.md) | 3-Clock pacing, 6-layer shot sheet, camera move disambiguation, Footage-as-Light, Workprint loop |
 | [`references/motion-grammar.md`](references/motion-grammar.md) | Easing curves, 1/3 simultaneous motion rule, 7 Look presets, typography scaling, Frame-0 poster rules |
 | [`references/engine-recipes.md`](references/engine-recipes.md) | Copy-pasteable recipes across Playwright, depthShot, DiagramKit, Manim, Procedural SFX & Blender 5.x |

@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-14T02:05:12Z",
+  "last_checked": "2026-12-14T03:02:09Z",
   "repos": {
     "JamesDimachkie/make-the-film": {
       "head_sha": "04f6df4952",
@@ -68,10 +68,15 @@
       ]
     },
     "kaomei/stickman-video-director": {
-      "head_sha": "b45664e186",
-      "head_date": "2026-12-13T13:39:50Z",
-      "head_message": "docs(providers): standardize video API quotes to 720p per-second and Seedance 2.0 Mini only",
+      "head_sha": "931e883655",
+      "head_date": "2026-12-14T02:21:37Z",
+      "head_message": "docs(providers,b-mode): prioritize gpt-image-2 as default B-mode image recommendation",
       "recent": [
+        {
+          "sha": "931e883655",
+          "date": "2026-12-14T02:21:37Z",
+          "message": "docs(providers,b-mode): prioritize gpt-image-2 as default B-mode image recommendation"
+        },
         {
           "sha": "b45664e186",
           "date": "2026-12-13T13:39:50Z",
@@ -81,11 +86,6 @@
           "sha": "ef15124bd7",
           "date": "2026-12-13T13:29:16Z",
           "message": "docs(providers): make A-mode API guidance proactively helpful and strictly style-filtered"
-        },
-        {
-          "sha": "1a9448f73d",
-          "date": "2026-12-13T13:17:56Z",
-          "message": "feat(b-mode,providers): harden cross-platform B1-B10 craft, WordBoundary sync, B5 arm rig, and APIMart x DeepT"
         }
       ]
     },
@@ -415,24 +415,24 @@
       ]
     },
     "heygen-com/hyperframes": {
-      "head_sha": "da5eaa9b98",
-      "head_date": "2026-12-13T23:23:35Z",
-      "head_message": "fix(cli): init says which skills go where, asks first, and adds none to agents you don't have (#10190)",
+      "head_sha": "1d942b4516",
+      "head_date": "2026-12-14T02:28:40Z",
+      "head_message": "ci(publish): catch a lost or staged npm upload in minutes instead of waiting it out (#10185)",
       "recent": [
         {
-          "sha": "da5eaa9b98",
-          "date": "2026-12-13T23:23:35Z",
-          "message": "fix(cli): init says which skills go where, asks first, and adds none to agents you don't have (#10190)"
+          "sha": "1d942b4516",
+          "date": "2026-12-14T02:28:40Z",
+          "message": "ci(publish): catch a lost or staged npm upload in minutes instead of waiting it out (#10185)"
         },
         {
-          "sha": "f008695769",
-          "date": "2026-12-13T22:50:06Z",
-          "message": "docs: document four missing lint diagnostics (#10191)"
+          "sha": "94498f8862",
+          "date": "2026-12-14T02:17:45Z",
+          "message": "test: a test that times out says what it was still waiting on (#10201)"
         },
         {
-          "sha": "a687410dc0",
-          "date": "2026-12-13T22:40:42Z",
-          "message": "fix(render): let streaming capture span 25-90% so progress tracks frames done (#10187)"
+          "sha": "76b3dc168a",
+          "date": "2026-12-14T02:15:39Z",
+          "message": "test(share): three persistence tests ride out a CI runner stall (#10202)"
         }
       ]
     },
@@ -565,6 +565,221 @@
           "sha": "b9540bc7e6",
           "date": "2026-11-30T09:55:22Z",
           "message": "Gateway: on RunPod, job and output links use the pod's public URL (#26)"
+        }
+      ]
+    },
+    "Tejashmakwana/motionmaxxing": {
+      "head_sha": "8c8ec0f2a6",
+      "head_date": "2026-10-06T18:20:42Z",
+      "head_message": "docs: trim license line",
+      "recent": [
+        {
+          "sha": "8c8ec0f2a6",
+          "date": "2026-10-06T18:20:42Z",
+          "message": "docs: trim license line"
+        },
+        {
+          "sha": "1723d65295",
+          "date": "2026-10-06T18:13:31Z",
+          "message": "motionmaxxing: looksmaxxing for motion graphics"
+        }
+      ]
+    },
+    "EL4CTEO/blender-skills": {
+      "head_sha": "ab56338e2c",
+      "head_date": "2026-12-11T23:59:55Z",
+      "head_message": "Restore the full README from v2.0.0 (#35)",
+      "recent": [
+        {
+          "sha": "ab56338e2c",
+          "date": "2026-12-11T23:59:55Z",
+          "message": "Restore the full README from v2.0.0 (#35)"
+        },
+        {
+          "sha": "d6ac5f470e",
+          "date": "2026-12-11T23:56:31Z",
+          "message": "Simplify the README and put installation first (#33)"
+        },
+        {
+          "sha": "4f39969074",
+          "date": "2026-12-11T23:21:31Z",
+          "message": "Release Blender Agent Skills 2.0.0 (#32)"
+        }
+      ]
+    },
+    "alchaincyf/huashu-art-motion": {
+      "head_sha": "ca7faa69ef",
+      "head_date": "2026-12-11T09:09:43Z",
+      "head_message": "v1.3.2: storyboard_lint flags bright blue-purple palette colors",
+      "recent": [
+        {
+          "sha": "ca7faa69ef",
+          "date": "2026-12-11T09:09:43Z",
+          "message": "v1.3.2: storyboard_lint flags bright blue-purple palette colors"
+        },
+        {
+          "sha": "d67c6abf52",
+          "date": "2026-12-10T12:34:04Z",
+          "message": "README: make English the default, Chinese moves to README.zh-CN.md"
+        },
+        {
+          "sha": "a6fccc8534",
+          "date": "2026-12-08T03:56:58Z",
+          "message": "README: add \"More from Huashu\" footer (Bird Album, Sea Album)"
+        }
+      ]
+    },
+    "alexgreensh/anidoodle": {
+      "head_sha": "4c782c8919",
+      "head_date": "2026-12-07T17:40:31Z",
+      "head_message": "directory edition: a text-only anidoodle for Claude's plugin directory; version 0.10.2",
+      "recent": [
+        {
+          "sha": "4c782c8919",
+          "date": "2026-12-07T17:40:31Z",
+          "message": "directory edition: a text-only anidoodle for Claude's plugin directory; version 0.10.2"
+        },
+        {
+          "sha": "4ae27d2c28",
+          "date": "2026-11-05T20:35:47Z",
+          "message": "Merge pull request #21 from alexgreensh/chore/pin-file-size-checkout"
+        },
+        {
+          "sha": "04c31fdf2e",
+          "date": "2026-11-05T20:34:35Z",
+          "message": "ci: pin checkout to a commit SHA"
+        }
+      ]
+    },
+    "Vincentwei1021/mg-styles-15": {
+      "head_sha": "16afcb761f",
+      "head_date": "2026-12-09T09:14:51Z",
+      "head_message": "Merge pull request #17 from Vincentwei1021/codex/wechat-group-9-20261209",
+      "recent": [
+        {
+          "sha": "16afcb761f",
+          "date": "2026-12-09T09:14:51Z",
+          "message": "Merge pull request #17 from Vincentwei1021/codex/wechat-group-9-20261209"
+        },
+        {
+          "sha": "cd66851602",
+          "date": "2026-12-09T08:26:32Z",
+          "message": "Update WeChat community to group 9"
+        },
+        {
+          "sha": "3d7fcf76ec",
+          "date": "2026-12-05T14:35:20Z",
+          "message": "Merge pull request #16 from Vincentwei1021/codex/wechat-group-8-20261205"
+        }
+      ]
+    },
+    "LottieFiles/motion-design-skill": {
+      "head_sha": "d77a9fc8cb",
+      "head_date": "2026-11-19T09:52:19Z",
+      "head_message": "Merge pull request #7 from LottieFiles/cursor/mcp-install-fixes-a437",
+      "recent": [
+        {
+          "sha": "d77a9fc8cb",
+          "date": "2026-11-19T09:52:19Z",
+          "message": "Merge pull request #7 from LottieFiles/cursor/mcp-install-fixes-a437"
+        },
+        {
+          "sha": "4cc6b0d87a",
+          "date": "2026-11-17T15:15:35Z",
+          "message": "Fix install commands with exact client-specific syntax"
+        },
+        {
+          "sha": "2e1f3c052d",
+          "date": "2026-11-17T15:12:48Z",
+          "message": "Merge pull request #6 from LottieFiles/cursor/creator-mcp-handoff-a437"
+        }
+      ]
+    },
+    "Alchemist0823/three.quarks": {
+      "head_sha": "9d0445c594",
+      "head_date": "2026-11-17T00:04:42Z",
+      "head_message": "Merge pull request #117 from Alchemist0823/feature/webgpu-renderer",
+      "recent": [
+        {
+          "sha": "9d0445c594",
+          "date": "2026-11-17T00:04:42Z",
+          "message": "Merge pull request #117 from Alchemist0823/feature/webgpu-renderer"
+        },
+        {
+          "sha": "06f6d1153d",
+          "date": "2026-11-16T23:56:59Z",
+          "message": "Bump version to 0.18.0"
+        },
+        {
+          "sha": "0dc788fac0",
+          "date": "2026-11-16T23:32:51Z",
+          "message": "Benchmark: 50-batch scenario in the default matrix, show compile time"
+        }
+      ]
+    },
+    "storytold/effectcraft": {
+      "head_sha": "2fed98c30d",
+      "head_date": "2026-12-13T17:39:38Z",
+      "head_message": "#3845: every pane of a 2- or 4-view layout takes the pointer; side panes render in the background (#3850)",
+      "recent": [
+        {
+          "sha": "2fed98c30d",
+          "date": "2026-12-13T17:39:38Z",
+          "message": "#3845: every pane of a 2- or 4-view layout takes the pointer; side panes render in the background (#3850)"
+        },
+        {
+          "sha": "416adf66d7",
+          "date": "2026-12-12T23:55:17Z",
+          "message": "Merge pull request #4805"
+        },
+        {
+          "sha": "d68377a628",
+          "date": "2026-12-12T23:55:17Z",
+          "message": "Merge pull request #4803"
+        }
+      ]
+    },
+    "OpenMontageInc/OpenMontage": {
+      "head_sha": "816c0f8aa4",
+      "head_date": "2026-12-11T17:44:34Z",
+      "head_message": "feat(3d): add Meshy as a 3d_asset_generation provider (#1001)",
+      "recent": [
+        {
+          "sha": "816c0f8aa4",
+          "date": "2026-12-11T17:44:34Z",
+          "message": "feat(3d): add Meshy as a 3d_asset_generation provider (#1001)"
+        },
+        {
+          "sha": "693e182fa6",
+          "date": "2026-12-11T17:44:28Z",
+          "message": "fix(CinematicRenderer): prevent slowed clips ending early with black frames (#855) (#858)"
+        },
+        {
+          "sha": "8d0d8ee2a6",
+          "date": "2026-12-11T17:31:24Z",
+          "message": "fix(tests): decode Node stdout as UTF-8 in terminal pacing test (#1022)"
+        }
+      ]
+    },
+    "m-bain/whisperX": {
+      "head_sha": "8d8e43bf36",
+      "head_date": "2026-11-21T12:32:21Z",
+      "head_message": "Update README.md",
+      "recent": [
+        {
+          "sha": "8d8e43bf36",
+          "date": "2026-11-21T12:32:21Z",
+          "message": "Update README.md"
+        },
+        {
+          "sha": "b904f02b7e",
+          "date": "2026-11-12T17:34:05Z",
+          "message": "Merge pull request #1483 from li-lizhe/ascend-npu-device"
+        },
+        {
+          "sha": "7840073bf9",
+          "date": "2026-11-12T17:21:40Z",
+          "message": "feat: handle CTranslate2 device fallback for non-CUDA accelerators"
         }
       ]
     }
