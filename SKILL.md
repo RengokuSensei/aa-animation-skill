@@ -1,106 +1,96 @@
 ---
-name: upsc-documentary-animation
+name: aa-animation-skill
 description: >-
-  Code-backed, quality-gated animation production skill for UPSC documentary films,
-  scientific explainers, and cosmic/3D motion graphics. Routes each shot to the
-  right engine (Blender 5.3+ with scene_core & channelbag anim_curves, Three.js,
-  HTML/Canvas stage_core.js + Playwright render_seek.py, Remotion, Manim, FFmpeg/Kdenlive),
-  enforces the Vector Law for seamless cuts, measured narration sync, anti-slop
-  craft bans, automated layout/motion audits, and mandatory contact-sheet QC.
-  Use when creating, directing, scripting, rendering, or reviewing any video,
-  scene, or animation in this project.
+  AA Animation Skill — Code-backed, quality-gated multi-engine production skill
+  for documentary films, scientific visualizations, interactive isometric/diagram
+  explainers, 2D character stories, physics simulations, and broadcast 1080p BT.709
+  MP4 delivery. Routes every shot cleanly across Blender 5.x, HTML/Canvas/Three.js,
+  WebGL2 2.5D depthShot parallax, isometric DiagramKit, cartoon/whiteboard rigs,
+  Manim, and procedural FFT foley synthesis + automated flash/motion/MP4 audits.
+  Use when scripting, storyboarding, animating, rendering, sound-designing, or
+  reviewing any code-driven video or explainer.
 ---
 
-# UPSC Documentary & Scientific Animation Engine
+# AA Animation Skill (7-Engine Code-to-Film Production System)
 
-Produce broadcast-grade, scientifically honest, narration-locked animations using real ported code modules — **never half-baked scripts or text-slide templates**.
-**A script that exits 0 is NOT a finished video. The rendered pixels, motion, edit, and sound are the product.**
+Produce broadcast-grade, narration-locked, physically honest animations using deterministic code engines and real QC measurements — **never raw primitive placeholders, static bullet slides, or uninspected renders**.
+**A script that exits 0 is NOT a finished video. The rendered pixels, motion curves, cut seams, and audio mix are the product.**
 
-## 1. The 5-Engine Production Router
+## 1. The 7-Engine Production Router
 
-Never force one tool to do another tool's job. Pick the engine per shot from the **Shot Table**:
+Never force one renderer to do another engine's job. Pick the engine per shot from the **Shot Table**:
 
-| Shot Need | Engine & Code Library | When to Use |
+| Shot Need | Engine & Bundled Library | When to Use |
 |---|---|---|
-| **Cinematic 3D, planets, spacecraft, SDF forms** | **Blender 5.3 + `lib/blender5/`** | Stars, nebula, Earth, spacecraft (`jwst.glb`), physical props, closed-form shader haze |
-| **Cartoon scientists, storybook worlds & props** | **Canvas `cartoon_rig.js` + `stage_core.js`** | Illustrated Kurzgesagt-style scientists (blinking, expressions, 2-bone arms), cosmic balloons, Holmdel Horn Antenna, pigeons, vintage CRT TV (~20+ fps, zero Blender CPU overload) |
-| **3D particles, GLSL shaders, interactive cosmos** | **Three.js + `lib/motion_engine/stage_core.js`** | Expanding galaxy fields, primeval-atom/spacetime grids, cosmic web via `seek(t)` + GPU offload |
-| **Archival docs, Ken Burns photos, SVG plots, kinetic type** | **HTML/Canvas `stage_core.js` + `scripts/render_seek.py`** | Historical portraits, newspaper headlines, `v = H0 d` plots, timelines, PYQ cards |
-| **Equations, vector fields, geometry proofs** | **Manim (CE) / SVG `drawPolylineProgress`** | Mathematical derivations, orbital proofs (use SVG draw-on if Manim not installed) |
-| **Real astrophysical / volumetric datasets** | **`yt` / ParaView / NASA SVS / ESA** | Authentic observational maps (`Planck CMBR`, `JWST`, `ALMA HL Tau`) |
-| **Audio mix, sync, color & final export** | **FFmpeg + Kdenlive + Audacity** | Stem slicing, `-14 LUFS` loudnorm, BT.709 H.264 export, multi-track edit |
+| **Cinematic 3D, planets, spacecraft, real light transport** | **Blender 5.2+ (`lib/blender5/`)** | Celestial bodies, physical cutaway lighting, atmospheric terminator rims (`setup_terminator_rim`), **Footage as Light** projected texture beams |
+| **Animated 2.5D archival/AI stills** | **WebGL2 `depthshot.js`** | Photo/plate + depth map (`px/py/pz` true dolly parallax, 6-subframe shutter blur, water/energy masks, flying depth sprites) |
+| **2D characters, chalkboards & storybook scenes** | **`cartoon_rig.js` + `stage_core.js`** | Illustrated cel-shaded scientists, expressions, speech bounce, procedural props (~20+ fps, zero 3D render overhead) |
+| **Isometric instruments, circuits & statecharts** | **`diagram_kit.js` + `stage_core.js`** | 4-tone isometric apparatus, signal-trace paths, live `tabular-nums` readouts (`"The physical structure IS the explanation"`) |
+| **3D particles, GLSL shaders, interactive cosmos** | **Three.js + `stage_core.js`** | Expanding galaxies, cosmic webs, instanced physics/fields rendered deterministically via `window.seek(t)` |
+| **Equations, orbital derivations & vector proofs** | **Manim / SVG `drawPolylineProgress`** | Transparent equation derivations and vector proofs composited cleanly over backgrounds |
+| **Beat sync, procedural foley, mix & master QC** | **`build_sfx.py` + `extract_audio_slice.py` + FFmpeg/Kdenlive** | Zero-sample 48 kHz procedural SFX, BPM/drop sync, `-14 LUFS` loudnorm, `flash_check.py`, `motion_audit.py`, `probe_mp4.sh` |
 
-**Anti-"Programmer Art" & Anti-Slide Guardrails:**
-- Never build complex models from raw `bpy.ops.mesh.primitive_*` with neon emission.
-- Never replace visual storytelling with dark-box bullet slides (`Zone I` vs `Zone II`). Every spoken entity/concept must appear **visually** (real archival photo, 3D/WebGL cosmic simulation, animated graph, or physical metaphor) filling `60-80%` of the frame!
+**Core Craft Rules:**
+- **Frame 0 Is the Poster:** Never open on black; Frame `0` must be a clean, legible, composed visual (`YAVG > 6.0`).
+- **One Subject, Zero Slop:** Fill `60–80%` of usable frame height/width; never ship dark-box bullet slides or unmotivated neon-purple/cyan glows. Pick one palette per film (`StageCore.LOOKS`: `wall`, `slate`, `charcoal`, `paper`, `studio`, `blueprint`, `night`).
+- **Log-Space Zoom + Vector Law Seams:** Always interpolate zoom in log space (`StageCore.logZoom`) and preserve axis, direction sign, and velocity across continuous cuts (`cutTheCurveExit/Entry`, `zoomThroughExit/Entry`).
 
 ---
 
 ## 2. The 5-Stage Quality-Gated Pipeline
 
-### Stage 1: Measured Audio Clock & Shot Table
-1. **Measure Audio First:** Slice the exact narration stem and extract pause/word timestamps before setting keyframes:
+### Stage 1: Measure Audio Clock, BPM Grid & Six-Layer Shot Table
+1. Slice the audio stem and detect pauses, word timestamps, BPM, and drops before keyframing:
    ```bash
-   python3 .agents/skills/upsc-documentary-animation/scripts/extract_audio_slice.py \
-     audio.mp3 --start S --end E --out slice.wav --analyze --json-out timing.json
+   python3 .agents/skills/aa-animation-skill/scripts/extract_audio_slice.py \
+     audio.mp3 --start S --end E --out slice.wav --analyze --beats --json-out timing.json
    ```
-2. **Lock the Brief:** Aspect (`1920x1080`), fps (`30` HTML/Three.js, `24` Blender), **1 Motion Personality** & subject-derived palette (max 1 accent color).
-3. **Shot Table + Vector Ledger:** Map every spoken beat: `time range | exact spoken line | visual action (what the viewer SEES) | engine | camera & framing | start -> end | exit/entry Vector Law | sound cue`.
+2. Establish **Three Clocks** (*story time*, *screen time*, *BPM/rhythm grid*), one Motion Personality (`references/motion-grammar.md`), and a 6-layer **Shot Table** (Subject/blocking, shot size, angle/height, lens/focus, sealed move, pacing/holds + scale reference & 180-deg screen direction).
 
-### Stage 2: Design Before Coding (Mandatory Style-Frame Gate)
-- Render static style frames at key timestamps (`--stills` in `render_seek.py` or single-frame Blender EEVEE) and tile into a contact sheet.
-- Inspect every frame with `read_file` for silhouette, `60-80%` hero scale, zero text-collision, `>= 56px` titles / `>= 32px` labels, and clear subtitle band (`y=930..1045`).
-- **Stop for visual verification** before rendering full motion.
+### Stage 2: Proof the Riskiest Shot & Inspect Stills
+- Proof your hardest transition or shader first, then render key timestamp stills (`--stills`) and a contact sheet (`--sheet`).
+- Visually inspect every still (`read_file`): `>= 56px` primary titles, `>= 32px` labels, `StageCore.fitMonospacePx()` for code, clear subtitle band (`y=930..1045` at 1080p), zero overlap.
 
-### Stage 3: Build Modular, Deterministic Scenes
-- **HTML / Three.js (`stage_core.js`):**
-  - Expose `window.seek(t)`, `window.FPS`, `window.DUR`, `window.READY`, and `window.LAYOUT`.
-  - Use `StageCore.mulberry32` (never `Math.random()`), `StageCore.cutTheCurveExit/Entry` (partial ~12% travel `230px`, matched velocity, mid-motion cut), `zoomThroughExit/Entry` / `inverseZoomExit/Entry` (Z scale-sign matched), `nudgeCurve` (`10%/65%/25%`), and `claimBox()` for collision checks.
-  - Keep a continuous verb action alive on every beat (never frozen `> 3.0s`), with `0.5-1.0s` (`15-30f`) settle holds after key info lands.
-- **Blender 5.3 (`lib/blender5/`):**
-  - Import `scene_core` (`setup_eevee`, `setup_cycles`, `setup_bloom`, `add_distance_haze`, `mesh_from_arrays`, `by_type`) and `anim_curves` (`Clip.monotone_cubic`, `Clip.spring`, `Clip.drift`, `bake_channel` via 5.x channelbags).
-  - Run `bpy_52_lint.py` before launching Blender, pass `--python-exit-code 1`, and use NVIDIA prime offload (`__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia`).
+### Stage 3: Build Modular Scenes + Early Rhythm Workprint
+- **HTML / Three.js / depthShot / DiagramKit:** Expose `window.seek(t)`, `window.FPS`, `window.DUR`, `window.READY`, and `window.LAYOUT`. Use `StageCore.mulberry32` (never `Math.random()`). Keep continuous living motion active (`<= 3.0s` frozen stretch limit).
+- **Render a fast end-to-end Workprint first** (`640x360 @ 12fps` with synced audio):
+  ```bash
+  python3 .agents/skills/aa-animation-skill/scripts/render_seek.py scene.html --workprint --render out/workprint.mp4 --audio slice.wav
+  ```
+- **Blender 5.2+:** Use `scene_core` (`setup_eevee`, `setup_cycles`, `setup_bloom`, `add_distance_haze`, `mix_color_node`, `setup_terminator_rim`, `mesh_from_arrays`) and `anim_curves` (`monotone_cubic`, `spring`, `drift`, `bake_channel`). Always pass `scripts/bpy_52_lint.py` before launching Blender.
 
-### Stage 4: Automated Audits & Draft Preview
-1. **Layout Collision Check** (HTML/Three.js):
+### Stage 4: Draft Render, Flash/Motion Audits & Adversarial Review
+```bash
+python3 .agents/skills/aa-animation-skill/scripts/render_seek.py scene.html --layout-check
+python3 .agents/skills/aa-animation-skill/scripts/render_seek.py scene.html --draft --render out/draft.mp4 --audio slice.wav
+python3 .agents/skills/aa-animation-skill/scripts/render_seek.py scene.html --sheet out/contact.png --every 2.0
+python3 .agents/skills/aa-animation-skill/scripts/flash_check.py out/draft.mp4
+python3 .agents/skills/aa-animation-skill/scripts/motion_audit.py out/draft.mp4
+```
+Run the *"Look, Name, Change"* audit on Frame 0, final frame, both sides of every cut, fastest motion, and phone readability. Fix root causes (geometry/timing numbers, never camera workarounds).
+
+### Stage 5: Procedural Foley, Full 1080p Shutter-Blur Master & Broadcast QC
+1. Synthesize clean 48 kHz action-locked foley (`whoosh`, `stamp`, `impact`, `boom`, `riser`, `shimmer`, `clock`, `room_tone`):
    ```bash
-   python3 .agents/skills/upsc-documentary-animation/scripts/render_seek.py scene.html --layout-check
+   python3 .agents/skills/aa-animation-skill/scripts/build_sfx.py --cues sfx_cues.json --out audio/sfx.wav
    ```
-2. **Draft Render & Contact Sheet:**
+2. Mix voice + SFX + ducked music (`-14 LUFS`, True Peak `<= -1.3 dBTP`).
+3. Render `1920x1080` BT.709 TV-range MP4 (add `--shutter-subframes 4` for fast camera motion blur):
    ```bash
-   python3 .agents/skills/upsc-documentary-animation/scripts/render_seek.py scene.html --render out/draft.mp4 --audio slice.wav --draft
-   python3 .agents/skills/upsc-documentary-animation/scripts/render_seek.py scene.html --sheet out/contact.png --every 2.0
+   python3 .agents/skills/aa-animation-skill/scripts/render_seek.py scene.html --shutter-subframes 4 --render out/final.mp4 --audio mix.m4a --workers 3
+   python3 .agents/skills/aa-animation-skill/scripts/flash_check.py out/final.mp4
+   python3 .agents/skills/aa-animation-skill/scripts/motion_audit.py out/final.mp4
+   bash .agents/skills/aa-animation-skill/scripts/probe_mp4.sh out/final.mp4 1920x1080 30
    ```
-3. **Motion Audit (catches frozen stretches `>3s` & black frames):**
-   ```bash
-   python3 .agents/skills/upsc-documentary-animation/scripts/motion_audit.py out/draft.mp4
-   ```
-4. **Adversarial 4-Bullet Pixel Audit** on `out/contact.png` + key stills before full 1080p render.
-
-### Stage 5: Full Render, Foley Sound & Broadcast QC
-1. Render full `1920x1080` BT.709 TV-range MP4 (`--crf 16`).
-2. Layer real-world foley SFX (shutter, paper, mechanical switch, subtle whoosh, deep cosmic swell) on exact action timestamps — **never synthetic game bleeps**. Mix at `-14 LUFS`, ducked `-9 dB` under narration.
-3. Run `probe_mp4.sh out/final.mp4 1920x1080 30` and `motion_audit.py out/final.mp4`.
 
 ---
 
-## 3. Hard Aesthetic Bans (Zero-Slop Rules)
-- **No default bullet-slide cards** or `Zone I / Zone II` summary lists.
-- **No unmotivated dark-navy + neon purple/cyan glow** or gradient-filled headings.
-- **No corner chrome** (`01 / 05`, `Step 2`, fake telemetry) unless explicitly part of a documentary frame.
-- **No linear discrete motion**; use `easeOutCubic`, `easeOutPower4`, `monotone_cubic`, or spring physics.
-- **No unverified facts**; label archival vs simulation vs artist impression honestly (`[HISTORICAL]`, `[SIMULATION]`, `[REAL OBSERVATION]`, `[ILLUSTRATION]`).
+## 3. References & Script Index
 
-## 4. Bundled Library & Scripts
-- `lib/blender5/scene_core.py` — Blender 5.x EEVEE/Cycles/AgX, CompositorNodeTree bloom, closed-form shader haze, `foreach_set` mesh builder.
-- `lib/blender5/anim_curves.py` — Fritsch-Carlson monotone splines, 2nd-order springs, moving holds, Blender 5.x channelbag baking.
-- `lib/motion_engine/stage_core.js` — Deterministic PRNG, Vector Law transitions, `nudgeCurve`, `claimBox`/`placeFree`, Ken Burns archival cards, polyline draw-on.
-- `lib/motion_engine/cartoon_rig.js` — Articulated 2D cel-shaded cartoon scientists, painterly storybook skies/hills/chalkboards, cosmic balloons, Holmdel Horn Antenna, pigeons, CRT TV.
-- `scripts/render_seek.py` — Python Playwright + NVIDIA ANGLE GL (SwiftShader fallback) deterministic stills, contact sheets, layout collision check, and parallel FFmpeg BT.709 MP4 renderer.
-- `scripts/motion_audit.py` — Automated frozen-frame (`>3s`), black-frame, and cut-spike detector.
-- `scripts/extract_audio_slice.py` — Exact audio slicer + pause/Whisper speech timestamp analyzer.
-- `scripts/bpy_52_lint.py` — 22-rule Blender 5.2/5.3 AST/token static linter.
-- `scripts/check_upstream_repos.py` & `references/upstream_watchlist.json` — Weekly upstream repo tracker checking all watched motion/3D/science repositories via GitHub API.
-- `scripts/contact_sheet.sh` & `scripts/probe_mp4.sh` — FFmpeg contact sheets & MP4 broadcast assertions.
-- `references/motion-grammar.md` & `references/engine-recipes.md` — Detailed easing/Vector Law/Blender/FFmpeg reference.
-- `references/director-pattern.md` — 4-rule director checklist (Disney movement, single-key chiaroscuro lighting, hero/close-up/wide camera variety, action-locked sound) for both `16:9` documentary scenes and `9:16` self-contained Shorts/HTML.
+- `lib/motion_engine/stage_core.js` — Deterministic PRNG, 7 `LOOKS`, Vector Law transitions, `logZoom`, `beatGrid`/`beatPunch`, `fitMonospacePx`, `formatCounter`, `claimBox`/`placeFree`.
+- `lib/motion_engine/depthshot.js` — WebGL2 2.5D depth-parallax camera (`px/py/pz`, water/sway/energy masks, sprites).
+- `lib/motion_engine/diagram_kit.js` — Isometric 4-tone instrumentation, cylindrical parts, animated signal traces, diagram cards.
+- `lib/motion_engine/cartoon_rig.js` — Articulated 2D cartoon scientists, painterly cosmos, chalkboards, props.
+- `lib/blender5/` — `scene_core.py` & `anim_curves.py` (Blender 5.2+ channelbag/AgX/CompositorNodeTree toolkit).
+- `scripts/` — `extract_audio_slice.py`, `render_seek.py`, `build_sfx.py`, `flash_check.py`, `motion_audit.py`, `bpy_52_lint.py`, `probe_mp4.sh`, `contact_sheet.sh`, `check_upstream_repos.py`.
+- `references/` — `motion-grammar.md`, `camera-and-story.md`, `engine-recipes.md`, `director-pattern.md`, `upstream_watchlist.json`.

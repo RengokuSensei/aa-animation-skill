@@ -35,6 +35,8 @@ RULES = [
     ("use-nodes", "warning", r"\.use_nodes\b", "Deprecated in 5.0: new materials/worlds already have node_tree; compositor uses scene.compositing_node_group."),
     ("node-by-name", "warning", r"nodes\[\s*['\"](?:Principled BSDF|Material Output|World Output|Background|Emission|Principled Volume)['\"]\s*\]", "Default node names follow UI language; use scene_core.by_type(tree, 'BSDF_PRINCIPLED')."),
     ("blend-method", "warning", r"\.blend_method\b", "Deprecated: use material.surface_render_method ('DITHERED' or 'BLENDED')."),
+    ("math-fraction-scalar", "error", r"\.operation\s*=\s*['\"]FRACTION['\"]", "Scalar ShaderNodeMath uses 'FRACT' in Blender 5.x (only ShaderNodeVectorMath uses 'FRACTION')."),
+    ("mix-color-inputs", "warning", r"ShaderNodeMix[^;\n]*inputs\[[12]\]", "On ShaderNodeMix RGBA mode, inputs[0]=Factor, inputs[6]=A, inputs[7]=B, outputs[2]=Result (use scene_core.mix_color_node)."),
 ]
 COMPILED = [(n, lvl, re.compile(pat), msg) for n, lvl, pat, msg in RULES]
 

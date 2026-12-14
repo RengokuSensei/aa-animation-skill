@@ -1,6 +1,94 @@
 {
-  "last_checked": "2026-12-12T04:51:56Z",
+  "last_checked": "2026-12-14T01:41:56Z",
   "repos": {
+    "JamesDimachkie/make-the-film": {
+      "head_sha": "04f6df4952",
+      "head_date": "2026-12-06T20:06:20Z",
+      "head_message": "README: link to the full announcement film with sound",
+      "recent": [
+        {
+          "sha": "04f6df4952",
+          "date": "2026-12-06T20:06:20Z",
+          "message": "README: link to the full announcement film with sound"
+        },
+        {
+          "sha": "d13eca837f",
+          "date": "2026-12-06T19:50:15Z",
+          "message": "README: the from-scratch renderer comes from the recommended setup"
+        },
+        {
+          "sha": "8da22a5d74",
+          "date": "2026-12-06T19:43:34Z",
+          "message": "Say how colab-gpu reaches Colab, drop an undefined term, number five steps"
+        }
+      ]
+    },
+    "Moh4696/cinematic-skill": {
+      "head_sha": "bf435561c6",
+      "head_date": "2026-11-09T15:35:09Z",
+      "head_message": "Drop the tutorial credit from the README, SKILL.md and PROMPT.md",
+      "recent": [
+        {
+          "sha": "bf435561c6",
+          "date": "2026-11-09T15:35:09Z",
+          "message": "Drop the tutorial credit from the README, SKILL.md and PROMPT.md"
+        },
+        {
+          "sha": "d4062be855",
+          "date": "2026-11-09T08:01:04Z",
+          "message": "Fetch open-licensed fonts where Linux and Windows lack the Mac faces"
+        },
+        {
+          "sha": "d59e465075",
+          "date": "2026-11-09T07:58:09Z",
+          "message": "Cinematic Skill 1.0.0: narrated cinematic films built from code"
+        }
+      ]
+    },
+    "AustinZ21/cinematic-skills": {
+      "head_sha": "0e5b3fe575",
+      "head_date": "2026-11-13T18:17:06Z",
+      "head_message": "Add footage-as-light: projecting moving images onto 3D form",
+      "recent": [
+        {
+          "sha": "0e5b3fe575",
+          "date": "2026-11-13T18:17:06Z",
+          "message": "Add footage-as-light: projecting moving images onto 3D form"
+        },
+        {
+          "sha": "b27ba4a491",
+          "date": "2026-11-13T18:07:12Z",
+          "message": "Add the Blender route and social-delivery rules"
+        },
+        {
+          "sha": "c462c412c6",
+          "date": "2026-11-12T08:15:47Z",
+          "message": "Initial release: shot-director and still-to-film skills"
+        }
+      ]
+    },
+    "kaomei/stickman-video-director": {
+      "head_sha": "b45664e186",
+      "head_date": "2026-12-13T13:39:50Z",
+      "head_message": "docs(providers): standardize video API quotes to 720p per-second and Seedance 2.0 Mini only",
+      "recent": [
+        {
+          "sha": "b45664e186",
+          "date": "2026-12-13T13:39:50Z",
+          "message": "docs(providers): standardize video API quotes to 720p per-second and Seedance 2.0 Mini only"
+        },
+        {
+          "sha": "ef15124bd7",
+          "date": "2026-12-13T13:29:16Z",
+          "message": "docs(providers): make A-mode API guidance proactively helpful and strictly style-filtered"
+        },
+        {
+          "sha": "1a9448f73d",
+          "date": "2026-12-13T13:17:56Z",
+          "message": "feat(b-mode,providers): harden cross-platform B1-B10 craft, WordBoundary sync, B5 arm rig, and APIMart x DeepT"
+        }
+      ]
+    },
     "iart-ai/motion-skills": {
       "head_sha": "eaa73411fc",
       "head_date": "2026-12-09T00:18:38Z",
@@ -23,93 +111,69 @@
         }
       ]
     },
-    "syklayou-glitch/video-shotcraft": {
-      "head_sha": "2b87b812ad",
-      "head_date": "2026-08-26T05:32:43Z",
-      "head_message": "feat: release video-shotcraft open-source toolkit baseline",
+    "Orkas-AI/Orkas-VideoStudio": {
+      "head_sha": "3bedf938fa",
+      "head_date": "2026-12-13T10:19:49Z",
+      "head_message": "Merge pull request #68 from Orkas-AI/docs/codex-gpt-6-3-astra",
       "recent": [
         {
-          "sha": "2b87b812ad",
-          "date": "2026-08-26T05:32:43Z",
-          "message": "feat: release video-shotcraft open-source toolkit baseline"
+          "sha": "3bedf938fa",
+          "date": "2026-12-13T10:19:49Z",
+          "message": "Merge pull request #68 from Orkas-AI/docs/codex-gpt-6-3-astra"
+        },
+        {
+          "sha": "3f635bdf85",
+          "date": "2026-12-13T06:27:17Z",
+          "message": "docs: link the GPT-6.3 Astra section to the full guide on orkas.ai"
+        },
+        {
+          "sha": "72a99f753b",
+          "date": "2026-12-13T05:33:11Z",
+          "message": "docs: add \"Make videos in Codex with GPT-6.3 Astra\" to the README"
         }
       ]
     },
-    "Remocn/remocn": {
-      "head_sha": "dcb684f238",
-      "head_date": "2026-12-06T17:56:17Z",
-      "head_message": "Merge pull request #411 from Remocn/claude/geo-task-204-mxaelrdh",
+    "lemomo-ai/lemo-opuscar": {
+      "head_sha": "439b98af08",
+      "head_date": "2026-11-26T09:48:04Z",
+      "head_message": "README thank-you cards: three to a row (thanks_cols in styleboard/art/readme.json), so the posters stay readab",
       "recent": [
         {
-          "sha": "dcb684f238",
-          "date": "2026-12-06T17:56:17Z",
-          "message": "Merge pull request #411 from Remocn/claude/geo-task-204-mxaelrdh"
+          "sha": "439b98af08",
+          "date": "2026-11-26T09:48:04Z",
+          "message": "README thank-you cards: three to a row (thanks_cols in styleboard/art/readme.json), so the posters stay readab"
         },
         {
-          "sha": "d97b556820",
-          "date": "2026-12-05T12:47:08Z",
-          "message": "docs(captions): make caption-stamp and caption-underline findable by how they look"
+          "sha": "e6fafa52a7",
+          "date": "2026-11-26T09:42:49Z",
+          "message": "README cards: column widths rounded down (6 \u00d7 16.67% passed 100% and GitHub wrapped the last thank-you card)"
         },
         {
-          "sha": "a19879d3f9",
-          "date": "2026-12-04T17:36:08Z",
-          "message": "Merge pull request #410 from Remocn/feat/remotion-sponsor"
+          "sha": "d837539418",
+          "date": "2026-11-26T09:37:38Z",
+          "message": "Thank-you films: 20,000 stars, Twenty Thousand Dominoes (0:56), one domino for every star, built in Blender fr"
         }
       ]
     },
-    "heygen-com/hyperframes": {
-      "head_sha": "4bad3c687b",
-      "head_date": "2026-12-12T03:28:37Z",
-      "head_message": "perf(ci): speed up Producer bun tests and balance integration shards (#10045)",
+    "3b1b/manim": {
+      "head_sha": "fafa083a4f",
+      "head_date": "2026-09-09T16:23:48Z",
+      "head_message": "Add VideoMobject and Sprite (#2521)",
       "recent": [
         {
-          "sha": "4bad3c687b",
-          "date": "2026-12-12T03:28:37Z",
-          "message": "perf(ci): speed up Producer bun tests and balance integration shards (#10045)"
+          "sha": "fafa083a4f",
+          "date": "2026-09-09T16:23:48Z",
+          "message": "Add VideoMobject and Sprite (#2521)"
         },
         {
-          "sha": "8de37e7a0f",
-          "date": "2026-12-12T01:53:51Z",
-          "message": "fix(studio-server): a project's codec cache keeps only its own files, by relative paths (#10035)"
+          "sha": "9d57bcf9ed",
+          "date": "2026-08-18T21:03:46Z",
+          "message": "Fix stale separator records between merged mobjects"
         },
         {
-          "sha": "a0cec0c965",
-          "date": "2026-12-12T01:23:45Z",
-          "message": "perf(ci): extract packed tarballs once and parse each JS file once in verify-packed-manifests (#10040)"
-        }
-      ]
-    },
-    "awesomeguy2323/keep-warm": {
-      "head_sha": "9d7b3b0cae",
-      "head_date": "2026-11-30T19:27:04Z",
-      "head_message": "Keep Warm: a 20-second animated short generated entirely by code",
-      "recent": [
-        {
-          "sha": "9d7b3b0cae",
-          "date": "2026-11-30T19:27:04Z",
-          "message": "Keep Warm: a 20-second animated short generated entirely by code"
-        }
-      ]
-    },
-    "mrdoob/three.js": {
-      "head_sha": "540bf9f0ec",
-      "head_date": "2026-12-11T22:36:23Z",
-      "head_message": "MeshletDrawingPipeline: Support reversedDepthBuffer (#35897)",
-      "recent": [
-        {
-          "sha": "540bf9f0ec",
-          "date": "2026-12-11T22:36:23Z",
-          "message": "MeshletDrawingPipeline: Support reversedDepthBuffer (#35897)"
-        },
-        {
-          "sha": "19185f4fe8",
-          "date": "2026-12-11T21:34:52Z",
-          "message": "Update bot.yml"
-        },
-        {
-          "sha": "9acefd93da",
-          "date": "2026-12-11T18:56:43Z",
-          "message": "TSL: Generate unused function calls as statements (#35933)"
+          "sha": "5d107b1cea",
+          "date": "2026-08-17T20:15:32Z",
+          "message": "docs: make the macOS install snippet runnable in the README (#2510)"
         }
       ]
     },
@@ -132,6 +196,265 @@
           "sha": "18320e2f0f",
           "date": "2026-11-25T19:37:37Z",
           "message": "refactor: use attribute access for the global config in manim/mobject/graphing (#5181)"
+        }
+      ]
+    },
+    "patch-gg/pixelfx": {
+      "head_sha": "5294518ce7",
+      "head_date": "2026-11-12T08:42:34Z",
+      "head_message": "Link pixelfx's page on Patch (#13)",
+      "recent": [
+        {
+          "sha": "5294518ce7",
+          "date": "2026-11-12T08:42:34Z",
+          "message": "Link pixelfx's page on Patch (#13)"
+        },
+        {
+          "sha": "044e12a45d",
+          "date": "2026-11-09T09:48:17Z",
+          "message": "pixelfx 0.3.1: say how to publish a game on Patch"
+        },
+        {
+          "sha": "a84159688a",
+          "date": "2026-10-31T08:41:17Z",
+          "message": "pixelfx 0.3.0: give the effects a body that performs them"
+        }
+      ]
+    },
+    "librosa/librosa": {
+      "head_sha": "684ed31e25",
+      "head_date": "2026-12-10T17:20:49Z",
+      "head_message": "DEPRECATE: Deprecate stereo and multi-channel inputs in wavebars (#2166)",
+      "recent": [
+        {
+          "sha": "684ed31e25",
+          "date": "2026-12-10T17:20:49Z",
+          "message": "DEPRECATE: Deprecate stereo and multi-channel inputs in wavebars (#2166)"
+        },
+        {
+          "sha": "192fd4c8ae",
+          "date": "2026-12-09T20:55:18Z",
+          "message": "Add Airspeed Velocity (asv) benchmark suite and CI workflows (#2164)"
+        },
+        {
+          "sha": "ea995db614",
+          "date": "2026-12-08T19:12:29Z",
+          "message": "FIX: interpolate complex arrays with duplicate coordinates (#2162)"
+        }
+      ]
+    },
+    "Vincentwei1021/video-shotcraft": {
+      "head_sha": "a05b9b1bd8",
+      "head_date": "2026-12-13T08:14:39Z",
+      "head_message": "Merge pull request #168 from maxcardoso-git/i18n-pt-br",
+      "recent": [
+        {
+          "sha": "a05b9b1bd8",
+          "date": "2026-12-13T08:14:39Z",
+          "message": "Merge pull request #168 from maxcardoso-git/i18n-pt-br"
+        },
+        {
+          "sha": "6ef6db74ec",
+          "date": "2026-12-13T08:04:03Z",
+          "message": "fix(workbench): translate cut transitions to Brazilian Portuguese"
+        },
+        {
+          "sha": "952a6cb176",
+          "date": "2026-12-13T08:03:25Z",
+          "message": "Merge main into Brazilian Portuguese workbench branch"
+        }
+      ]
+    },
+    "pmndrs/react-three-rapier": {
+      "head_sha": "ae5c3fede5",
+      "head_date": "2025-11-03T00:38:25Z",
+      "head_message": "Merge pull request #775 from pmndrs/changeset-release/main",
+      "recent": [
+        {
+          "sha": "ae5c3fede5",
+          "date": "2025-11-03T00:38:25Z",
+          "message": "Merge pull request #775 from pmndrs/changeset-release/main"
+        },
+        {
+          "sha": "30e12ba685",
+          "date": "2025-11-03T00:36:52Z",
+          "message": "chore(changeset): release packages"
+        },
+        {
+          "sha": "307945dff3",
+          "date": "2025-11-03T00:36:20Z",
+          "message": "Merge pull request #778 from isaac-mason/fix/joints-error-example"
+        }
+      ]
+    },
+    "elvarofficial/teardown": {
+      "head_sha": "a91262ac11",
+      "head_date": "2026-10-31T14:00:48Z",
+      "head_message": "README: show the robotic bee, scorpion and octopus",
+      "recent": [
+        {
+          "sha": "a91262ac11",
+          "date": "2026-10-31T14:00:48Z",
+          "message": "README: show the robotic bee, scorpion and octopus"
+        },
+        {
+          "sha": "e7e668cd44",
+          "date": "2026-10-30T09:28:29Z",
+          "message": "teardown: interactive 3D machine simulators for Claude Code"
+        }
+      ]
+    },
+    "wheresryan22/anatomy": {
+      "head_sha": "1482e8469b",
+      "head_date": "2026-10-18T20:20:24Z",
+      "head_message": "Printable sheets: A4 and Letter PDFs from any figure (#126)",
+      "recent": [
+        {
+          "sha": "1482e8469b",
+          "date": "2026-10-18T20:20:24Z",
+          "message": "Printable sheets: A4 and Letter PDFs from any figure (#126)"
+        },
+        {
+          "sha": "e9488296a4",
+          "date": "2026-10-15T14:14:22Z",
+          "message": "Merge pull request #81"
+        },
+        {
+          "sha": "f01770f820",
+          "date": "2026-10-15T14:14:21Z",
+          "message": "Merge pull request #75"
+        }
+      ]
+    },
+    "AirsupHQ/factory-skill": {
+      "head_sha": "9fde7554e6",
+      "head_date": "2026-10-12T23:09:24Z",
+      "head_message": "Publish under AirsupHQ",
+      "recent": [
+        {
+          "sha": "9fde7554e6",
+          "date": "2026-10-12T23:09:24Z",
+          "message": "Publish under AirsupHQ"
+        },
+        {
+          "sha": "090c5880bd",
+          "date": "2026-10-12T12:59:16Z",
+          "message": "Docs: SKILL.md, references, README, licence and launch checklist"
+        },
+        {
+          "sha": "7fe20a7c14",
+          "date": "2026-10-12T12:59:16Z",
+          "message": "Six example factories made with the skill"
+        }
+      ]
+    },
+    "tunglt1810/tinycharts": {
+      "head_sha": "be8a26ff3d",
+      "head_date": "2026-11-27T06:29:37Z",
+      "head_message": "Pages site: Cozy landing page, interactive gallery and MP4 previews (#2)",
+      "recent": [
+        {
+          "sha": "be8a26ff3d",
+          "date": "2026-11-27T06:29:37Z",
+          "message": "Pages site: Cozy landing page, interactive gallery and MP4 previews (#2)"
+        },
+        {
+          "sha": "d235714ffe",
+          "date": "2026-11-15T08:49:26Z",
+          "message": "Merge pull request #1 from tunglt1810/audit-cleanup"
+        },
+        {
+          "sha": "2554970159",
+          "date": "2026-11-08T15:47:28Z",
+          "message": "feat: tinycharts skill: hand-drawn statechart sheets, 28 diagram types, isometric tech icons"
+        }
+      ]
+    },
+    "Aryanutkarsh/SeeCode": {
+      "head_sha": "99252b4273",
+      "head_date": "2026-11-24T12:05:08Z",
+      "head_message": "chore(release): v0.6.5",
+      "recent": [
+        {
+          "sha": "99252b4273",
+          "date": "2026-11-24T12:05:08Z",
+          "message": "chore(release): v0.6.5"
+        },
+        {
+          "sha": "988bb4d5ec",
+          "date": "2026-11-24T12:04:11Z",
+          "message": "import: keep YAML out of the D2 fallback when there is no file name"
+        },
+        {
+          "sha": "e5dc204156",
+          "date": "2026-11-24T11:54:55Z",
+          "message": "docs: add a Simplified Chinese README"
+        }
+      ]
+    },
+    "Garinmckayl/anima": {
+      "head_sha": "688e6b6118",
+      "head_date": "2026-12-13T08:45:36Z",
+      "head_message": "Merge pull request #17 from stdecker/pdb-support",
+      "recent": [
+        {
+          "sha": "688e6b6118",
+          "date": "2026-12-13T08:45:36Z",
+          "message": "Merge pull request #17 from stdecker/pdb-support"
+        },
+        {
+          "sha": "c79dcafefb",
+          "date": "2026-12-13T08:45:10Z",
+          "message": "Merge branch 'main' into pdb-support"
+        },
+        {
+          "sha": "5058a16adc",
+          "date": "2026-12-13T08:42:37Z",
+          "message": "Merge pull request #16 from stdecker/export-300dpi"
+        }
+      ]
+    },
+    "heygen-com/hyperframes": {
+      "head_sha": "da5eaa9b98",
+      "head_date": "2026-12-13T23:23:35Z",
+      "head_message": "fix(cli): init says which skills go where, asks first, and adds none to agents you don't have (#10190)",
+      "recent": [
+        {
+          "sha": "da5eaa9b98",
+          "date": "2026-12-13T23:23:35Z",
+          "message": "fix(cli): init says which skills go where, asks first, and adds none to agents you don't have (#10190)"
+        },
+        {
+          "sha": "f008695769",
+          "date": "2026-12-13T22:50:06Z",
+          "message": "docs: document four missing lint diagnostics (#10191)"
+        },
+        {
+          "sha": "a687410dc0",
+          "date": "2026-12-13T22:40:42Z",
+          "message": "fix(render): let streaming capture span 25-90% so progress tracks frames done (#10187)"
+        }
+      ]
+    },
+    "mrdoob/three.js": {
+      "head_sha": "61de141e9c",
+      "head_date": "2026-12-13T18:38:25Z",
+      "head_message": "TSL: Declare the functions called by layout functions in every shader. (#35950)",
+      "recent": [
+        {
+          "sha": "61de141e9c",
+          "date": "2026-12-13T18:38:25Z",
+          "message": "TSL: Declare the functions called by layout functions in every shader. (#35950)"
+        },
+        {
+          "sha": "33a5c2c2d8",
+          "date": "2026-12-13T18:35:03Z",
+          "message": "chore(deps): update devdependencies (non-major) (#35953)"
+        },
+        {
+          "sha": "0d709eeded",
+          "date": "2026-12-13T18:34:28Z",
+          "message": "chore(deps): update github/codeql-action digest to 8195958 (#35952)"
         }
       ]
     },
@@ -179,81 +502,25 @@
         }
       ]
     },
-    "Vincentwei1021/anything2explainer": {
-      "head_sha": "0c118b3ca2",
-      "head_date": "2026-12-09T09:14:46Z",
-      "head_message": "Merge pull request #43 from Vincentwei1021/codex/wechat-group-9-20261209",
-      "recent": [
-        {
-          "sha": "0c118b3ca2",
-          "date": "2026-12-09T09:14:46Z",
-          "message": "Merge pull request #43 from Vincentwei1021/codex/wechat-group-9-20261209"
-        },
-        {
-          "sha": "a5979b7a48",
-          "date": "2026-12-09T08:26:32Z",
-          "message": "Update WeChat community to group 9"
-        },
-        {
-          "sha": "b6f1cae370",
-          "date": "2026-12-09T08:22:08Z",
-          "message": "Merge pull request #42 from Vincentwei1021/codex/harden-short-chapter-labels"
-        }
-      ]
-    },
-    "Daniel-Goatman/MotionExplainer": {
-      "head_sha": "4f6bed858d",
-      "head_date": "2026-10-27T10:34:25Z",
-      "head_message": "Initial MotionExplainer workspace",
-      "recent": [
-        {
-          "sha": "4f6bed858d",
-          "date": "2026-10-27T10:34:25Z",
-          "message": "Initial MotionExplainer workspace"
-        }
-      ]
-    },
-    "RobLe3/cc-blender-skill": {
-      "head_sha": "a2634b588e",
-      "head_date": "2026-10-12T15:38:45Z",
-      "head_message": "Merge pull request #3 from RobLe3/feat/dual-mcp-unreal-export",
-      "recent": [
-        {
-          "sha": "a2634b588e",
-          "date": "2026-10-12T15:38:45Z",
-          "message": "Merge pull request #3 from RobLe3/feat/dual-mcp-unreal-export"
-        },
-        {
-          "sha": "8bb177456e",
-          "date": "2026-10-12T15:38:22Z",
-          "message": "release: publish v1.4.0 status"
-        },
-        {
-          "sha": "6298ba1323",
-          "date": "2026-10-12T15:36:15Z",
-          "message": "docs: invite v1.4.0 validation feedback"
-        }
-      ]
-    },
     "OpenSpace/OpenSpace": {
-      "head_sha": "af3e86a80d",
-      "head_date": "2026-12-11T14:14:15Z",
-      "head_message": "Include Intel Arc into the image testing",
+      "head_sha": "419178ff00",
+      "head_date": "2026-12-13T22:38:54Z",
+      "head_message": "Do not forward events for property trees that are pruned in the same frame",
       "recent": [
         {
-          "sha": "af3e86a80d",
-          "date": "2026-12-11T14:14:15Z",
-          "message": "Include Intel Arc into the image testing"
+          "sha": "419178ff00",
+          "date": "2026-12-13T22:38:54Z",
+          "message": "Do not forward events for property trees that are pruned in the same frame"
         },
         {
-          "sha": "71b2bc7dce",
-          "date": "2026-12-11T13:18:56Z",
-          "message": "Add empty function parameters to lambdas"
+          "sha": "a9aa9baa80",
+          "date": "2026-12-13T21:45:38Z",
+          "message": "Mention units in the fileSize method"
         },
         {
-          "sha": "e7c72ceb1d",
-          "date": "2026-12-11T08:48:07Z",
-          "message": "Cull globe tiles correctly (#4416)"
+          "sha": "f0d7abe764",
+          "date": "2026-12-13T21:40:49Z",
+          "message": "Disable printing of repeated scripts to the log by default"
         }
       ]
     },

@@ -1,95 +1,114 @@
-# 5-Engine Production Recipes
+# 7-Engine Production Recipes & Verified Fixes
 
-Copy-pasteable deterministic patterns for every engine in the stack.
+Copy-pasteable deterministic patterns for every engine in AA Animation Skill.
 
 ---
 
 ## 1. Deterministic HTML / Canvas / Three.js (`window.seek(t)`)
 
-Every HTML/WebGL animation MUST be a pure function of `t` (seconds):
+Every HTML/WebGL scene MUST run as a pure function of time `t` (seconds):
 
 ```js
-// Seeded PRNG (never Math.random)
-function mulberry32(a) {
-  return function() {
-    let t = a += 0x6D2B79F5;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-// Clamped cubic ease-out
-const clamp01 = (v) => Math.max(0, Math.min(1, v));
-const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
-
-// Master deterministic hook for Playwright / HyperFrames
-window.seek = async (t) => {
-  // Update all DOM / SVG / Canvas / Three.js transforms from `t` alone
-  // For Three.js: renderer.render(scene, camera);
-  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+// Expose contract for render_seek.py
+window.FPS = 30;
+window.DUR = 24.0;
+window.seek = async (t, skipRaf) => {
+  StageCore.resetLayout();
+  // Compute transforms strictly from `t` (using StageCore.mulberry32, seg, kf, logZoom)
+  if (renderer && scene && camera) renderer.render(scene, camera);
+  if (!skipRaf) await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 };
+// Wait for document.fonts.ready + img.decode() first, then:
+window.READY = true;
 ```
 
-- **Headless WebGL (Three.js):** Use `render_seek.py` (which tries NVIDIA ANGLE GL offload first and falls back to SwiftShader).
-- **Three.js ESM Import Rule:** Import ONLY `three.module.min.js` inside `<script type="module">`. NEVER add a separate `<script>` tag for `three.core.min.js` (`three.module.min.js` imports `./three.core.min.js` internally; loading it directly causes an ESM `SyntaxError`).
-- **Circular Star Sprites:** Always pass `new THREE.CanvasTexture(StageCore.createStarSpriteCanvas())` as `map` on `THREE.PointsMaterial` and keep particle `z` coordinates strictly in front of the camera (`z < camera.position.z - 20`), otherwise points render as giant grey squares.
-- **Responsive Viewport (`--draft` `960x540` safety):** Always size stage/canvas CSS as `width: 100%; height: 100%; overflow: hidden;` while keeping canvas buffer attributes `width="1920" height="1080"`.
-- **CartoonRig Signature:** `CartoonRig.drawCartoonScientist(ctx, x, y, scale, spec, pose, t)` always takes `scale` as the 4th argument before `spec`, `pose`, and `t`.
-- **Visual Plate Hygiene:** Always inspect archival/NASA/JWST image plates before building a scene; never rely on filename labels alone.
-- **Fonts & Images:** Wait for `await document.fonts.ready` and all `img.decode()` before setting `window.READY = true`.
+- **NVIDIA EGL Fix (Built into `render_seek.py`):** Automatically sets `__EGL_VENDOR_LIBRARY_FILENAMES` pointing to `libEGL_nvidia.so.0` when `/dev/nvidia0` exists so Chromium WebGL does not fall back to CPU `llvmpipe`.
+- **Three.js ESM Import Rule:** Import ONLY `three.module.min.js` inside `<script type="module">` (never double-load `three.core.min.js`).
+- **Circular Star Sprites:** Pass `new THREE.CanvasTexture(StageCore.createStarSpriteCanvas())` to `THREE.PointsMaterial` and keep star `z` in front of camera.
+- **2.5D Depth Parallax (`lib/motion_engine/depthshot.js`):**
+  ```js
+  const shot = depthShot({
+    canvas: 'gl', plate: 'img-plate', depth: 'img-depth', manual: true,
+    t0: 0, dur: 12, dref: 0.5, sub: 6, shutter: 0.5 / 30,
+    cam: (u) => ({ vx: 0.5, vy: 0.5, lz: StageCore.lerp(0, 0.35, StageCore.easeInOutCubic(u)), roll: 0, px: 0.04 * u, py: 0, pz: 0.25 })
+  });
+  // Inside window.seek(t): shot.render(t);
+  ```
+- **Isometric Apparatus & Exploded Diagrams (`lib/motion_engine/diagram_kit.js`):**
+  Uses `DiagramKit.createIsoCamera()`, `drawIsoBox`, `drawIsoCylinder`, `drawSignalEdge`, and `drawFramedPlate` with 4-tone palettes (`TONES.paper`, `TONES.blueprint`, `TONES.obsidian`).
 
 ---
 
-## 2. Remotion (`useCurrentFrame` + Measured Timing)
+## 2. Workprint, Subframe Motion Blur & Quality Checks (`render_seek.py` + QA)
 
-- Drive all scenes from measured `timing.json` (generated from narration audio), never guessed frame counts.
-- Always clamp `interpolate(..., { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })`.
-- Use `fontVariantNumeric: 'tabular-nums'` for all animated counters; round before `Intl.NumberFormat`.
-
----
-
-## 3. Blender 5.2 + Python (GTX 1650 4GB VRAM Safe)
-
-### API Rules (Blender 5.2)
-- **Render engine:** `scene.render.engine = 'BLENDER_EEVEE'` (NOT `BLENDER_EEVEE_NEXT` in 5.2).
-- **Color management:** `scene.view_settings.view_transform = 'AgX'`, `scene.view_settings.look = 'AgX - Medium High Contrast'`.
-- **Node trees:** New materials/worlds already have `node_tree`; do NOT set `use_nodes = True` (deprecated).
-- **F-Curves:** Blender 5.x stores F-curves in channelbags (`obj.keyframe_insert(...)` directly, never `action.fcurves`).
-- **Principled BSDF:** Use `'Emission Color'` and `'Emission Strength'`, `'Specular IOR Level'`, `'Coat Weight'`.
-- **Fast Haze (Zero Volumetric Noise):** From `keep-warm` — compute distance haze/glow in shader nodes (`Camera Data -> View Z Depth -> Map Range -> Mix Shader`) instead of raymarched volume scatter.
-- **Mesh Performance:** Use `mesh.vertices.foreach_set('co', flat_coords)` instead of Python vertex loops.
-
-### Headless NVIDIA Launch
 ```bash
-__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia \
-  flatpak run org.blender.Blender -b scene.blend -P render.py
+# 1. Measure voice pauses, BPM beat grid & musical drop first
+python3 scripts/extract_audio_slice.py music_or_voice.mp3 --analyze --beats --json-out timing.json
+
+# 2. Check layout collisions + Frame-0 poster
+python3 scripts/render_seek.py scene.html --layout-check
+
+# 3. Ultra-fast end-to-end rhythm workprint (640x360 @ 12fps)
+python3 scripts/render_seek.py scene.html --workprint --render out/workprint.mp4 --audio slice.wav
+
+# 4. Contact sheet + Draft preview (960x540 @ 30fps)
+python3 scripts/render_seek.py scene.html --sheet out/contact.png --every 2.0
+python3 scripts/render_seek.py scene.html --draft --render out/draft.mp4 --audio slice.wav
+
+# 5. Final 1080p BT.709 Master with 180-deg shutter motion blur (4 subframes blended via tmix)
+python3 scripts/render_seek.py scene.html --shutter-subframes 4 --render out/final.mp4 --audio mix.m4a --workers 3
+
+# 6. Automated Flash, Motion & Broadcast Probes
+python3 scripts/flash_check.py out/final.mp4
+python3 scripts/motion_audit.py out/final.mp4
+bash scripts/probe_mp4.sh out/final.mp4 1920x1080 30
 ```
 
 ---
 
-## 4. Manim (CE) & Scientific Viz (`yt` / ParaView)
+## 3. Zero-Sample Procedural Foley & Audio Mastering (`scripts/build_sfx.py`)
 
-- **Manim:** Use for equations, vector fields, geometric proofs, and orbital diagrams. Export transparent MOV/WebM (`manim -t`) to composite over Blender/HTML backgrounds.
-- **`yt` / ParaView:** Use `pvbatch` or `yt.create_scene` for authentic astrophysical volumetric renders, HDF5/FITS simulations, and streamlines; export 16-bit PNG sequences and grade in Blender/FFmpeg.
+Generates clean 48 kHz 24-bit WAV stems from cues JSON (17 types: `whoosh`, `pop`, `slide`, `marker`, `pencil`, `tick`, `snip`, `click`, `stamp`, `impact`, `boom`, `ticks`, `shimmer`, `drop`, `riser`, `heartbeat`, `clock`):
 
----
-
-## 5. FFmpeg Broadcast Export & Audio Mix
-
-### Audio Mix (`-14 LUFS`, Narration-First)
 ```bash
-# Duck music (-9 dB) under narration and normalize to -14 LUFS
-ffmpeg -y -i narration.wav -i music.mp3 -filter_complex \
-  "[1:a]volume=-9dB[bg];[0:a][bg]amix=inputs=2:duration=first:dropout_transition=2,loudnorm=I=-14:TP=-1.3:LRA=11[aout]" \
+python3 scripts/build_sfx.py --list
+python3 scripts/build_sfx.py --cues sfx_cues.json --out audio/sfx.wav
+```
+
+Master narration + SFX + ducked music (`-14 LUFS`, True Peak `<= -1.0 dBTP`):
+```bash
+ffmpeg -y -i narration.wav -i music.mp3 -i audio/sfx.wav -filter_complex \
+  "[1:a]volume=-11dB[bg];[2:a]volume=-4dB[fx];[0:a][bg][fx]amix=inputs=3:duration=first:dropout_transition=2,loudnorm=I=-14:TP=-1.3:LRA=11[aout]" \
   -map "[aout]" -c:a aac -b:a 256k mixed_audio.m4a
 ```
 
-### Final BT.709 TV-Range H.264 Mux
+---
+
+## 4. Blender 5.2 / 5.3 + Python (GTX 1650 4GB VRAM Safe)
+
+### Critical Blender 5.x API Traps (Also Enforced by `scripts/bpy_52_lint.py`)
+- **Engine name:** `scene.render.engine = 'BLENDER_EEVEE'` (NOT `BLENDER_EEVEE_NEXT`).
+- **Color management:** `AgX` / `AgX - Medium High Contrast`.
+- **Node trees:** Do NOT set `.use_nodes = True`; new materials/worlds already have `node_tree`.
+- **Compositor 5.x:** `scene.compositing_node_group = bpy.data.node_groups.new('Comp', 'CompositorNodeTree')` + `NodeGroupOutput`.
+- **Glare parameters:** In 5.x, glare parameters are `node.inputs['Type'] / ['Threshold'] / ['Strength'] / ['Size']` sockets!
+- **Scalar vs Vector Math FRACT:** Scalar `ShaderNodeMath` uses `'FRACT'`; ONLY `ShaderNodeVectorMath` uses `'FRACTION'`.
+- **ShaderNodeMix (RGBA mode):** Use `scene_core.mix_color_node()` — RGBA sockets are `inputs[0]` (Factor), `inputs[6]` (A), `inputs[7]` (B), and `outputs[2]` (Result).
+- **Planetary Atmosphere Terminator Fix:** Never light a night side with an unconstrained Fresnel shell; use `scene_core.setup_terminator_rim()` (`Facing^7` multiplied by `LightPath.Is Camera Ray`).
+- **F-Curves:** Stored in 5.x `channelbags` (`anim_curves.bake_channel` or `obj.keyframe_insert`).
+
+### Footage as Light (Mixed-Source 3D Projection)
+When animating turbulent texture/plasma on complex 3D forms: give the hero mesh a matte near-white slightly rough surface, set world background black with subtle room volume density, and project a contrast-graded animated video clip through narrow `SPOT` light image texture nodes (`spot.color <- Image Sequence`) in opposite warm/cool keys.
+
+### Headless NVIDIA Offload
 ```bash
-ffmpeg -y -framerate 30 -i frames/f_%05d.png -i mixed_audio.m4a \
-  -vf "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p" \
-  -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p \
-  -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv \
-  -c:a copy -movflags +faststart out/final.mp4
+__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia \
+  flatpak run org.blender.Blender -b --factory-startup scene.blend -P render.py --python-exit-code 1
 ```
+
+---
+
+## 5. Manim, Simulation & Physics Engines
+
+- **Manim (`3b1b/manim` & `ManimCommunity/manim`):** Use for mathematical derivations, orbital proofs, quantum tunneling wave-functions; export transparent alpha overlays (`manim -t`) and composite in Chromium/FFmpeg/Kdenlive.
+- **Rapier3D / Physics / Cutaways:** Pre-bake multi-body collisions, orbital N-body tracks, or mechanical linkages deterministically into typed keyframes so `seek(t)` replays backwards and forwards cleanly without physics history drift.

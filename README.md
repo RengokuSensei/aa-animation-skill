@@ -1,51 +1,130 @@
-# UPSC Documentary & Scientific Animation Skill (`upsc-documentary-animation`)
+# AA Animation Skill (`aa-animation-skill`)
 
-A code-backed, quality-gated production skill and reusable runtime library for creating animated documentary films, illustrated cartoon science explainers, 3D cosmic visualizations, and broadcast-compliant `1920x1080` BT.709 H.264 exports.
+A code-backed, quality-gated AI video & scientific animation studio skill for creating documentaries, technical explainers, isometric engineering figures, 2D character stories, Three.js / WebGL2 parallax visuals, Blender 5.x 3D sequences, and broadcast-compliant `1920x1080` BT.709 H.264 MP4 deliverables.
 
-Designed for **Google Antigravity / Codex / AI Coding Agents**, synthesizing production patterns and tooling from 14 leading open-source animation and science visualization repositories.
+Designed for **Google Antigravity**, **ADVANCED ANALYSIS (`aa`)**, **Claude Code**, **OpenAI Codex**, or direct CLI usage — **without requiring proprietary cloud video subscriptions or external audio sample packs**.
 
 ---
 
-## Architecture & Included Engines
+## How to Use
 
-| Module / Tool | Purpose |
+### 1. Install Into Your Project or Agent Harness
+
+Drop this folder into `.agents/skills/aa-animation-skill` inside your workspace (or `~/.gemini/skills/aa-animation-skill` globally):
+
+```bash
+git clone https://github.com/RengokuSensei/aa-animation-skill.git .agents/skills/aa-animation-skill
+```
+
+**Core Dependencies (Local Rendering & Audio Synthesis):**
+- **Python `3.10+`** with `numpy`, `scipy`, `pillow`, and `playwright` (+ Playwright Chromium installed once via `python3 -m playwright install chromium`)
+- **`ffmpeg` & `ffprobe`** (`6.x` or `7.x` on `PATH`)
+- **Optional Upgrades (for specialized shots):** Blender `5.2+` (3D scenes), `librosa` (advanced musical onset tracking; otherwise `numpy` fallback runs automatically), `faster-whisper` (word-level voice alignment), `manim` (vector math overlays).
+
+---
+
+### 2. Using via Prompt (Antigravity / Claude Code / Codex / `aa`)
+
+Ask your coding agent to build from this skill using concrete story, timing, and engine intent:
+
+```text
+Using aa-animation-skill, build a 45-second 16:9 scientific explainer on how stellar
+nuclear fusion balances gravity. Slice voiceover from audio/vo.mp3, check BPM/pauses,
+render stills and a workprint first, synthesize procedural SFX cues, audit flashes and
+motion continuity, and export a 1920x1080 BT.709 MP4.
+```
+
+The agent automatically follows the **5-Stage Quality-Gated Pipeline**:
+1. **Measure Timing First:** Runs `extract_audio_slice.py --analyze --beats` to lock animations to real voice pauses and musical beat grids.
+2. **Stills & Layout Gate:** Renders key timestamps (`--stills`) + `--layout-check` to catch text overlaps or dark Frame-0 thumbnails before batch rendering.
+3. **Fast Rhythm Workprint:** Exports a `640x360 @ 12fps` workprint with audio so you approve flow before spending minutes rendering 1080p.
+4. **Automated Audits:** Runs `flash_check.py`, `motion_audit.py`, and `bpy_52_lint.py` (for Blender scripts) to detect accidental white flashes, frozen stretches `>3s`, or deprecated Blender 5.x calls.
+5. **Procedural Foley & Final Master:** Generates clean 48 kHz WAV cues via `build_sfx.py`, mixes to `-14 LUFS`, renders `1920x1080` (`--shutter-subframes 4` when fast camera motion needs blur), and verifies with `probe_mp4.sh`.
+
+---
+
+### 3. Direct CLI Workflow (Step-by-Step Commands)
+
+#### Step A — Slice Narration & Detect Pauses + BPM Beats
+```bash
+python3 scripts/extract_audio_slice.py input.mp3 \
+  --start 0.0 --end 45.0 --out out/slice.wav \
+  --analyze --beats --json-out out/timing.json
+```
+
+#### Step B — Check Scene Layout & Frame-0 Poster Before Rendering
+Every HTML/Canvas/Three.js scene implements `window.seek(t)` (`window.FPS`, `window.DUR`, `window.READY`, optional `window.LAYOUT`) and loads helper libraries from `lib/motion_engine/`:
+```bash
+python3 scripts/render_seek.py scene.html --layout-check
+python3 scripts/render_seek.py scene.html --stills 0,4.5,12.0 --out-dir out/stills
+python3 scripts/render_seek.py scene.html --sheet out/contact.png --every 2.0
+```
+
+#### Step C — Workprint -> Draft -> Final 1080p Render
+```bash
+# Fast end-to-end workprint (640x360 @ 12fps) to verify rhythm & audio sync
+python3 scripts/render_seek.py scene.html --workprint --render out/workprint.mp4 --audio out/slice.wav
+
+# Half-res draft (960x540 @ 30fps)
+python3 scripts/render_seek.py scene.html --draft --render out/draft.mp4 --audio out/slice.wav --workers 3
+
+# Full 1080p BT.709 master with optional 4-subframe 180-deg shutter motion blur
+python3 scripts/render_seek.py scene.html --shutter-subframes 4 --render out/final.mp4 --audio out/mix.m4a --workers 3
+```
+> Note: On Linux machines with NVIDIA GPUs (`/dev/nvidia0`), `render_seek.py` automatically configures headless EGL offload (`libEGL_nvidia.so.0`), falling back to `--swiftshader` CPU WebGL when running headless without GPU access. Pass `--swiftshader` explicitly to force software rendering.
+
+#### Step D — Zero-Sample Procedural Foley SFX
+Create a `cues.json` timeline (`{"duration": 45.0, "room_tone": [[0, 45]], "cues": [{"type": "whoosh", "t": 1.2}, {"type": "boom", "t": 12.4}]}`):
+```bash
+python3 scripts/build_sfx.py --list
+python3 scripts/build_sfx.py --cues cues.json --out audio/sfx.wav
+```
+Mix narration + SFX + ducked music to `-14 LUFS`:
+```bash
+ffmpeg -y -i narration.wav -i music.mp3 -i audio/sfx.wav -filter_complex \
+  "[1:a]volume=-11dB[bg];[2:a]volume=-4dB[fx];[0:a][bg][fx]amix=inputs=3:duration=first:dropout_transition=2,loudnorm=I=-14:TP=-1.3:LRA=11[aout]" \
+  -map "[aout]" -c:a aac -b:a 256k out/mix.m4a
+```
+
+#### Step E — Blender 5.x Linting & Headless GPU Render
+Always lint `.py` scene builders before running Blender:
+```bash
+python3 scripts/bpy_52_lint.py scene_builder.py
+__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia \
+  flatpak run org.blender.Blender -b --factory-startup scene.blend -P render.py --python-exit-code 1
+```
+
+#### Step F — Quality-Control Gate (Mandatory Before Publishing)
+```bash
+python3 scripts/flash_check.py out/final.mp4
+python3 scripts/motion_audit.py out/final.mp4
+bash scripts/probe_mp4.sh out/final.mp4 1920x1080 30
+```
+
+---
+
+## Included Engine Modules & References
+
+| Path | Capability |
 |---|---|
-| [`SKILL.md`](SKILL.md) | 5-Engine Production Router, 5-Stage Quality-Gated Workflow, Anti-Slop Rules |
-| [`lib/motion_engine/stage_core.js`](lib/motion_engine/stage_core.js) | Deterministic `mulberry32` PRNG, easing/springs/`nudgeCurve`, Vector Law seam transitions (`cutTheCurveExit/Entry`, `zoomThroughExit/Entry`), automated `claimBox`/`placeFree` layout guards, archival Ken Burns plates, polyline progress |
-| [`lib/motion_engine/cartoon_rig.js`](lib/motion_engine/cartoon_rig.js) | Articulated cel-shaded 2D cartoon scientists (blinking, expressions, speech bounce, props), painterly storybook cosmos, chalkboards, inflating cosmic balloons, Holmdel Horn Antenna, flying pigeons, vintage CRT TV |
-| [`lib/blender5/scene_core.py`](lib/blender5/scene_core.py) | Blender 5.3+ `BLENDER_EEVEE`, AgX color management, `CompositorNodeTree` bloom, closed-form shader haze, `foreach_set` mesh builder |
-| [`lib/blender5/anim_curves.py`](lib/blender5/anim_curves.py) | Fritsch-Carlson `monotone_cubic` splines, 2nd-order damped springs, organic drift, Blender 5.x `channelbag` F-curve baking |
-| [`scripts/render_seek.py`](scripts/render_seek.py) | Deterministic `window.seek(t)` Playwright renderer using NVIDIA ANGLE GL offload (SwiftShader fallback), `--layout-check`, `--stills`, `--sheet`, parallel chunked `--workers` export, BT.709 FFmpeg muxing |
-| [`scripts/motion_audit.py`](scripts/motion_audit.py) | Automated luminance, frozen-stretch (`>3s`), black-frame, and cut-spike audit |
-| [`scripts/bpy_52_lint.py`](scripts/bpy_52_lint.py) | 22-rule Blender 5.2/5.3 AST static API linter |
-| [`scripts/extract_audio_slice.py`](scripts/extract_audio_slice.py) | Exact narration stem slicer + FFmpeg silence/pause & Whisper speech timestamp extractor |
-| [`scripts/probe_mp4.sh`](scripts/probe_mp4.sh) & [`scripts/contact_sheet.sh`](scripts/contact_sheet.sh) | FFprobe broadcast stream compliance assertions & timestamped QC contact sheets |
-| [`scripts/check_upstream_repos.py`](scripts/check_upstream_repos.py) | Weekly upstream watcher querying the 14+ reference repositories for updates |
+| [`SKILL.md`](SKILL.md) | 7-Engine Production Router, 5-Stage Pipeline & Anti-Slop Rules |
+| [`lib/motion_engine/stage_core.js`](lib/motion_engine/stage_core.js) | Seeded `mulberry32`, 7 editorial `LOOKS`, `logZoom`, `beatGrid`/`beatPunch`, Vector Law cut transitions, collision guards (`claimBox`/`placeFree`), Ken Burns plates, tabular counters |
+| [`lib/motion_engine/depthshot.js`](lib/motion_engine/depthshot.js) | WebGL2 2.5D depth-parallax still camera (true dolly `pz`, water shimmer, sway, energy line pulses, depth sprites) |
+| [`lib/motion_engine/diagram_kit.js`](lib/motion_engine/diagram_kit.js) | Isometric 4-tone mechanical/scientific projector, cylinders, animated signal traces & framed diagram plates |
+| [`lib/motion_engine/cartoon_rig.js`](lib/motion_engine/cartoon_rig.js) | Articulated 2D cel-shaded cartoon scientists & storybook props |
+| [`lib/blender5/scene_core.py`](lib/blender5/scene_core.py) | Blender 5.2+ `BLENDER_EEVEE` / CUDA Cycles, AgX, `CompositorNodeTree` bloom, distance haze, `mix_color_node`, terminator atmospheric rim |
+| [`lib/blender5/anim_curves.py`](lib/blender5/anim_curves.py) | Fritsch-Carlson `monotone_cubic` splines, damped springs, moving holds, Blender 5.x channelbag F-curve baking |
+| [`references/camera-and-story.md`](references/camera-and-story.md) | 3-Clock pacing, 6-layer shot sheet, camera move disambiguation, Footage-as-Light, Workprint loop |
+| [`references/motion-grammar.md`](references/motion-grammar.md) | Easing curves, 1/3 simultaneous motion rule, 7 Look presets, typography scaling, Frame-0 poster rules |
+| [`references/engine-recipes.md`](references/engine-recipes.md) | Copy-pasteable recipes across Playwright, depthShot, DiagramKit, Manim, Procedural SFX & Blender 5.x |
+| [`references/director-pattern.md`](references/director-pattern.md) | 4-rule directorial checklist for both 16:9 films and standalone 9:16 interactive HTML shorts |
 
 ---
 
-## Weekly Upstream Watchlist & Maintenance
+## Automated Ecosystem Tracking
 
-The repository tracks updates across the upstream animation/graphics ecosystem listed in [`references/upstream_watchlist.json`](references/upstream_watchlist.json):
-
-- `iart-ai/motion-skills` · `syklayou-glitch/video-shotcraft` · `Remocn/remocn` · `heygen-com/hyperframes` · `awesomeguy2323/keep-warm`
-- `mrdoob/three.js` · `ManimCommunity/manim` · `motion-canvas/motion-canvas` · `AmadeusBio-ai/Molecular_Animation`
-- `Vincentwei1021/anything2explainer` · `Daniel-Goatman/MotionExplainer` · `RobLe3/cc-blender-skill` · `OpenSpace/OpenSpace` · `yt-project/yt`
-
-To add a new repository to track: append its `{ "repo": "owner/name", "url": "...", "focus": "..." }` object to `references/upstream_watchlist.json`.  
-The GitHub Action [`.github/workflows/weekly-upstream-watch.yml`](.github/workflows/weekly-upstream-watch.yml) automatically checks all watched repos every **Monday at 04:00 UTC (`09:30 AM IST`)** and writes [`UPSTREAM_WATCH_REPORT.md`](UPSTREAM_WATCH_REPORT.md).
-
-You can also trigger a local check anytime:
+A weekly GitHub Action ([`.github/workflows/weekly-upstream-watch.yml`](.github/workflows/weekly-upstream-watch.yml)) monitors related open-source animation, visualization, and rendering tools listed in [`references/upstream_watchlist.json`](references/upstream_watchlist.json) and writes digest updates to [`UPSTREAM_WATCH_REPORT.md`](UPSTREAM_WATCH_REPORT.md):
 
 ```bash
 python3 scripts/check_upstream_repos.py --write-state --md-report UPSTREAM_WATCH_REPORT.md
-```
-
-## Quick Render Pipeline Check
-
-```bash
-python3 scripts/render_seek.py scene.html --layout-check
-python3 scripts/render_seek.py scene.html --render out/draft.mp4 --audio slice.wav --draft --workers 3
-python3 scripts/motion_audit.py out/draft.mp4
-bash scripts/probe_mp4.sh out/draft.mp4 960x540 30
 ```

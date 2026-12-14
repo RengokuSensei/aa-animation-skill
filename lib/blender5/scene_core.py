@@ -157,3 +157,44 @@ def mesh_from_arrays(name, vertices, faces, smooth=True, collection=None, materi
     if material is not None:
         me.materials.append(material)
     return obj
+
+
+def mix_color_node(tree, factor=0.5, col_a=(0.0, 0.0, 0.0, 1.0), col_b=(1.0, 1.0, 1.0, 1.0)):
+    """Create a Blender 5.x ShaderNodeMix configured for RGBA Color (Factor=0, A=6, B=7, Result=2)."""
+    mix = tree.nodes.new('ShaderNodeMix')
+    mix.data_type = 'RGBA'
+    mix.inputs[0].default_value = factor
+    mix.inputs[6].default_value = col_a
+    mix.inputs[7].default_value = col_b
+    return mix
+
+
+def setup_terminator_rim(mat, rim_rgb=(0.35, 0.65, 1.0), strength=1.4, power=7.0):
+    """Camera-ray-only Fresnel atmospheric rim shader (Facing^7) preserving true planet day/night shadow."""
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    transp = nt.nodes.new('ShaderNodeBsdfTransparent')
+    emit = nt.nodes.new('ShaderNodeEmission')
+    emit.inputs['Color'].default_value = (*rim_rgb, 1.0)
+    emit.inputs['Strength'].default_value = strength
+
+    lw = nt.nodes.new('ShaderNodeLayerWeight')
+    lw.inputs['Blend'].default_value = 0.5
+    pow_n = nt.nodes.new('ShaderNodeMath')
+    pow_n.operation = 'POWER'
+    pow_n.inputs[1].default_value = power
+
+    lp = nt.nodes.new('ShaderNodeLightPath')
+    cam_mul = nt.nodes.new('ShaderNodeMath')
+    cam_mul.operation = 'MULTIPLY'
+    mix_sh = nt.nodes.new('ShaderNodeMixShader')
+
+    nt.links.new(lw.outputs['Facing'], pow_n.inputs[0])
+    nt.links.new(pow_n.outputs['Value'], cam_mul.inputs[0])
+    nt.links.new(lp.outputs['Is Camera Ray'], cam_mul.inputs[1])
+    nt.links.new(cam_mul.outputs['Value'], mix_sh.inputs['Fac'])
+    nt.links.new(transp.outputs['BSDF'], mix_sh.inputs[1])
+    nt.links.new(emit.outputs['Emission'], mix_sh.inputs[2])
+    nt.links.new(mix_sh.outputs['Shader'], out.inputs['Surface'])
+    return mat

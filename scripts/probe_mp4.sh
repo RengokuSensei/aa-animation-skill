@@ -55,4 +55,15 @@ else
   echo "PASS: Zero black segments (>0.2s)"
 fi
 
+# Full-stream decode integrity check (make-the-film TOOLING)
+ffmpeg -v error -xerror -i "$VIDEO" -map 0:v:0 -f null - && echo "PASS: Video stream decodes cleanly"
+
+# Audio integrated loudness & true peak (-14 LUFS / <= -1.0 dBFS target)
+if [ -n "$AUDIO" ]; then
+  EBUR=$(ffmpeg -hide_banner -nostats -i "$VIDEO" -map 0:a:0 -af "ebur128=peak=true" -f null - 2>&1 || true)
+  LUFS=$(echo "$EBUR" | awk '/I:/{val=$2} END{print val}')
+  PEAK=$(echo "$EBUR" | awk '/Peak:/{val=$2} END{print val}')
+  echo "Audio loudness: I=${LUFS:-?} LUFS | True Peak=${PEAK:-?} dBFS (target -14 LUFS, <= -1.0 dBFS)"
+fi
+
 echo "PASS: Technical probe complete"

@@ -2,39 +2,109 @@
   "check_cadence": "weekly",
   "watchlist": [
     {
+      "repo": "JamesDimachkie/make-the-film",
+      "url": "https://github.com/JamesDimachkie/make-the-film.git",
+      "focus": "End-to-end workprint discipline, NVIDIA EGL ICD headless GL fix, look-name-change loop, stream decode checks"
+    },
+    {
+      "repo": "Moh4696/cinematic-skill",
+      "url": "https://github.com/Moh4696/cinematic-skill.git",
+      "focus": "Procedural numpy SFX synthesis, word-timed Skia world camera, curated LOOKS palettes, Wikimedia credit checks"
+    },
+    {
+      "repo": "AustinZ21/cinematic-skills",
+      "url": "https://github.com/AustinZ21/cinematic-skills.git",
+      "focus": "Shot Director 3-clock camera language, WebGL2 depthShot parallax, flash_check, Footage-as-Light, Blender 5.x fixes"
+    },
+    {
+      "repo": "kaomei/stickman-video-director",
+      "url": "https://github.com/kaomei/stickman-video-director.git",
+      "focus": "Procedural whiteboard stroke-by-stroke animation, CRT/pixel zero-API styles, reference-locked character packs"
+    },
+    {
       "repo": "iart-ai/motion-skills",
       "url": "https://github.com/iart-ai/motion-skills.git",
-      "focus": "Deterministic seek(t), seeded PRNG, collision/placeFree, paper/ink styling"
+      "focus": "Deterministic seek(t), seeded PRNG, collision/placeFree, explainer-video/chart-animation sizing laws"
     },
     {
-      "repo": "syklayou-glitch/video-shotcraft",
-      "url": "https://github.com/syklayou-glitch/video-shotcraft.git",
-      "focus": "Broadcast aesthetic rules R1-R4, Q1-Q11 safe zones, final pixel gate"
+      "repo": "Orkas-AI/Orkas-VideoStudio",
+      "url": "https://github.com/Orkas-AI/Orkas-VideoStudio.git",
+      "focus": "Declarative editable manifest text slots, HyperFrames beat rhythm, gate state transitions, MCP tooling"
     },
     {
-      "repo": "Remocn/remocn",
-      "url": "https://github.com/Remocn/remocn.git",
-      "focus": "Remotion UI/editorial components, cards, transitions"
+      "repo": "lemomo-ai/lemo-opuscar",
+      "url": "https://github.com/lemomo-ai/lemo-opuscar.git",
+      "focus": "Benchmark-first DIRECTOR treatments, 99 coded film styles, audio samplers, multi-tier environment setup"
     },
     {
-      "repo": "heygen-com/hyperframes",
-      "url": "https://github.com/heygen-com/hyperframes.git",
-      "focus": "Vector Law seams (cut-the-curve, zoom-through, nudgeCurve), seam audit"
-    },
-    {
-      "repo": "awesomeguy2323/keep-warm",
-      "url": "https://github.com/awesomeguy2323/keep-warm.git",
-      "focus": "Spline keyframes, Blender procedural utilities, automated audits"
-    },
-    {
-      "repo": "mrdoob/three.js",
-      "url": "https://github.com/mrdoob/three.js.git",
-      "focus": "WebGL/Three.js core, particle shaders, instancing, postprocessing"
+      "repo": "3b1b/manim",
+      "url": "https://github.com/3b1b/manim.git",
+      "focus": "3Blue1Brown interactive GL shaders and mathematical animation primitives"
     },
     {
       "repo": "ManimCommunity/manim",
       "url": "https://github.com/ManimCommunity/manim.git",
       "focus": "Mathematical equations, vector fields, geometry morphs"
+    },
+    {
+      "repo": "patch-gg/pixelfx",
+      "url": "https://github.com/patch-gg/pixelfx.git",
+      "focus": "Zero-dependency 244 procedural pixel/particle color+light effects and acting/hit-stop animation timing"
+    },
+    {
+      "repo": "librosa/librosa",
+      "url": "https://github.com/librosa/librosa.git",
+      "focus": "BPM, onset envelope, harmonic/percussive separation, beat & drop synchronization"
+    },
+    {
+      "repo": "Vincentwei1021/video-shotcraft",
+      "url": "https://github.com/Vincentwei1021/video-shotcraft.git",
+      "focus": "Broadcast aesthetic rules R1-R4, Q1-Q11 safe zones, 124 shot recipes, editorial QC polish"
+    },
+    {
+      "repo": "pmndrs/react-three-rapier",
+      "url": "https://github.com/pmndrs/react-three-rapier.git",
+      "focus": "Deterministic rigid-body 3D physics bindings for Three.js / React scenes"
+    },
+    {
+      "repo": "elvarofficial/teardown",
+      "url": "https://github.com/elvarofficial/teardown.git",
+      "focus": "Single-input 3D cutaway simulators, waveform beat plotter (wave.mjs), quality tiers, procedural scores"
+    },
+    {
+      "repo": "wheresryan22/anatomy",
+      "url": "https://github.com/wheresryan22/anatomy.git",
+      "focus": "Precision isometric 4-tone instrumentation, depth-sorted lathes/tubes, physical analogies as explanation"
+    },
+    {
+      "repo": "AirsupHQ/factory-skill",
+      "url": "https://github.com/AirsupHQ/factory-skill.git",
+      "focus": "Tilt-shift 3D discrete-event system simulations driven by live physical sizing/bottleneck models"
+    },
+    {
+      "repo": "tunglt1810/tinycharts",
+      "url": "https://github.com/tunglt1810/tinycharts.git",
+      "focus": "Clickable hand-drawn statechart sheets across 28 scientific/process diagram archetypes"
+    },
+    {
+      "repo": "Aryanutkarsh/SeeCode",
+      "url": "https://github.com/Aryanutkarsh/SeeCode.git",
+      "focus": "45 JSON-spec animated diagrams, repo evidence pinning, SVG/PNG/GIF/MP4 multi-target export"
+    },
+    {
+      "repo": "Garinmckayl/anima",
+      "url": "https://github.com/Garinmckayl/anima.git",
+      "focus": "Source-grounded biological & molecular visualizations, literal anatomy vs explicitly labeled metaphors"
+    },
+    {
+      "repo": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes.git",
+      "focus": "Vector Law seams, streaming capture progress, lint diagnostics, deterministic HTML composition rendering"
+    },
+    {
+      "repo": "mrdoob/three.js",
+      "url": "https://github.com/mrdoob/three.js.git",
+      "focus": "WebGL/Three.js core, TSL layout shaders, instancing, postprocessing"
     },
     {
       "repo": "motion-canvas/motion-canvas",
@@ -45,21 +115,6 @@
       "repo": "AmadeusBio-ai/Molecular_Animation",
       "url": "https://github.com/AmadeusBio-ai/Molecular_Animation.git",
       "focus": "Blender 5.x nodes, AgX/lookdev, AST bpy_lint rules"
-    },
-    {
-      "repo": "Vincentwei1021/anything2explainer",
-      "url": "https://github.com/Vincentwei1021/anything2explainer.git",
-      "focus": "Explainer pacing, lighting/composition, frame_metrics & motion_check"
-    },
-    {
-      "repo": "Daniel-Goatman/MotionExplainer",
-      "url": "https://github.com/Daniel-Goatman/MotionExplainer.git",
-      "focus": "Design tokens, educational animation pipeline & verification"
-    },
-    {
-      "repo": "RobLe3/cc-blender-skill",
-      "url": "https://github.com/RobLe3/cc-blender-skill.git",
-      "focus": "Blender quality gates, lighting/scale/bevel discipline"
     },
     {
       "repo": "OpenSpace/OpenSpace",

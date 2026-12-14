@@ -51,6 +51,11 @@ def launch_browser(p, use_gpu: bool = True):
     if has_nvidia:
         env["__NV_PRIME_RENDER_OFFLOAD"] = "1"
         env["__GLX_VENDOR_LIBRARY_NAME"] = "nvidia"
+        # Prevent headless Chromium/OpenGL silently falling back to CPU llvmpipe (make-the-film TOOLING)
+        icd_json = Path(tempfile.gettempdir()) / "aa_nvidia_egl_icd.json"
+        if not icd_json.exists():
+            icd_json.write_text('{"file_format_version":"1.0.0","ICD":{"library_path":"libEGL_nvidia.so.0"}}\n')
+        env["__EGL_VENDOR_LIBRARY_FILENAMES"] = str(icd_json)
         args = [
             "--use-gl=angle",
             "--use-angle=gl",
@@ -66,6 +71,19 @@ def launch_browser(p, use_gpu: bool = True):
             "--ignore-gpu-blocklist",
         ]
     return p.chromium.launch(args=args, env=env)
+
+
+def check_frame0_poster(page):
+    """Ensure Frame 0 (t=0.0) renders a bright/composed poster frame, never pure black."""
+    from PIL import Image
+    import io
+    import numpy as np
+    page.evaluate("async () => { if (window.seek) await window.seek(0.0, true); }")
+    raw = page.screenshot(type="png", animations="disabled", timeout=60000)
+    mean_luma = float(np.asarray(Image.open(io.BytesIO(raw)).convert("L")).mean())
+    if mean_luma < 6.0:
+        print(f"WARN: Frame 0 poster check failed (mean luma={mean_luma:.1f} < 6.0; avoid black frame 0)", file=sys.stderr)
+    return mean_luma
 
 
 def wait_ready(page):
@@ -144,20 +162,30 @@ def check_layout(page, dur: float, fps: int, step_s: float = 0.25):
 
 
 def render_chunk_worker(task):
-    """Render frames [start_f, end_f) to a near-lossless BT.709 video chunk."""
-    url, vw, vh, fps, start_f, end_f, chunk_mp4, crf, draft, use_gpu = task
+    """Render frames [start_f, end_f) with optional shutter-angle subframe tmix motion blur."""
+    url, vw, vh, src_fps, out_fps, start_f, end_f, chunk_mp4, crf, draft, use_gpu, subframes = task
+    subframes = max(1, int(subframes))
+    vf_parts = []
+    if subframes > 1:
+        vf_parts.append(f"tmix=frames={subframes}:weights='" + " ".join(["1"] * subframes) + "'")
+        vf_parts.append(f"select='not(mod(n\\,{subframes}))',setpts=N/({out_fps}*TB)")
+    vf_parts.append("scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p")
+    vf_str = ",".join(vf_parts)
+
     ff_cmd = [
         "ffmpeg", "-y", "-loglevel", "error",
-        "-f", "image2pipe", "-framerate", str(fps), "-c:v", "mjpeg", "-i", "-",
-        "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p",
+        "-f", "image2pipe", "-framerate", str(out_fps * subframes), "-c:v", "mjpeg", "-i", "-",
+        "-vf", vf_str,
+        "-r", str(out_fps),
         "-c:v", "libx264", "-preset", "ultrafast" if draft else "fast",
-        "-crf", "10" if not draft else "15", "-pix_fmt", "yuv420p",
+        "-crf", "12" if not draft else "16", "-pix_fmt", "yuv420p",
         "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
         "-threads", "4",
         chunk_mp4,
     ]
     proc = subprocess.Popen(ff_cmd, stdin=subprocess.PIPE)
     errors = []
+    shutter = 0.5 / out_fps
     with sync_playwright() as p:
         browser = launch_browser(p, use_gpu=use_gpu)
         page = browser.new_page(viewport={"width": vw, "height": vh}, device_scale_factor=1)
@@ -167,16 +195,18 @@ def render_chunk_worker(task):
         fit_draft_viewport(page, vw, vh, draft)
         try:
             for f in range(start_f, end_f):
-                t = f / float(fps)
-                page.evaluate("async (t) => { await window.seek(t, true); }", t)
-                jpg_bytes = page.screenshot(
-                    type="jpeg",
-                    quality=92 if draft else 96,
-                    animations="disabled",
-                    timeout=120000,
-                )
-                proc.stdin.write(jpg_bytes)
-                if (f - start_f) > 0 and (f - start_f) % (fps * 5) == 0:
+                t_base = f / float(src_fps)
+                for sf in range(subframes):
+                    dt = 0.0 if subframes == 1 else (sf / float(subframes)) * shutter
+                    page.evaluate("async (t) => { await window.seek(t, true); }", t_base + dt)
+                    jpg_bytes = page.screenshot(
+                        type="jpeg",
+                        quality=88 if draft else 96,
+                        animations="disabled",
+                        timeout=120000,
+                    )
+                    proc.stdin.write(jpg_bytes)
+                if (f - start_f) > 0 and (f - start_f) % max(1, int(src_fps * 5)) == 0:
                     print(f"[chunk {start_f}-{end_f}] frame {f}/{end_f}", flush=True)
             proc.stdin.close()
             rc = proc.wait()
@@ -201,6 +231,8 @@ def main():
     ap.add_argument("--render", help="Output MP4 path")
     ap.add_argument("--audio", help="Optional audio file to mux with --render")
     ap.add_argument("--draft", action="store_true", help="Render fast 960x540 draft")
+    ap.add_argument("--workprint", action="store_true", help="Render ultra-fast 640x360 12fps rhythm workprint")
+    ap.add_argument("--shutter-subframes", type=int, default=1, help="Subframes per frame blended for 180-deg motion blur (e.g. 4-6)")
     ap.add_argument("--workers", type=int, default=3, help="Parallel render workers (default 3)")
     ap.add_argument("--swiftshader", action="store_true", help="Force CPU SwiftShader instead of NVIDIA GL offload")
     ap.add_argument("--crf", type=int, default=16)
@@ -211,7 +243,15 @@ def main():
         print(f"HTML not found: {html_path}", file=sys.stderr)
         return 2
 
-    vw, vh = (960, 540) if args.draft else (1920, 1080)
+    if args.workprint:
+        vw, vh = 640, 360
+        is_small = True
+    elif args.draft:
+        vw, vh = 960, 540
+        is_small = True
+    else:
+        vw, vh = 1920, 1080
+        is_small = False
 
     repo_root = html_path.parent
     for parent in html_path.parents:
@@ -231,13 +271,15 @@ def main():
             page.on("pageerror", lambda e: main_errs.append(str(e)))
             page.goto(url)
             wait_ready(page)
-            fit_draft_viewport(page, vw, vh, args.draft)
+            fit_draft_viewport(page, vw, vh, is_small)
             if main_errs:
                 print("PAGE_ERRORS:", main_errs[:10], file=sys.stderr)
             meta = page.evaluate("() => ({ fps: window.FPS || 30, dur: window.DUR || 10 })")
-            fps = int(meta["fps"])
+            fps = 12 if args.workprint else int(meta["fps"])
             dur = float(meta["dur"])
             total_frames = int(round(dur * fps))
+            if args.layout_check or args.render:
+                check_frame0_poster(page)
 
             if args.layout_check:
                 ok = check_layout(page, dur, fps)
@@ -312,6 +354,7 @@ def main():
                 step = (total_frames + workers - 1) // workers
                 tasks = []
                 chunk_paths = []
+                subframes = 1 if is_small else max(1, args.shutter_subframes)
                 for w in range(workers):
                     sf = w * step
                     ef = min(total_frames, (w + 1) * step)
@@ -319,7 +362,7 @@ def main():
                         continue
                     cpath = str(chunk_dir / f"chunk_{w:02d}.mp4")
                     chunk_paths.append(cpath)
-                    tasks.append((url, vw, vh, fps, sf, ef, cpath, args.crf, args.draft, use_gpu))
+                    tasks.append((url, vw, vh, fps, fps, sf, ef, cpath, args.crf, is_small, use_gpu, subframes))
 
                 backend = "NVIDIA ANGLE GL" if (use_gpu and Path("/dev/nvidia0").exists()) else "SwiftShader"
                 print(f"Rendering {total_frames} frames @ {fps}fps ({vw}x{vh}) across {len(tasks)} workers [{backend}]...", flush=True)

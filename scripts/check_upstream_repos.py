@@ -34,7 +34,7 @@ def fetch_commits(repo: str, limit: int = 3):
             if isinstance(item, dict) and "sha" in item
         ]
     url = f"https://api.github.com/repos/{repo}/commits?per_page={limit}"
-    headers = {"User-Agent": "upsc-doc-skill-updater"}
+    headers = {"User-Agent": "aa-animation-skill-updater"}
     tok = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     if tok:
         headers["Authorization"] = f"Bearer {tok}"
