@@ -17,7 +17,11 @@ Measured findings across professional motion films (`earshot/docs/motion-sfx-stu
 ## 2. Pipeline Commands
 
 ```bash
-# 1. Measure voice pauses, BPM & drops
+# 0. Exact Neural Word Timings with Local Kokoro ONNX (`~/work/video-system/audio/narrate.py`)
+# Generates 48 kHz narration + timings.json directly from ONNX duration tensor (zero alignment drift)
+# cd ~/work/video-system/audio && ./build.sh ../films/<slug> --scratch
+
+# 1. Measure external voice pauses, BPM & drops
 python3 scripts/extract_audio_slice.py input.mp3 --start 0 --end 40 --out slice.wav --analyze --beats --json-out timing.json
 
 # 2. Find picture motion moments (with chroma detection for pastel/gradient animations!)

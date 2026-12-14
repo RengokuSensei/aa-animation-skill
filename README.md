@@ -10,9 +10,9 @@ Structured with **progressive disclosure** (`SKILL.md` lean router -> domain gui
 
 - [`SKILL.md`](SKILL.md) — Lean top-level domain router & 5 Non-Negotiable Craft Floors
 - [`TOOLING.md`](TOOLING.md) — Hardware (`GTX 1650 4GB VRAM`), Flatpak NVIDIA offload, FFmpeg BT.709 & AAC headroom rules
-- [`2d/`](2d/SKILL.md) — `p5.brush` (`v3.3.2` standalone painterly engine + `2d/p5_brush_bridge.js`), `DoodleRig` (12 fps animate-on-twos cel + 30 fps camera), `CartoonRig`, `DiagramKit`, Exploded Axonometric SVG, `Manim`, `BoneDry` 2D
-- [`3d/`](3d/SKILL.md) — `Blender 5.2+` (`lib/blender5/`), `Three.js` + `3d/three_post.js` (96/48-tap physical CoC DoF bokeh + dual-pass bloom + filmic grade), `depthShot` 2.5D, `Sculta`/`Forma`, `Hullyeah`, `BoneDry`, `Jolteon` (`3d/cad_mesh_bridge.py`)
-- [`audio/`](audio/SKILL.md) — `build_sfx.py` (`21` procedural SFX incl. `whoosh_sub`, `riser_stutter`, `impact_gated`, Karplus-Strong `pluck`), `moment_finder.py --fine` (luma + chroma event detection), `extract_audio_slice.py`
+- [`2d/`](2d/SKILL.md) — `p5.brush` (`v3.3.2` standalone painterly engine + `2d/p5_brush_bridge.js`), `DoodleRig` (12 fps animate-on-twos cel + 30 fps camera), `CartoonRig`, `DiagramKit`, Exploded Axonometric SVG, `Manim`, `BoneDry` 2D, and [`video-system/toon`](2d/toon_reel_bridge.md) (`1080x1920` code-drawn reels + thin-lens DoF/whips)
+- [`3d/`](3d/SKILL.md) — `Blender 5.2+` (`lib/blender5/`), `Three.js` + `3d/three_post.js` (physical CoC DoF bokeh + dual-pass bloom + filmic grade), `depthShot` 2.5D, `Sculta`/`Forma`, `Hullyeah`, `BoneDry`, `Jolteon` (`3d/cad_mesh_bridge.py`)
+- [`audio/`](audio/SKILL.md) — `build_sfx.py` (`21` procedural SFX incl. `whoosh_sub`, `riser_stutter`, `impact_gated`, Karplus-Strong `pluck`), `moment_finder.py --fine` (luma + chroma event detection), local Kokoro ONNX timed TTS (`~/work/video-system/audio/narrate.py`), `extract_audio_slice.py`
 - [`qc/`](qc/SKILL.md) — `render_seek.py` (`--layout-check` + `readcheck` hold-duration verifier), `flash_check.py`, `motion_audit.py`, `slop_lint.py` (chroma + luma freeze & indigo-slop detector), `probe_mp4.sh` (true-peak & stream integrity), *Look-Name-Change* loop
 - [`sourcing/`](sourcing/openverse_fetch.py) — Openverse CC0/PDM/CC-BY media & audio search/downloader + `CREDITS.md` ledger, plus `freefield` quantized local model guard (`gpu_vram_guard.py`)
 - [`lib/`](lib/) & [`scripts/`](scripts/) — Backward-compatible runtime core (`stage_core.js`, `depthshot.js`, `diagram_kit.js`, `cartoon_rig.js`, `doodle_rig.js`, `blender5/`, `vendor/brush.js`, `vendor/three.module.min.js`)
@@ -23,7 +23,8 @@ Structured with **progressive disclosure** (`SKILL.md` lean router -> domain gui
 
 [![AA Animation Skill v3 Showcase Trailer](assets/trailer_preview.webp)](https://github.com/RengokuSensei/aa-animation-skill/releases/download/v3.0.0/AA_SKILL_TRAILER_V3_1080P.mp4)
 
-- **Watch / Download Full `1080p30` Master (with Sound, `36.0s`, `33 MiB`):** https://github.com/RengokuSensei/aa-animation-skill/releases/download/v3.0.0/AA_SKILL_TRAILER_V3_1080P.mp4
+- **Watch / Download `1080p30` V3 Master (with Sound, `36.0s`, `33 MiB`):** https://github.com/RengokuSensei/aa-animation-skill/releases/download/v3.0.0/AA_SKILL_TRAILER_V3_1080P.mp4
+- **Latest V4 Showcase Preview (`1080p30`, `18.0s`, `-14.6 LUFS`):** Built locally in `03_motion_studio/aa_skill_showcase_v4/` (`p5.brush v3.3.2` watercolor wash -> `2:1` Exploded Axonometric stack -> `Sculta` WASM CAD + `three_post.js` physical CoC DoF bokeh -> `DoodleRig`/`CartoonRig` on-twos `12fps` cel over `30fps` thin-lens camera -> `earshot` foley + Karplus-Strong `pluck`) -> `assets/trailer_v4_preview.webp`!
 - **Engines Demonstrated:** Blender 5.3 Geometry Nodes + WebGL2 `depthShot` + `DoodleRig` + `CartoonRig` + `DiagramKit` + Three.js GLSL + `-14 LUFS` Procedural SFX
 
 ---

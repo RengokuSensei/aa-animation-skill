@@ -18,6 +18,7 @@ Pick the exact 2D tool that fits the visual metaphor — never render sterile bo
 | **Exploded mechanical/software stacks (SVG)** | 2:1 dimetric SVG (`x - y, (x + y)/2 - z`) | `4/10` visual density (`<=9` nodes), max `1-2` accent parts, **zero shadows**, horizontal non-crossing leaders (`diagram-design` rules). |
 | **Vector derivations, equations & symbolic proofs** | `Manim` / `StageCore.drawPolylineProgress` + `lib/vendor/katex.min.js` | Composite clean alpha plates over V1/V2 backgrounds using Screen/Normal blend. |
 | **2D articulated vector skeletons, ragdolls & XPBD cloth** | `bonedry` (`assembly_2d()`, `load_svg()`, `ik_track`, `cloth_sim`) | Export clean `.anim.svg`, `.spine.json`, or transparent PNG sprite strips into `StageCore`. |
+| **Vertical `1080x1920` Code-Drawn Cartoon Reels + Timed Kokoro TTS** | [`2d/toon_reel_bridge.md`](toon_reel_bridge.md) -> `~/work/video-system` | Python -> SVG (`rsvg-convert`) -> OpenCV thin-lens depth/whip stage + `toon-story`/`toon-film` workflows (`STUDIO-BIBLE.md`, `StageCore.thinLensParallax`). |
 
 ## 2. Paint Order & Readability Floor
 

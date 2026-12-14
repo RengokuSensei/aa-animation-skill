@@ -18,9 +18,9 @@ description: >-
 
 | Need | Domain Module | Primary Tools & Engines |
 |---|---|---|
-| **2D Paint, Characters, Chalk, Isometric/SVG Diagrams, Math** | [`2d/SKILL.md`](2d/SKILL.md) | `p5.brush` (`v3.3.2`), `DoodleRig` (on-twos), `CartoonRig`, `DiagramKit`, Exploded SVG, `Manim` |
+| **2D Paint, Characters, Chalk, Isometric/SVG Diagrams, Math** | [`2d/SKILL.md`](2d/SKILL.md) | `p5.brush` (`v3.3.2`), `DoodleRig` (on-twos), `CartoonRig`, `DiagramKit`, Exploded SVG, `Manim`, [`video-system/toon`](2d/toon_reel_bridge.md) (`1080x1920` code-drawn reels) |
 | **3D Scenes, CAD, Conditioning, Rigging, DoF Post, 2.5D** | [`3d/SKILL.md`](3d/SKILL.md) | `Blender 5.2+`, `Three.js` + `three_post.js` (CoC DoF + Bloom), `depthShot`, `Sculta`/`Forma`, `Hullyeah`, `BoneDry`, `Jolteon` |
-| **Sound Design, Foley Physics, Plucked Stings & Sync** | [`audio/SKILL.md`](audio/SKILL.md) | `build_sfx.py` (`21` cues incl. `whoosh_sub`, `riser_stutter`, `impact_gated`, `pluck`), `moment_finder.py --fine`, `extract_audio_slice.py` |
+| **Sound Design, Foley Physics, Plucked Stings & Kokoro TTS** | [`audio/SKILL.md`](audio/SKILL.md) | `build_sfx.py` (`21` cues incl. `whoosh_sub`, `riser_stutter`, `impact_gated`, `pluck`), `moment_finder.py --fine`, Kokoro neural ONNX timed TTS (`narrate.py`), `extract_audio_slice.py` |
 | **Visual/Temporal QC, Readcheck, Anti-Slop & MP4 Gates** | [`qc/SKILL.md`](qc/SKILL.md) | `render_seek.py` (`--layout-check` + `readcheck`), `flash_check.py`, `motion_audit.py`, `slop_lint.py`, `probe_mp4.sh`, *Look-Name-Change* |
 | **CC Media & Audio Sourcing + Machine Runtime Limits** | [`TOOLING.md`](TOOLING.md) & [`sourcing/openverse_fetch.py`](sourcing/openverse_fetch.py) | `gpu_vram_guard.py`, `openverse_fetch.py` (`CC0`/`PDM`/`CC-BY` + `CREDITS.md`), `freefield` local ComfyUI |
 
