@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-14T12:41:07Z",
+  "last_checked": "2026-12-14T20:19:18Z",
   "repos": {
     "JamesDimachkie/make-the-film": {
       "head_sha": "04f6df4952",
@@ -222,24 +222,24 @@
       ]
     },
     "librosa/librosa": {
-      "head_sha": "684ed31e25",
-      "head_date": "2026-12-10T17:20:49Z",
-      "head_message": "DEPRECATE: Deprecate stereo and multi-channel inputs in wavebars (#2166)",
+      "head_sha": "052e15f59e",
+      "head_date": "2026-12-14T15:19:06Z",
+      "head_message": "Prepare 1.1.0 final release (#2168)",
       "recent": [
+        {
+          "sha": "052e15f59e",
+          "date": "2026-12-14T15:19:06Z",
+          "message": "Prepare 1.1.0 final release (#2168)"
+        },
+        {
+          "sha": "6f298b29ed",
+          "date": "2026-12-14T14:57:01Z",
+          "message": "FIX: bounds-check step indices and start in dtw_backtracking (#2171)"
+        },
         {
           "sha": "684ed31e25",
           "date": "2026-12-10T17:20:49Z",
           "message": "DEPRECATE: Deprecate stereo and multi-channel inputs in wavebars (#2166)"
-        },
-        {
-          "sha": "192fd4c8ae",
-          "date": "2026-12-09T20:55:18Z",
-          "message": "Add Airspeed Velocity (asv) benchmark suite and CI workflows (#2164)"
-        },
-        {
-          "sha": "ea995db614",
-          "date": "2026-12-08T19:12:29Z",
-          "message": "FIX: interpolate complex arrays with duplicate coordinates (#2162)"
         }
       ]
     },
@@ -415,32 +415,37 @@
       ]
     },
     "heygen-com/hyperframes": {
-      "head_sha": "23bea59cbd",
-      "head_date": "2026-12-14T11:19:48Z",
-      "head_message": "fix(studio): the share panel starts on an audience so Create share link works at once (#10214)",
+      "head_sha": "a87468fd32",
+      "head_date": "2026-12-14T20:07:12Z",
+      "head_message": "fix(engine): move the encoded file into place for mov and webm output (#10241)",
       "recent": [
         {
-          "sha": "23bea59cbd",
-          "date": "2026-12-14T11:19:48Z",
-          "message": "fix(studio): the share panel starts on an audience so Create share link works at once (#10214)"
+          "sha": "a87468fd32",
+          "date": "2026-12-14T20:07:12Z",
+          "message": "fix(engine): move the encoded file into place for mov and webm output (#10241)"
         },
         {
-          "sha": "f3cf3dc210",
-          "date": "2026-12-14T10:13:33Z",
-          "message": "feat(skills): add agent-wrapped, a community skill for a personal Wrapped film (#10206)"
+          "sha": "a6cbf852f3",
+          "date": "2026-12-14T19:41:01Z",
+          "message": "fix(cli): judge tween settings after a duration and keyframes by percent (#10236)"
         },
         {
-          "sha": "fb5002c831",
-          "date": "2026-12-14T09:29:40Z",
-          "message": "fix(cli): name the skipped project ffmpeg in the real CLI, not only in tests (#10207)"
+          "sha": "71bba676de",
+          "date": "2026-12-14T19:09:56Z",
+          "message": "fix(cli): judge a tween function reached through its call or apply member (#10235)"
         }
       ]
     },
     "mrdoob/three.js": {
-      "head_sha": "f5438f1ad4",
-      "head_date": "2026-12-14T09:50:46Z",
-      "head_message": "NodeMaterialObserver: Refactor `updateMaterialData()` to `equalsMaterialData()`. (#35963)",
+      "head_sha": "3aa5a9dd62",
+      "head_date": "2026-12-14T15:01:14Z",
+      "head_message": "SSRNode: Move stochastic SSR to `builtinIndirectSpecularContext()`. (#35966)",
       "recent": [
+        {
+          "sha": "3aa5a9dd62",
+          "date": "2026-12-14T15:01:14Z",
+          "message": "SSRNode: Move stochastic SSR to `builtinIndirectSpecularContext()`. (#35966)"
+        },
         {
           "sha": "f5438f1ad4",
           "date": "2026-12-14T09:50:46Z",
@@ -450,11 +455,6 @@
           "sha": "43139abe47",
           "date": "2026-12-14T09:33:25Z",
           "message": "NodeMaterialObserver: Check material properties by index. (#35945)"
-        },
-        {
-          "sha": "72971865fc",
-          "date": "2026-12-14T09:15:36Z",
-          "message": "BatchedMesh: Test the bounding sphere first in raycast() (#35962)"
         }
       ]
     },
@@ -503,10 +503,15 @@
       ]
     },
     "OpenSpace/OpenSpace": {
-      "head_sha": "0feb4db228",
-      "head_date": "2026-12-14T09:47:07Z",
-      "head_message": "Fix compile issue (closes #4419)",
+      "head_sha": "2724bfbaad",
+      "head_date": "2026-12-14T16:19:44Z",
+      "head_message": "Jenkins build on all available Docker images when pushing (#4420)",
       "recent": [
+        {
+          "sha": "2724bfbaad",
+          "date": "2026-12-14T16:19:44Z",
+          "message": "Jenkins build on all available Docker images when pushing (#4420)"
+        },
         {
           "sha": "0feb4db228",
           "date": "2026-12-14T09:47:07Z",
@@ -516,33 +521,28 @@
           "sha": "419178ff00",
           "date": "2026-12-13T22:38:54Z",
           "message": "Do not forward events for property trees that are pruned in the same frame"
-        },
-        {
-          "sha": "a9aa9baa80",
-          "date": "2026-12-13T21:45:38Z",
-          "message": "Mention units in the fileSize method"
         }
       ]
     },
     "yt-project/yt": {
-      "head_sha": "69531117b4",
-      "head_date": "2026-12-10T14:55:00Z",
-      "head_message": "Compare just the unit name if we can",
+      "head_sha": "056ba83d7e",
+      "head_date": "2026-12-14T16:09:58Z",
+      "head_message": "Merge pull request #5649 from matthewturk/pr/gadget-binary-coords",
       "recent": [
         {
-          "sha": "69531117b4",
-          "date": "2026-12-10T14:55:00Z",
-          "message": "Compare just the unit name if we can"
+          "sha": "056ba83d7e",
+          "date": "2026-12-14T16:09:58Z",
+          "message": "Merge pull request #5649 from matthewturk/pr/gadget-binary-coords"
         },
         {
-          "sha": "f838de967f",
-          "date": "2026-12-10T23:02:48Z",
-          "message": "Merge pull request #5583 from matthewturk/nose-migration/sample-registry"
+          "sha": "149e0358e9",
+          "date": "2026-12-14T16:07:30Z",
+          "message": "Merge pull request #5654 from jdavi977/4351-fix"
         },
         {
-          "sha": "444f18c345",
-          "date": "2026-12-10T20:26:46Z",
-          "message": "Merge pull request #5656 from chrishavlin/cholla-answer-test-fix"
+          "sha": "b3ec2a8ec2",
+          "date": "2026-12-14T16:01:46Z",
+          "message": "Merge pull request #5582 from matthewturk/nose-migration/py312-fixes"
         }
       ]
     },
@@ -740,24 +740,24 @@
       ]
     },
     "OpenMontageInc/OpenMontage": {
-      "head_sha": "816c0f8aa4",
-      "head_date": "2026-12-11T17:44:34Z",
-      "head_message": "feat(3d): add Meshy as a 3d_asset_generation provider (#1001)",
+      "head_sha": "90dce92b17",
+      "head_date": "2026-12-14T20:15:24Z",
+      "head_message": "Show edits side by side and streamline the README gallery across four languages",
       "recent": [
         {
-          "sha": "816c0f8aa4",
-          "date": "2026-12-11T17:44:34Z",
-          "message": "feat(3d): add Meshy as a 3d_asset_generation provider (#1001)"
+          "sha": "90dce92b17",
+          "date": "2026-12-14T20:15:24Z",
+          "message": "Show edits side by side and streamline the README gallery across four languages"
         },
         {
-          "sha": "693e182fa6",
-          "date": "2026-12-11T17:44:28Z",
-          "message": "fix(CinematicRenderer): prevent slowed clips ending early with black frames (#855) (#858)"
+          "sha": "7bf42097ba",
+          "date": "2026-12-14T19:37:27Z",
+          "message": "docs: introduce Studio and showcase 36 video examples in four languages"
         },
         {
-          "sha": "8d0d8ee2a6",
-          "date": "2026-12-11T17:31:24Z",
-          "message": "fix(tests): decode Node stdout as UTF-8 in terminal pacing test (#1022)"
+          "sha": "f0daa67bde",
+          "date": "2026-12-14T18:41:17Z",
+          "message": "fix(tools): register media types missing from the Windows MIME registry (#1024)"
         }
       ]
     },
@@ -862,10 +862,15 @@
       ]
     },
     "wrong-nebula/sculta": {
-      "head_sha": "f50ff23afa",
-      "head_date": "2026-12-14T09:00:36Z",
-      "head_message": "Mark post-release builds as 0.4.8-dev (#746)",
+      "head_sha": "bdf85539a2",
+      "head_date": "2026-12-14T15:12:09Z",
+      "head_message": "Document issues-only contributions and remove pull request instructions",
       "recent": [
+        {
+          "sha": "bdf85539a2",
+          "date": "2026-12-14T15:12:09Z",
+          "message": "Document issues-only contributions and remove pull request instructions"
+        },
         {
           "sha": "f50ff23afa",
           "date": "2026-12-14T09:00:36Z",
@@ -875,11 +880,6 @@
           "sha": "72f85d57e7",
           "date": "2026-12-14T08:53:18Z",
           "message": "Release Sculta 0.4.7 with tested npm and native packages (#376)"
-        },
-        {
-          "sha": "0458c438b5",
-          "date": "2026-12-14T08:41:18Z",
-          "message": "Mark post-release builds as 0.4.8-dev and document the weekly release checks"
         }
       ]
     },
@@ -906,10 +906,15 @@
       ]
     },
     "wrong-nebula/bonedry": {
-      "head_sha": "be28c17ceb",
-      "head_date": "2026-12-10T21:38:51Z",
-      "head_message": "chore(release): align v0.2.0 versions, fix macOS release runners, and update SKILL.md",
+      "head_sha": "d9e347466d",
+      "head_date": "2026-12-14T15:12:49Z",
+      "head_message": "fix(cloth): guard 3D cloth crossings with Planar-DAT and swept capsules (#19)",
       "recent": [
+        {
+          "sha": "d9e347466d",
+          "date": "2026-12-14T15:12:49Z",
+          "message": "fix(cloth): guard 3D cloth crossings with Planar-DAT and swept capsules (#19)"
+        },
         {
           "sha": "be28c17ceb",
           "date": "2026-12-10T21:38:51Z",
@@ -919,11 +924,6 @@
           "sha": "336d4b4876",
           "date": "2026-12-09T18:50:30Z",
           "message": "fix(tx,mcp): clear undo history, checkpoints, and session buffers on tx reset"
-        },
-        {
-          "sha": "8a24102c8b",
-          "date": "2026-12-09T11:50:03Z",
-          "message": "feat: PIS refiner port and Phase 0 sweep (PIS RFC step 3: FAIL) (#14)"
         }
       ]
     },
