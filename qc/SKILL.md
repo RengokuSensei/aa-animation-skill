@@ -5,7 +5,7 @@ description: Quality-gate protocol for aa-animation-skill v5.1 — enforces the 
 
 # Quality Gate & Adversarial Inspection Protocol (`v5.1`)
 
-> **LAW 0 — IMAGE APPROVAL FIRST:** NEVER run a full video render (`--render final.mp4`) before exporting preview stills of every major beat (`--stills` + `style_gallery.py`), inspecting them visually, showing them to the user, and receiving approval or modification instructions.
+> **LAW 0 — 3-GATE APPROVAL PROTOCOL:** (1) Before generating trial images or video, ask **B&W + 1 Accent Color vs. Normal Full-Color**. (2) Before running any full video render (`--render final.mp4`), export and show preview stills of every major beat (`--stills` + `style_gallery.py`). (3) Wait for explicit user approval or revision notes before rendering video.
 
 A build script exiting `0` is NEVER proof of a finished film. Every render must clear both **machine probes** and **human visual inspection via `read_file`**.
 

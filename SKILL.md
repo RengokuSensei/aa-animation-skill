@@ -15,7 +15,10 @@ description: >-
 
 **A script that exits `0` is NOT a finished film. The decoded frames, readable hold times, transition seams, and mixed audio are the product.**
 
-> **PERMANENT STUDIO LAW — IMAGE APPROVAL FIRST:** For **every** video, ALWAYS render and show preview images of all major beats (and style/engine options via `scripts/style_gallery.py`) **before** rendering the whole video. STOP until the user approves the images or asks for edits.
+> **PERMANENT STUDIO LAW — 3-GATE PROTOCOL:**
+> 1. **Gate 1 — Ask Color Mode First:** Before generating **any** trial images or video, always ask the user: **B&W Chiaroscuro Ink + 1 Accent Color** (`mono_crimson` / `mono_amber` / `mono_cyan`, `1–5%` accent pixels) **OR Normal Full-Color**?
+> 2. **Gate 2 — Show Preview Images First:** Render and show preview **still images** of all major beats (and style/engine options via `scripts/style_gallery.py`).
+> 3. **Gate 3 — Wait for Approval:** Only render the full video after the user explicitly approves the stills (or requests edits).
 
 ## 0. Mandatory First Steps (Never Skip)
 

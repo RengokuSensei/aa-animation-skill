@@ -32,9 +32,12 @@ See [`story/SKILL.md`](story/SKILL.md):
 
 ---
 
-## Phase 2 — Style Recommendation, Closed Color Script & Mandatory Image-Approval Gate
+## Phase 2 — Color-Mode Ask, Closed Color Script & Mandatory 3-Gate Approval
 
-> **PERMANENT USER GATE (NON-NEGOTIABLE):** Never render a full video before showing rendered preview images of every major beat and receiving explicit approval (`"show me result in img before rendering whole video"`).
+> **PERMANENT 3-GATE USER LAW (NON-NEGOTIABLE):**
+> 1. **Gate 1 — Ask Color Mode BEFORE Trial Images:** Always ask the user first whether this project should be **B&W Chiaroscuro Ink + 1 Accent Color** (`mono_crimson` / `mono_amber` / `mono_cyan`, `1–5%` accent pixels) **OR Normal Full-Color**.
+> 2. **Gate 2 — Show Rendered Preview Images BEFORE Any Video:** Generate and show still images of every major beat (never jump straight to video).
+> 3. **Gate 3 — Render Video ONLY After Approval:** Proceed to full video rendering only once the user likes the shown stills (or after revising them).
 
 1. **Default House Preference — Monochrome Chiaroscuro Ink + 1 Accent Color (`mono_crimson` / `mono_amber` / `mono_cyan`):**
    - Pure black `#070708` shadows, bone parchment `#F0EBE1` negative space, directional woodcut cross-hatching, halftone dots, crisp tapered brush ink, and **only `1–5%` chromatic pixels** in **one single accent hue** (matched quantitatively to `/mnt/adi/send.recive/ai img style/` — median `1.0%`, mean `4.6%`).

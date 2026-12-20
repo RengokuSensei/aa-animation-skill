@@ -6,7 +6,7 @@ A code-backed, domain-organized, quality-gated AI video & scientific animation s
 
 ## Organized Architecture (`v5.1`)
 
-> **Permanent Studio Law:** Always show rendered preview **images** of every major beat (via `scripts/style_gallery.py`) and wait for approval **before** rendering any full video. Default aesthetic: **B&W chiaroscuro ink + 1 single accent color (`1–5%` pixel share: `mono_crimson`, `mono_amber`, `mono_cyan`)** following `blixvip/html-anime` closed color-script & `24 fps` cel/sakuga rules.
+> **Permanent 3-Gate Studio Law:** (1) **Always ask Color Mode first** — *B&W chiaroscuro ink + 1 accent color (`1–5%`: `mono_crimson`, `mono_amber`, `mono_cyan`)* **vs.** *Normal Full-Color* — before generating trial images. (2) **Always show rendered preview images** of every major beat (via `scripts/style_gallery.py`). (3) **Wait for approval** before rendering any full video. Default visual engine: **Option C · Mix** (illustrated plates + `depthShot.js` 2.5D parallax + crisp code scientific overlays) paired with **Option B** full-bleed atmospheric beats.
 
 Structured with **progressive disclosure** (`SKILL.md` lean router -> domain guides) and **hardware-safe execution** for `4 GB` laptop GPUs + cloud offload:
 
