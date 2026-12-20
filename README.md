@@ -24,10 +24,10 @@ Structured with **progressive disclosure** (`SKILL.md` lean router -> domain gui
 
 ## Official Showcase Trailer (`1080p30`, with Sound)
 
-[![AA Animation Skill v4 Showcase Trailer](assets/trailer_v4_preview.webp)](https://github.com/RengokuSensei/aa-animation-skill/releases/download/v4.0.0/AA_SKILL_TRAILER_V4_1080P.mp4)
+[![AA Animation Skill v5 Showcase Trailer](assets/trailer_v5_preview.webp)](https://github.com/RengokuSensei/aa-animation-skill/releases/download/v5.0.0/AA_SKILL_TRAILER_V5_1080P.mp4)
 
-- **Watch / Download Full `1080p30` Master (with Sound, `18.0s`, `8.5 MiB`, `-14.6 LUFS`):** https://github.com/RengokuSensei/aa-animation-skill/releases/download/v4.0.0/AA_SKILL_TRAILER_V4_1080P.mp4
-- **Engines Demonstrated:** `p5.brush v3.3.2` Standalone Watercolor Wash -> `2:1` Exploded Axonometric Stack -> Pure-Rust `Sculta` WASM CAD + `three_post.js` Physical CoC Bokeh & Glow Bloom -> `DoodleRig`/`CartoonRig` `12 fps` Animate-On-Twos over `30 fps` Thin-Lens Camera -> `earshot`-Calibrated Foley + Karplus-Strong `pluck` (`readcheck`, `flash_check`, `motion_audit`, `slop_lint`, `probe_mp4` Passed)
+- **Watch / Download Full `1080p30` Master (with Kokoro-82M Voice & Sound, `31.8s`, `18.1 MiB`, `-14.6 LUFS`, `+12.1 dB` VO/bed):** https://github.com/RengokuSensei/aa-animation-skill/releases/download/v5.0.0/AA_SKILL_TRAILER_V5_1080P.mp4
+- **Engines Demonstrated:** `p5.brush v3.3.2` Watercolor & Ink -> `2:1` Exploded Stack + Live Damped Spring Curve (`y(t) = e⁻²·¹ᵗ sin(ωt)`) -> WebGL2 `depthShot.js` 2.5D Parallax Dolly -> `Sculta` CAD + `three_post.js` Physical CoC Bokeh + `2D-in-3D` Billboarded Scientist (`D minor → D major` warm flare at `15.68s`) -> **Blender 5.3.0 EEVEE** (`126` frames, `16 smp`, `AgX`, `4 GB VRAM`) -> `CartoonRig`/`DoodleRig` `12 fps` Animate-On-Twos over `30 fps` Thin-Lens Camera -> Real 16-Band FFT Spectrum + Karplus-Strong `D4-F#4-A4-D5` `pluck` (`readcheck`, `flash_check`, `motion_audit`, `slop_lint`, `probe_mp4` Passed)
 
 ---
 
