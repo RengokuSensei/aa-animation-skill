@@ -13,6 +13,11 @@ Measured findings across professional motion films (`earshot/docs/motion-sfx-stu
 2. **Real Whoosh Physics (`whoosh_sub`):** Swell begins `110–200ms` *before* the cut and straddles it (`±150ms`); spectral energy sits in low warmth (`31–150 Hz` anchor, `-3 to -13 dB/oct` downward tilt, centroid FALLS ~2.3 octaves across the stroke). Avoid hollow hiss!
 3. **3-Layer Stutter Risers (`riser_stutter`):** Layer (a) gated air accelerating toward the cut (`24ms -> 20ms`), (b) exponential rising pitch (`2 -> 8 kHz`), and (c) dark sub drone (`50–500 Hz`) — convex/concave ramp terminating *exactly* on frame 0 of the new scene.
 4. **Impacts & UI Restraint:** Band-limit SFX so `300 Hz–1 kHz` stays clear for narration/music chords. Short UI ticks/pops hold cleanly and end on a convex gate (`t20 ~16–35 ms`). Reserve tonal stings (`pluck`) for key title resolves or brand endings.
+5. **Music Tells the Same Story as Light (`keep-warm`):** Mirror emotional/temperature turns harmonically (e.g., D minor -> D major by shifting one semitone when warmth/insight arrives). Keep voice **at least `+12 dB`** above music/ambience on every spoken word.
+6. **Narration Stack Options:**
+   - **Local Exact Timing (Default):** `Kokoro-82M` ONNX (`~/work/video-system/audio/narrate.py` — reads millisecond phoneme/word durations directly from `/encoder/Gather_output_0 -> duration`).
+   - **Local Voice Cloning Option:** `debpalash/VoiceStudio` (AGPL-3.0 — check license before commercial client delivery) or `ResembleAI/chatterbox` (MIT).
+   - **External / Hinglish Alignment:** `scripts/extract_audio_slice.py --analyze --beats --whisperx` (`vo-pauses.html` zero-ffmpeg browser fallback noted in `bang-motion`).
 
 ## 2. Pipeline Commands
 

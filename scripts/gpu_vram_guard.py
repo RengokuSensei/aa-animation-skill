@@ -37,7 +37,12 @@ ENGINE_PROFILES = {
     "hf_chatterbox": {"vram_gb": 3.4, "lite_gb": 2.8, "note": "ResembleAI/chatterbox TTS (tight 4GB / CPU offload recommended)"},
     "hf_wan22_ti2v_5b": {"vram_gb": 10.5, "lite_gb": 6.8, "note": "QuantStack/Wan2.2-TI2V-5B-GGUF Q4 (>=8GB / cloud GPU)"},
     "hf_ace_step_15": {"vram_gb": 12.0, "lite_gb": 8.5, "note": "Comfy-Org/ACE-Step-1.5 music/audio gen (cloud / 12GB+ GPU)"},
-    "hf_trellis2_3d": {"vram_gb": 18.0, "lite_gb": 14.0, "note": "microsoft/TRELLIS.2-4B image-to-3D GLB (cloud / 16-24GB GPU)"},
+    "hf_trellis2_3d": {"vram_gb": 16.0, "lite_gb": 16.0, "note": "microsoft/TRELLIS (>=16GB NVIDIA A100/A6000 verified; cloud only)"},
+    "hf_hunyuan3d_2": {"vram_gb": 16.0, "lite_gb": 6.0, "note": "Tencent-Hunyuan/Hunyuan3D-2 (6GB shape only, 16GB shape+texture)"},
+    "hf_partpacker": {"vram_gb": 24.0, "lite_gb": 16.0, "note": "NVlabs/PartPacker (RTX 3090/4090 verified; cloud/workstation)"},
+    "hf_unirig": {"vram_gb": 16.0, "lite_gb": 12.0, "note": "VAST-AI-Research/UniRig auto-rigging (spconv CUDA; cloud)"},
+    "hf_hy_motion": {"vram_gb": 16.0, "lite_gb": 10.0, "note": "Tencent-Hunyuan/HY-Motion-1.0 1.0B text2motion (cloud)"},
+    "hf_hunyuanworld": {"vram_gb": 24.0, "lite_gb": 12.0, "note": "Tencent-Hunyuan/HunyuanWorld-1.0 (-lite quantized; cloud)"},
 }
 
 

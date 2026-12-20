@@ -18,6 +18,10 @@ Match each 3D task to the lightest tool that delivers real geometry, physical ma
 | **Repairing AI-generated or messy 3D scans** | `Hullyeah` (`3d/cad_mesh_bridge.py`) | Pipeline: `load() \| weld() \| repair_non_manifold() \| normalize() \| decimate() \| uv_pack() \| bake_maps() \| decompose()`. |
 | **Mechanical / character / foliage rigging & RL kinematics** | `BoneDry` (`bonedry`) | Imports Forma/Hullyeah `.glb` (Z-up meters), rigs joints/closed-loops/cloth, runs swept CCD lint (`QUAT_FLIP`, `FOOT_SLIDE`), exports `.glb`/`.usda`/`.mjcf`. |
 | **Ultra-fast headless PBR still/sheet verification** | `Jolteon` (`jolteon --strict`) | OpenPBR v1.1.2 + AgX + 9-invariant oracle (`clip=0`, `hero_vis=100%`, `Y_p50`) before heavy Blender renders. |
+| **2D Inked Characters Inside Colorful 3D Worlds** | `mromidev/claude-animated-shorts` (Three.js pattern) | Flat bean-head/inked 2D character cards placed in ink-lined painted 3D sets with DoF backgrounds — huge charm on a `4 GB` laptop GPU. |
+| **Blender Speed & Audit Rules (`keep-warm`)** | `awesomeguy2323/keep-warm` + `ahujasid/mcp-for-blender` | Use **closed-form shader haze/glow** (avoid noisy sampled volumetrics), disable emission light-sampling on fog/haze cards, use camera-adaptive mesh tessellation, and verify geometry clearances/foot-planting on every frame before final render. |
+| **Procedural 3D Lookdev & Postprocessing Reference** | `petergpt/cpp-3d-styles` · `pmndrs/react-postprocessing` · `three.quarks` | Study shader aesthetics & particle emitters; offline-render via `3d/three_post.js` (no external CDN needed). |
+| **Cloud/High-VRAM Generative 3D & Auto-Rigging** | [`references/huggingface-models.md`](../references/huggingface-models.md) | `TRELLIS` (`>=16GB`), `Hunyuan3D-2` (`6/16GB`), `PartPacker` (`3090/4090`), `UniRig`, `Puppeteer`, `HY-Motion-1.0`, `HunyuanWorld-1.0`, `Pixal3D`, `sam-3d-objects` — **offload to cloud**, never force onto `4 GB` GTX 1650. |
 
 ## 2. Check Which Local CAD/3D Runtimes Are Installed
 

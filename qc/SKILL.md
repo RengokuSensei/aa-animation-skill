@@ -37,4 +37,6 @@ After rendering stills, contact sheet, and final decoded frames (`ffmpeg -ss ...
 1. **Frame 0 & Final Frame:** Legible hero, zero accidental fade-ins from black, crisp hierarchy.
 2. **Both Sides of Every Join (`out/precut.png`):** Confirm Vector Law velocity/direction matches or motivated cut clears visual clutter cleanly.
 3. **Fastest Motion & Small Text:** Verify legibility on mobile-scaled previews (`>= 32px` labels, `>= 56px` titles).
-4. **Root Fix Rule:** Never patch clarity with cheap camera zooms; fix geometry, palette contrast, timing, or font weight directly in code.
+4. **Mechanical Anti-PPT Check (`bang-motion`):** Run `grep -c 'class="scene"\|<section' scene.html` — `>= 3` faded `<section>` tags indicates a slide deck rather than camera-driven motion. Keep `<= 2` text levels per beat.
+5. **3D Geometry Contact Audit (`keep-warm`):** For character/mechanical 3D shots, verify physical contacts (hands/feet/props vs ground/body) numerically per frame so clipping or floating is caught before multi-hour renders.
+6. **Root Fix Rule:** Never patch clarity with cheap camera zooms; fix geometry, palette contrast, timing, or font weight directly in code.

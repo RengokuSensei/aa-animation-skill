@@ -19,6 +19,10 @@ Pick the exact 2D tool that fits the visual metaphor — never render sterile bo
 | **Vector derivations, equations & symbolic proofs** | `Manim` / `StageCore.drawPolylineProgress` + `lib/vendor/katex.min.js` | Composite clean alpha plates over V1/V2 backgrounds using Screen/Normal blend. |
 | **2D articulated vector skeletons, ragdolls & XPBD cloth** | `bonedry` (`assembly_2d()`, `load_svg()`, `ik_track`, `cloth_sim`) | Export clean `.anim.svg`, `.spine.json`, or transparent PNG sprite strips into `StageCore`. |
 | **Vertical `1080x1920` Code-Drawn Cartoon Reels + Timed Kokoro TTS** | [`2d/toon_reel_bridge.md`](toon_reel_bridge.md) -> `~/work/video-system` | Python -> SVG (`rsvg-convert`) -> OpenCV thin-lens depth/whip stage + `toon-story`/`toon-film` workflows (`STUDIO-BIBLE.md`, `StageCore.thinLensParallax`). |
+| **Hand-Painted p5.js Cartoons & Code Illustration** | `JohnHeibel/ClaudeAnimationBase` · `cloveric/claude-drawing-skill` | Author articulated cel characters & procedural paintings in code (zero image model needed). |
+| **Vox Paper-Collage & Tactile Cutaway Explainers** | `Alisa0808/vox-director` · `CK42BB/vox-explainer-skill` · `Aaryan1524/Visualize` | Theme bake-offs, layered torn-paper cutouts, guided step-through interactive diagrams (`4/10` density ceiling). |
+| **Programmatic React Video & Reel Presets** | `remotion-dev/skills` · `artemnovitckii/claude-animation-skills` · `bangtutorial/bang-motion` | React-driven composition & captions (`claude-shorts`), 16 stylized vertical reel templates, Anti-PPT kinetic motion (`<= 2` text levels). |
+| **Live Parameter Tuning During Lookdev** | `cocopon/tweakpane` | Temporary `?debug=1` slider panel to dial springs, palette, and stroke weight before locking `window.seek(t)`. |
 
 ## 2. Paint Order & Readability Floor
 

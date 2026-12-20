@@ -53,12 +53,18 @@ def fetch_commits(repo: str, limit: int = 3):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--write-state", action="store_true", help="Persist latest SHAs to references/upstream_state.json")
+    ap.add_argument("--watchlist", help="Optional custom watchlist JSON path")
+    ap.add_argument("--state", help="Optional custom state JSON path")
+    ap.add_argument("--write-state", action="store_true", help="Persist latest SHAs to state JSON")
     ap.add_argument("--md-report", help="Optional path to write markdown changelog summary")
     args = ap.parse_args()
 
-    cfg = json.loads(WATCHLIST.read_text(encoding="utf-8"))
-    prev = json.loads(STATE_FILE.read_text(encoding="utf-8")) if STATE_FILE.exists() else {"repos": {}}
+    wl_path = Path(args.watchlist) if args.watchlist else WATCHLIST
+    st_path = Path(args.state) if args.state else STATE_FILE
+
+    cfg = json.loads(wl_path.read_text(encoding="utf-8"))
+    entries = cfg.get("watchlist") or cfg.get("repos") or []
+    prev = json.loads(st_path.read_text(encoding="utf-8")) if st_path.exists() else {"repos": {}}
     prev_repos = prev.get("repos", {})
 
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -66,7 +72,7 @@ def main():
     updates = []
     errors = []
 
-    for entry in cfg["watchlist"]:
+    for entry in entries:
         repo = entry["repo"]
         try:
             commits = fetch_commits(repo, limit=3)
@@ -90,7 +96,8 @@ def main():
             print(f"[ERROR] {repo}: {exc}", file=sys.stderr)
 
     if args.write_state:
-        STATE_FILE.write_text(json.dumps(new_state, indent=2) + "\n", encoding="utf-8")
+        st_path.parent.mkdir(parents=True, exist_ok=True)
+        st_path.write_text(json.dumps(new_state, indent=2) + "\n", encoding="utf-8")
 
     if args.md_report:
         lines = [f"# Weekly Upstream Skill Watch ({now_iso})", ""]
@@ -107,7 +114,7 @@ def main():
             lines.append("No new upstream commits since last weekly check.")
         Path(args.md_report).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    print(f"Summary: {len(cfg['watchlist'])} repos checked | {len(updates)} updated/initialized | {len(errors)} errors")
+    print(f"Summary: {len(entries)} repos checked | {len(updates)} updated/initialized | {len(errors)} errors")
     return 0 if not errors else 1
 
 

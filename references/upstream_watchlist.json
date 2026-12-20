@@ -235,6 +235,226 @@
       "repo": "lemomo-ai/lemo-opuscar",
       "url": "https://github.com/lemomo-ai/lemo-opuscar.git",
       "focus": "Three.js CoC DoF postprocessing, Karplus-Strong waveguide pluck & readcheck timing validation"
+    },
+    {
+      "repo": "awesomeguy2323/keep-warm",
+      "url": "https://github.com/awesomeguy2323/keep-warm.git",
+      "focus": "20s animated short generated entirely by code: models, fur, rigging & lighting"
+    },
+    {
+      "repo": "bangtutorial/bang-motion",
+      "url": "https://github.com/bangtutorial/bang-motion.git",
+      "focus": "Browser motion graphics agent skill: openers, promos, bumpers & kinetic type"
+    },
+    {
+      "repo": "CK42BB/vox-explainer-skill",
+      "url": "https://github.com/CK42BB/vox-explainer-skill.git",
+      "focus": "Topic-prompt to finished Vox-style explainer video skill"
+    },
+    {
+      "repo": "Alisa0808/vox-director",
+      "url": "https://github.com/Alisa0808/vox-director.git",
+      "focus": "Vox-style paper-collage explainer & ad video director workflow"
+    },
+    {
+      "repo": "cloveric/claude-drawing-skill",
+      "url": "https://github.com/cloveric/claude-drawing-skill.git",
+      "focus": "Procedural code illustration & painting skill"
+    },
+    {
+      "repo": "laSenu/roblox-in-this-town",
+      "url": "https://github.com/laSenu/roblox-in-this-town.git",
+      "focus": "Viral short-form narrative story pacing ('In this town...')"
+    },
+    {
+      "repo": "artemnovitckii/claude-animation-skills",
+      "url": "https://github.com/artemnovitckii/claude-animation-skills.git",
+      "focus": "16 reel-ready pure-code animation skills with zero footage"
+    },
+    {
+      "repo": "mromidev/claude-animated-shorts",
+      "url": "https://github.com/mromidev/claude-animated-shorts.git",
+      "focus": "Viral animated story shorts (2D characters in 3D environments)"
+    },
+    {
+      "repo": "madhavsomani/animation-skills",
+      "url": "https://github.com/madhavsomani/animation-skills.git",
+      "focus": "Animation & video-style skills collection"
+    },
+    {
+      "repo": "JohnHeibel/ClaudeAnimationBase",
+      "url": "https://github.com/JohnHeibel/ClaudeAnimationBase.git",
+      "focus": "Hand-painted cartoons starter kit (p5.js + Claude)"
+    },
+    {
+      "repo": "adithya-s-k/manim_skill",
+      "url": "https://github.com/adithya-s-k/manim_skill.git",
+      "focus": "3Blue1Brown-style Manim mathematical animation agent skills"
+    },
+    {
+      "repo": "owlinthebarnai/video-studio-kit",
+      "url": "https://github.com/owlinthebarnai/video-studio-kit.git",
+      "focus": "Prompt-to-video studio: 100 visual styles, local voice & music"
+    },
+    {
+      "repo": "petergpt/cpp-3d-styles",
+      "url": "https://github.com/petergpt/cpp-3d-styles.git",
+      "focus": "630 procedural C++ 3D animation styles & 15 longer films"
+    },
+    {
+      "repo": "blixvip/html-anime",
+      "url": "https://github.com/blixvip/html-anime.git",
+      "focus": "Scene prompt -> shot sheet -> code-drawn HTML anime"
+    },
+    {
+      "repo": "debpalash/VoiceStudio",
+      "url": "https://github.com/debpalash/VoiceStudio.git",
+      "focus": "Open-source local ElevenLabs alternative: voice cloning & TTS"
+    },
+    {
+      "repo": "microsoft/TRELLIS",
+      "url": "https://github.com/microsoft/TRELLIS.git",
+      "focus": "Cloud/High-VRAM image-to-3D structured latents (GLB/Gaussian)"
+    },
+    {
+      "repo": "Tencent-Hunyuan/Hunyuan3D-2",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.git",
+      "focus": "Cloud/High-VRAM high-res 3D asset generation & texture synthesis"
+    },
+    {
+      "repo": "facebookresearch/sam-3d-objects",
+      "url": "https://github.com/facebookresearch/sam-3d-objects.git",
+      "focus": "Cloud/High-VRAM single-image 3D object reconstruction"
+    },
+    {
+      "repo": "TencentARC/Pixal3D",
+      "url": "https://github.com/TencentARC/Pixal3D.git",
+      "focus": "Cloud/High-VRAM pixel-aligned 3D generation from images"
+    },
+    {
+      "repo": "NVlabs/PartPacker",
+      "url": "https://github.com/NVlabs/PartPacker.git",
+      "focus": "Cloud/High-VRAM part-level 3D object generation via dual volume packing"
+    },
+    {
+      "repo": "VAST-AI-Research/UniRig",
+      "url": "https://github.com/VAST-AI-Research/UniRig.git",
+      "focus": "Cloud/High-VRAM unified automatic skeleton rigging"
+    },
+    {
+      "repo": "Seed3D/Puppeteer",
+      "url": "https://github.com/Seed3D/Puppeteer.git",
+      "focus": "Cloud/High-VRAM automatic rigging & animation for 3D meshes"
+    },
+    {
+      "repo": "Tencent-Hunyuan/HY-Motion-1.0",
+      "url": "https://github.com/Tencent-Hunyuan/HY-Motion-1.0.git",
+      "focus": "Cloud/High-VRAM text-to-3D human motion generation"
+    },
+    {
+      "repo": "Tencent-Hunyuan/HunyuanWorld-1.0",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanWorld-1.0.git",
+      "focus": "Cloud/High-VRAM interactive 3D world generation from text/images"
+    },
+    {
+      "repo": "lightningpixel/modly",
+      "url": "https://github.com/lightningpixel/modly.git",
+      "focus": "Desktop app for local AI image/prompt-to-3D mesh generation"
+    },
+    {
+      "repo": "kangyeolk/AnimeCeleb",
+      "url": "https://github.com/kangyeolk/AnimeCeleb.git",
+      "focus": "Research reference: AnimeCeleb 3D anime head/animation dataset"
+    },
+    {
+      "repo": "remotion-dev/skills",
+      "url": "https://github.com/remotion-dev/skills.git",
+      "focus": "Official Remotion React-video agent skills"
+    },
+    {
+      "repo": "remotion-dev/remotion",
+      "url": "https://github.com/remotion-dev/remotion.git",
+      "focus": "Programmatic React video framework (tracked via API, not cloned)"
+    },
+    {
+      "repo": "charlie947/motion-graphics-skills",
+      "url": "https://github.com/charlie947/motion-graphics-skills.git",
+      "focus": "13 launch-grade motion graphics skills"
+    },
+    {
+      "repo": "notedit/happy-skills",
+      "url": "https://github.com/notedit/happy-skills.git",
+      "focus": "Curated agent workflow & creative skills"
+    },
+    {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "url": "https://github.com/ComposioHQ/awesome-claude-skills.git",
+      "focus": "Curated directory of Claude agent skills (reference index)"
+    },
+    {
+      "repo": "mankidev/antialgorithm",
+      "url": "https://github.com/mankidev/antialgorithm.git",
+      "focus": "Anti-average creativity skill: steer away from first clich\u00e9 output"
+    },
+    {
+      "repo": "AgriciDaniel/claude-shorts",
+      "url": "https://github.com/AgriciDaniel/claude-shorts.git",
+      "focus": "Interactive longform-to-shortform video creator skill"
+    },
+    {
+      "repo": "careerhackeralex/visualize",
+      "url": "https://github.com/careerhackeralex/visualize.git",
+      "focus": "Single-prompt HTML visualization skill"
+    },
+    {
+      "repo": "Aaryan1524/Visualize",
+      "url": "https://github.com/Aaryan1524/Visualize.git",
+      "focus": "Step-through interactive HTML visual explainer skill"
+    },
+    {
+      "repo": "lcy362/agnes-video-generator",
+      "url": "https://github.com/lcy362/agnes-video-generator.git",
+      "focus": "Open-source self-hosted AI text/image-to-video generator"
+    },
+    {
+      "repo": "scrolltide/ai-studio-skill",
+      "url": "https://github.com/scrolltide/ai-studio-skill.git",
+      "focus": "Dual video + website skill: scroll films & cinematic scroll-driven sites"
+    },
+    {
+      "repo": "cathrynlavery/diagram-design",
+      "url": "https://github.com/cathrynlavery/diagram-design.git",
+      "focus": "54 editorial HTML/SVG diagram archetypes, 4/10 density & 2:1 exploded views"
+    },
+    {
+      "repo": "blader/humanizer",
+      "url": "https://github.com/blader/humanizer.git",
+      "focus": "Eliminates 26 AI-writing tells across scripts, captions & copy"
+    },
+    {
+      "repo": "ahujasid/mcp-for-blender",
+      "url": "https://github.com/ahujasid/mcp-for-blender.git",
+      "focus": "Community Blender MCP server for LLM-driven 3D staging"
+    },
+    {
+      "repo": "pmndrs/react-postprocessing",
+      "url": "https://github.com/pmndrs/react-postprocessing.git",
+      "focus": "Bloom, DoF & filmic postprocessing reference (Three.js/R3F)"
+    },
+    {
+      "repo": "cocopon/tweakpane",
+      "url": "https://github.com/cocopon/tweakpane.git",
+      "focus": "Compact GUI slider panel for tuning shader/animation parameters live"
+    },
+    {
+      "repo": "pkusys/Jolteon",
+      "url": "https://github.com/pkusys/Jolteon.git",
+      "focus": "NSDI'24 serverless workflow paper (disambiguated from wrong-nebula/jolteon)"
+    },
+    {
+      "repo": "usebondery/bondery",
+      "url": "https://github.com/usebondery/bondery.git",
+      "focus": "Personal CRM (disambiguated from wrong-nebula/bonedry)"
     }
   ]
 }

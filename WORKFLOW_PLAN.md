@@ -1,0 +1,121 @@
+# Master Video Production Plan & Hardware-Safe Operating Protocol (`v5.0`)
+
+Follow this exact 7-phase plan on **every** documentary, explainer, launch reel, or short so quality stays cinematic, the user approves the look early, and the laptop (**i7-11800H · GTX 1650 Max-Q 4 GB VRAM · 16 GB RAM**) never thrashes or runs out of VRAM.
+
+---
+
+## Phase 0 — Asset, Skill & Hardware Preflight (ALWAYS FIRST)
+
+Never write animation code or launch Blender before checking what already exists:
+1. **Scan existing assets:** Check `02_assets/`, `03_blender_scenes/`, `03_motion_studio/`, `05_renders/`, and `ASSET_REGISTRY.md` for reusable models, audio stems, depth maps, fonts, and rigs.
+2. **Probe available runtimes:**
+   ```bash
+   python3 .agents/skills/aa-animation-skill/scripts/gpu_vram_guard.py --engine blender
+   python3 .agents/skills/aa-animation-skill/3d/cad_mesh_bridge.py --probe
+   ```
+   Check whether `Blender 5.2+` (Flatpak NVIDIA offload), `Sculta`/`Hullyeah`/`BoneDry` (WASM), `~/work/video-system` (`Kokoro` ONNX), `Playwright`, and `FFmpeg` are ready.
+3. **Check disk & session health:** Confirm free disk space (HDD/NVMe) and run `check_antigravity_health.sh` at session start.
+
+---
+
+## Phase 1 — Story, Fact-Check, "Aha Moment" & Anti-Algorithm Pass
+
+See [`story/SKILL.md`](story/SKILL.md):
+1. **Research & Fact Sheet First:** Gather verified numbers, dates, and sources (`facts_to_verify`). Drop or soften any disputed figure before scripting.
+2. **Find the "Aha Moment" & Misconception (`manim-composer`):** Write one sentence naming what the viewer wrongly assumes *before* the video and what clicks *after*.
+3. **Reject the First Average Idea (`antialgorithm`):** Pause and name the cliché version everyone has seen (e.g., glowing purple text on dark box, generic Ken Burns slideshow), then deliberately pick a sharper physical visual metaphor.
+4. **Build the Beat Map (`vox-director` / `toon-story`):**
+   - Pick the right narrative arc (`how_it_works`, `timeline`, `pas`/`bab`, `man_in_hole`).
+   - Hook in `<= 3–4s` with a concrete number or striking physical image.
+   - Humanize every spoken line (`blader/humanizer` discipline — zero AI filler).
+   - **Mandatory User Gate 1:** Confirm the script/beat map before locking TTS voiceover.
+
+---
+
+## Phase 2 — Style Recommendation & Visual Bake-Off (USER PICKS BY EYE)
+
+Never lock a whole film into one house look without showing visual options first (`vox-director` style bake-off pattern):
+1. **Propose 3–4 Distinct Styles Matched to Topic & Culture** (not just one default):
+   - e.g. *A: Warm Watercolor + Ink (`p5.brush v3.3.2`)* · *B: Editorial Paper Collage (`Vox` style)* · *C: Clean Exploded `2:1` Schematic (`DiagramKit` / `Visualize`)* · *D: Stylized 2D-in-3D World (`claude-animated-shorts` / Three.js)* · *E: Physically Lit Blender 5.2 Cutaway*.
+2. **Generate Real Preview Screenshots** using **either**:
+   - Quick single-frame renders from our actual code engines (`render_seek.py --stills 0`, `sculta.mjs --render`, or `~/work/video-system`), **and/or**
+   - Concept keyframe images generated with the **Gemini / Nano Banana `image-generator` subagent** (clearly labeled as concept mockups).
+3. **Tile Them Into One Comparison Sheet (`scripts/style_gallery.py`):**
+   ```bash
+   python3 .agents/skills/aa-animation-skill/scripts/style_gallery.py \
+     --item "A · Watercolor & Ink" out/opt_a.png \
+     --item "B · Exploded 2:1 Diagram" out/opt_b.png \
+     --item "C · 3D Cutaway (Blender)" out/opt_c.png \
+     --item "D · Vox Paper Collage" out/opt_d.png \
+     --out out/style_options.png
+   ```
+4. **Mandatory User Gate 2:** Show `out/style_options.png` via chat/artifact and wait for the user's pick before producing all shots.
+
+---
+
+## Phase 3 — Visual Grammar Matrix (When to Use Diagram vs. Visual Animation vs. 3D)
+
+Use **motivated cuts** and match every sentence to the single visual form that explains it fastest:
+
+| What the Narration Is Doing | Best Visual Tool | Why It Beats Other Options |
+|---|---|---|
+| **Explaining structure, layers, pipelines, causes, or system anatomy** | **Diagram:** `DiagramKit` (`2:1` exploded axonometric), editorial SVG (`<= 9` nodes, `1–2` focal accents, zero shadows), or `Aaryan1524/Visualize` cutaway | Removes distracting spectacle; horizontal leaders and step reveals let the viewer trace mechanisms in 1 second |
+| **Deriving equations, scaling laws, proofs, graphs, orbits** | **Math Vector:** `Manim` (`manim-composer` + `manimce`) or `KaTeX` + `StageCore.drawPolylineProgress` | Continuous algebraic morphing shows *why* variables change rather than flashing static formulas |
+| **Showing historical evidence, archives, maps, newspapers, quotes** | **Editorial Collage / 2.5D:** `Vox` paper-collage (`vox-director`) or `depthShot` (`MoGe-2` / `Depth-Anything-V2` + `px/py/pz` dolly) | Grounds claims in real artifacts while subtle parallax keeps the frame alive |
+| **Telling a human story, humor, emotion, or historical anecdote** | **Character 2D / 2D-in-3D:** `video-system/toon` (`1080x1920`), `CartoonRig` / `DoodleRig` (`12 fps` on-twos cel boil under `30 fps` camera), or `claude-animated-shorts` (2D inked cards inside Three.js 3D world) | Facial snaps (2-frame blink before expression change) and silhouette acting carry empathy cheaply with zero heavy raytracing |
+| **Poetic intros, chapter openers, hand-crafted painterly beats** | **Painterly 2D:** `p5.brush v3.3.2` standalone (`2d/p5_brush_bridge.js`) or `JohnHeibel/ClaudeAnimationBase` / `cloveric` procedural strokes | Breaks sterile vector monotony with pigment granulation, hatching, and textured paper |
+| **Mechanical parts, precision gears, enclosures, instruments** | **WASM CAD -> 3D:** `Sculta` / `Forma` (`5–60 ms` watertight `.glb`), conditioned via `Hullyeah`, rigged via `BoneDry` | Exact involute gears, chamfers, and zero non-manifold holes without touching heavy GPU pipelines |
+| **Cosmic scale, planets, lighting drama, optical cutaways, hero reveals** | **Cinematic 3D:** `Blender 5.2+` (EEVEE `16–32` smp + `AgX`) or `Three.js` + `three_post.js` (CoC bokeh + bloom) | True rim light, physical parallax, terminator shadows, and emotional weight |
+| **Scrollable interactive web companion / launch film** | **Dual Bridge:** `scrolltide/ai-studio-skill` + `aa-web-skill` | Turns the same visual assets into a scroll-driven interactive page (`?motion=static` accessible) |
+
+**Transition & Pacing Rules:**
+- **1 idea per shot** (`1.0–3.5s` for hooks/shorts; `3–8s` for documentary beats). Max **2 text hierarchy levels** per beat (`bang-motion` Anti-PPT rule: one hero number/line + one world label).
+- **Hard cuts** by default; **4–6 frame directional/zoom whips** (`toon/stage/whip.py` or `StageCore.cutTheCurveExit/Entry`) only on time/place jumps; **match axis, sign, and velocity** across continuous seams.
+- **No static holds `> 3.0s`**, except intentional comic/reveal beats (max 2 per film).
+
+---
+
+## Phase 4 — Narration, Voice, Score & Sound Physics
+
+1. **Lock Voice BEFORE Final Animation:**
+   - Local exact-timing TTS: `Kokoro` ONNX (`~/work/video-system/audio/narrate.py` — extracts exact word/phoneme spans from the `/encoder/Gather_output_0 -> duration` tensor!).
+   - Local expressive voice-cloning option: `debpalash/VoiceStudio` (*note: AGPL-3.0 license; check before commercial client use*).
+   - External/recorded voiceover: `scripts/extract_audio_slice.py --analyze --beats --whisperx` (`Hinglish`/English forced alignment).
+2. **Music Tells the Same Story as Light (`keep-warm` rule):**
+   - Shift harmony / mode when temperature or insight shifts (e.g., D minor -> D major by 1 semitone on a discovery or sunrise).
+   - Brief breath/drop (`0.15–0.5s` music silence) right before the hero reveal.
+3. **Selective Foley & Headroom (`earshot` + `Clipwing`):**
+   - `build_sfx.py` (`21` cues incl. `whoosh_sub`, `riser_stutter`, `impact_gated`, Karplus-Strong `pluck`) + `moment_finder.py --fine` (chroma+luma cut detection).
+   - **Levels:** `-14 LUFS` integrated, encoded AAC True Peak **`<= -1.0 dBFS`** (`probe_mp4.sh` fails above `-0.2 dBFS`), voice **at least `+12 dB`** above music/ambience on every spoken word.
+
+---
+
+## Phase 5 — Laptop-Safe Compute Budget (`i7-11800H · GTX 1650 4 GB VRAM · 16 GB RAM`)
+
+**Never push the laptop into CUDA OOM or thermal throttling:**
+
+1. **One Heavy Engine at a Time:** Never run headless Blender rendering, Playwright Chromium `1080p` chunks, and heavy FFmpeg x264 encoding concurrently.
+2. **Blender 5.2+ Optimization Rules (adapted from `keep-warm` + `GEMINI.md`):**
+   - **Use EEVEE (`16–32` samples) by default** (~1.8s/frame @ `1080p`). Reserve Cycles strictly for single hero stills with denoising.
+   - **Closed-form haze/glow instead of sampled volumetrics:** Compute distance fog & glow mathematically inside shaders/compositor Fog Glow (`~13s/frame` volumetric cost -> `<1s`).
+   - **Kill accidental light emitters:** Turn off emission light-sampling on haze/mist/background cards (nearly halved Cycles frame time in `keep-warm`).
+   - **Adaptive geometry detail:** Tessellate ground/oceans densely *only* inside the camera frustum (`<= 50K` faces/object, textures `<= 2048px`).
+   - **Always launch via NVIDIA offload & clean up:**
+     ```bash
+     __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia flatpak run org.blender.Blender -b ...
+     pgrep blender  # confirm zero orphaned processes after completion
+     ```
+   - **Render resumable PNG sequences**, never blind straight-to-MP4 for multi-minute shots.
+3. **Playwright / HTML / Three.js Budget:**
+   - `--workers 3` max on 16 GB RAM (`render_seek.py`), **Proof stills** -> **`--workprint` (`640x360 @ 12fps`)** -> **`--draft` (`960x540 @ 30fps`)** -> **`1080p30` master** (`--shutter-subframes 4` *only* on fast motion scenes).
+4. **FFmpeg Thermal Cap:** Always pass `-threads 8` to `-threads 10` (leaves headroom for OS/desktop).
+5. **Cloud / High-VRAM Offload Boundary:** Models requiring `>= 6–24+ GB VRAM` (`TRELLIS`, `Hunyuan3D-2`, `PartPacker`, `UniRig`, `Puppeteer`, `HY-Motion-1.0`, `HunyuanWorld-1.0`, `Pixal3D`, `LTX-2.5`, `Wan2.2`) are **strictly cloud/workstation tier** (`references/huggingface-models.md`). Never force them onto a 4 GB laptop GPU.
+
+---
+
+## Phase 6 — Build, Anti-PPT / Anti-Slop QC & Multi-Format Delivery
+
+1. **Pre-render gates:** `bpy_52_lint.py` (Blender), geometry clearance check (`keep-warm` rule: zero clipping/foot-slide), `render_seek.py --layout-check` (collision + subtitle clear band `y=930..1045` + `readcheck` reading duration), mechanical Anti-PPT check (`grep -c 'class="scene"\|<section' index.html` — never ship `>= 3` faded slide sections!).
+2. **Post-render gates:** `flash_check.py`, `motion_audit.py`, `slop_lint.py --precut`, `probe_mp4.sh` (resolution, fps, `bt709`, `tv`, `yuv420p`, `-xerror` decode, AAC True Peak), plus **direct visual inspection via `read_file`** of Frame 0, final frame, contact sheet, and both sides of every cut (*Look, Name, Change*).
+3. **Honest Delivery Note:** Report exact checked metrics, rendered contact sheet, editable sources, and anything you could not inspect directly (e.g., ears-only audio feel).
+4. **Optional Repurposing:** Cut vertical `9:16` Shorts/Reels (`1080x1920`, `claude-shorts` pattern + `reel-export` safe zones) or interactive web scroll films (`scrolltide/ai-studio-skill`).

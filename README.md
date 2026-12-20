@@ -1,21 +1,24 @@
-# AA Animation Skill (`aa-animation-skill` v4.0)
+# AA Animation Skill (`aa-animation-skill` v5.0)
 
-A code-backed, domain-organized, quality-gated AI video & scientific animation studio skill for documentaries, painterly 2D illustration, isometric & exploded engineering schematics, 2D character stories, Three.js CoC DoF / WebGL2 `depthShot` visuals, Blender 5.x 3D sequences, pure-Rust CAD/mesh workflows, `earshot`-calibrated foley, and broadcast `1920x1080` BT.709 H.264 MP4 delivery.
+A code-backed, domain-organized, quality-gated AI video & scientific animation studio skill for documentaries, painterly 2D illustration, Vox paper-collage explainers, isometric & exploded engineering schematics, 2D character stories & 2D-in-3D shorts, Three.js CoC DoF / WebGL2 `depthShot` visuals, Blender 5.x 3D sequences, pure-Rust CAD/mesh workflows, local Kokoro timed TTS + `earshot`-calibrated foley, and broadcast `1920x1080` BT.709 H.264 MP4 delivery.
 
 ---
 
-## Organized Architecture (`v4.0`)
+## Organized Architecture (`v5.0`)
 
-Structured with **progressive disclosure** (`SKILL.md` lean router -> domain guides):
+Structured with **progressive disclosure** (`SKILL.md` lean router -> domain guides) and **hardware-safe execution** for `4 GB` laptop GPUs + cloud offload:
 
 - [`SKILL.md`](SKILL.md) — Lean top-level domain router & 5 Non-Negotiable Craft Floors
+- [`WORKFLOW_PLAN.md`](WORKFLOW_PLAN.md) — **7-Phase Master Production Plan**: Asset/Hardware Preflight -> Fact-Check & Anti-Algorithm -> Visual Style Bake-Off Gallery -> Diagram-vs-Animation Matrix -> Audio/Voice Lock -> `4 GB` Laptop-Safe Blender/Playwright Compute Budget -> QC & Shorts Repurposing
+- [`story/`](story/SKILL.md) — Story, Fact-Check, Director & Choreography (`toon-story`, `vox-director` A/B/C-roll + bake-off, `manim-composer`, `antialgorithm`, `bang-motion` Anti-PPT, `claude-shorts`, `html-anime`, `claude-animated-shorts`)
 - [`TOOLING.md`](TOOLING.md) — Hardware (`GTX 1650 4GB VRAM`), Flatpak NVIDIA offload, FFmpeg BT.709 & AAC headroom rules
-- [`2d/`](2d/SKILL.md) — `p5.brush` (`v3.3.2` standalone painterly engine + `2d/p5_brush_bridge.js`), `DoodleRig` (12 fps animate-on-twos cel + 30 fps camera), `CartoonRig`, `DiagramKit`, Exploded Axonometric SVG, `Manim`, `BoneDry` 2D, and [`video-system/toon`](2d/toon_reel_bridge.md) (`1080x1920` code-drawn reels + thin-lens DoF/whips)
-- [`3d/`](3d/SKILL.md) — `Blender 5.2+` (`lib/blender5/`), `Three.js` + `3d/three_post.js` (physical CoC DoF bokeh + dual-pass bloom + filmic grade), `depthShot` 2.5D, `Sculta`/`Forma`, `Hullyeah`, `BoneDry`, `Jolteon` (`3d/cad_mesh_bridge.py`)
-- [`audio/`](audio/SKILL.md) — `build_sfx.py` (`21` procedural SFX incl. `whoosh_sub`, `riser_stutter`, `impact_gated`, Karplus-Strong `pluck`), `moment_finder.py --fine` (luma + chroma event detection), local Kokoro ONNX timed TTS (`~/work/video-system/audio/narrate.py`), `extract_audio_slice.py`
-- [`qc/`](qc/SKILL.md) — `render_seek.py` (`--layout-check` + `readcheck` hold-duration verifier), `flash_check.py`, `motion_audit.py`, `slop_lint.py` (chroma + luma freeze & indigo-slop detector), `probe_mp4.sh` (true-peak & stream integrity), *Look-Name-Change* loop
-- [`sourcing/`](sourcing/openverse_fetch.py) — Openverse CC0/PDM/CC-BY media & audio search/downloader + `CREDITS.md` ledger, plus `freefield` quantized local model guard (`gpu_vram_guard.py`)
-- [`lib/`](lib/) & [`scripts/`](scripts/) — Backward-compatible runtime core (`stage_core.js`, `depthshot.js`, `diagram_kit.js`, `cartoon_rig.js`, `doodle_rig.js`, `blender5/`, `vendor/brush.js`, `vendor/three.module.min.js`)
+- [`2d/`](2d/SKILL.md) — `p5.brush` (`v3.3.2` standalone painterly engine + `2d/p5_brush_bridge.js`), `DoodleRig` (12 fps animate-on-twos cel + 30 fps camera), `CartoonRig`, `DiagramKit`, Exploded Axonometric SVG, `Visualize`, `Manim`, `BoneDry` 2D, `Remotion` skills, `ClaudeAnimationBase`, and [`video-system/toon`](2d/toon_reel_bridge.md)
+- [`3d/`](3d/SKILL.md) — `Blender 5.2+` (`lib/blender5/` + `keep-warm` closed-form shader haze & contact audit), `Three.js` + `3d/three_post.js`, `claude-animated-shorts` (2D-in-3D), `depthShot` 2.5D, `Sculta`/`Forma`, `Hullyeah`, `BoneDry`, `Jolteon` (`3d/cad_mesh_bridge.py`)
+- [`audio/`](audio/SKILL.md) — `build_sfx.py` (`21` procedural SFX incl. `whoosh_sub`, `riser_stutter`, `impact_gated`, Karplus-Strong `pluck`), `moment_finder.py --fine` (luma + chroma), local Kokoro ONNX timed TTS (`~/work/video-system/audio/narrate.py`), `VoiceStudio` (AGPL-3.0), `WhisperX`, `keep-warm` harmonic key-shift
+- [`qc/`](qc/SKILL.md) — `render_seek.py` (`--layout-check` + `readcheck`), `flash_check.py`, `motion_audit.py`, `slop_lint.py`, `probe_mp4.sh`, mechanical Anti-PPT check, *Look-Name-Change* loop
+- [`sourcing/`](sourcing/openverse_fetch.py) — Openverse CC0/PDM/CC-BY media & audio search/downloader + `CREDITS.md`, plus `freefield` & Cloud `6–24+ GB` 3D/motion tier (`references/huggingface-models.md`, `gpu_vram_guard.py`)
+- [`scripts/style_gallery.py`](scripts/style_gallery.py) — Packs 2–6 candidate code/Gemini/Nano Banana style previews into one visual picker PNG
+- [`lib/`](lib/) & [`scripts/`](scripts/) — Backward-compatible runtime core (`stage_core.js`, `depthshot.js`, `diagram_kit.js`, `cartoon_rig.js`, `doodle_rig.js`, `blender5/`, `vendor/brush.js`, `vendor/three.module.min.js`) — **91** repos tracked in [`references/upstream_watchlist.json`](references/upstream_watchlist.json)
 
 ---
 
