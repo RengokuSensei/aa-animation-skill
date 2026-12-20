@@ -8,7 +8,7 @@ A local-first, quality-gated, multi-engine **code-to-film studio skill** for con
 
 [![Forged in Iron — Unified One-Take 3D GLSL Simulation](assets/trailer_v52_preview.webp)](https://github.com/RengokuSensei/aa-animation-skill/releases/download/v5.2.0/forged_in_iron_unified_1080p24.mp4)
 
-- **Watch / Download Full `1080p24` Master (`72.625s`, `189 MiB`, `h264`, `yuv420p`, `bt709`, `aac 48 kHz`, `-14.3 LUFS`, `+20.3 dB` VO/bed):** https://github.com/RengokuSensei/aa-animation-skill/releases/download/v5.2.0/forged_in_iron_unified_1080p24.mp4
+- **Watch / Download Full `1080p24` Master (`72.625s`, `40.1 MiB`, `h264`, `yuv420p`, `bt709`, `+faststart`, `aac 48 kHz`, `-14.3 LUFS`, `+20.3 dB` VO/bed):** https://github.com/RengokuSensei/aa-animation-skill/releases/download/v5.2.0/forged_in_iron_unified_1080p24.mp4
 - **What It Proves (100% Pure Code · Zero Gemini Images · Zero Cuts):**
   1. **Volumetric Nebula Collapse → Protostar Ignition** (`0.0–5.3s`)
   2. **Boiling Convective Main-Sequence Star** + opposing gravity/fusion vectors (`5.3–10.4s`)
@@ -18,7 +18,7 @@ A local-first, quality-gated, multi-engine **code-to-film studio skill** for con
   6. **Hollow Remnant → Pulsar & Orbiting `NS–NS` Merger (`GW170817`)** (`46.2–59.8s`)
   7. **True Curved-Ray Schwarzschild Black Hole** (`96` adaptive geodesic steps, exact plane-crossing Keplerian disk, Doppler photon ring at `b_crit = 2.58 × Rₛ`, `59.8–72.6s`)
 - **Verified QC Metrics:** `motion_audit`: **`0.0%` still ratio**, **`0.00s` longest frozen span** (only jumps at ignition & supernova) · `slop_lint`: **PASS** (`indigo_slop=0.0%`) · `probe_mp4`: **PASS** (`BT.709`, zero black segments, `I=-14.3 LUFS`, `TP=-1.4 dBFS`) · `flash_check`: flags **only** the intentional 2-frame supernova rebound flash (`38.208–38.250s`).
-- **Honest Craft Notes:** This single-file pure-GLSL build is a huge leap over static AI-plate slideshows, though there is still room to push higher: denser curl-advected nebula self-shadowing, richer organic cosmic SFX beds, custom editorial display fonts, and `--crf 21–23` encoding to drop grainy `189 MiB` masters down to `~30–50 MiB`.
+- **Honest Craft Notes:** This single-file pure-GLSL build is a huge leap over static AI-plate slideshows, though there is still room to push higher: denser curl-advected nebula self-shadowing, richer organic cosmic SFX beds, and custom editorial display fonts. (Re-encoded for fast web streaming at `crf 24` `+faststart` — down from `189 MiB` archival `crf 17` to `40.1 MiB` with identical `1080p24` `BT.709` framing and `-14.3 LUFS` audio.)
 
 ---
 
