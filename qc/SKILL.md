@@ -1,9 +1,11 @@
 ---
 name: aa-animation-qc
-description: 5-stage visual, temporal, text-reading, motion, and broadcast loudness quality-gate protocol for aa-animation-skill v4.0.
+description: Quality-gate protocol for aa-animation-skill v5.1 — enforces the Permanent Image-Approval-First Law plus visual, temporal, text-reading, motion, Anti-PPT, and broadcast loudness QC.
 ---
 
-# Quality Gate & Adversarial Inspection Protocol
+# Quality Gate & Adversarial Inspection Protocol (`v5.1`)
+
+> **LAW 0 — IMAGE APPROVAL FIRST:** NEVER run a full video render (`--render final.mp4`) before exporting preview stills of every major beat (`--stills` + `style_gallery.py`), inspecting them visually, showing them to the user, and receiving approval or modification instructions.
 
 A build script exiting `0` is NEVER proof of a finished film. Every render must clear both **machine probes** and **human visual inspection via `read_file`**.
 

@@ -1,15 +1,17 @@
-# AA Animation Skill (`aa-animation-skill` v5.0)
+# AA Animation Skill (`aa-animation-skill` v5.1)
 
 A code-backed, domain-organized, quality-gated AI video & scientific animation studio skill for documentaries, painterly 2D illustration, Vox paper-collage explainers, isometric & exploded engineering schematics, 2D character stories & 2D-in-3D shorts, Three.js CoC DoF / WebGL2 `depthShot` visuals, Blender 5.x 3D sequences, pure-Rust CAD/mesh workflows, local Kokoro timed TTS + `earshot`-calibrated foley, and broadcast `1920x1080` BT.709 H.264 MP4 delivery.
 
 ---
 
-## Organized Architecture (`v5.0`)
+## Organized Architecture (`v5.1`)
+
+> **Permanent Studio Law:** Always show rendered preview **images** of every major beat (via `scripts/style_gallery.py`) and wait for approval **before** rendering any full video. Default aesthetic: **B&W chiaroscuro ink + 1 single accent color (`1–5%` pixel share: `mono_crimson`, `mono_amber`, `mono_cyan`)** following `blixvip/html-anime` closed color-script & `24 fps` cel/sakuga rules.
 
 Structured with **progressive disclosure** (`SKILL.md` lean router -> domain guides) and **hardware-safe execution** for `4 GB` laptop GPUs + cloud offload:
 
-- [`SKILL.md`](SKILL.md) — Lean top-level domain router & 5 Non-Negotiable Craft Floors
-- [`WORKFLOW_PLAN.md`](WORKFLOW_PLAN.md) — **7-Phase Master Production Plan**: Asset/Hardware Preflight -> Fact-Check & Anti-Algorithm -> Visual Style Bake-Off Gallery -> Diagram-vs-Animation Matrix -> Audio/Voice Lock -> `4 GB` Laptop-Safe Blender/Playwright Compute Budget -> QC & Shorts Repurposing
+- [`SKILL.md`](SKILL.md) — Lean top-level domain router & 6 Non-Negotiable Craft Floors (incl. **Image-Approval-First Law**)
+- [`WORKFLOW_PLAN.md`](WORKFLOW_PLAN.md) — **7-Phase Master Production Plan**: Asset/Hardware Preflight -> Fact-Check & Anti-Algorithm -> **3-Engine Image Bake-Off (`A` Pure Code GLSL · `B` Hybrid Nano Banana + `depthShot` · `C` Mix: Illustrated Art + Crisp Code Physics Diagrams)** -> Audio/Voice Lock -> `4 GB` Laptop-Safe Budget -> QC & Shorts Repurposing
 - [`story/`](story/SKILL.md) — Story, Fact-Check, Director & Choreography (`toon-story`, `vox-director` A/B/C-roll + bake-off, `manim-composer`, `antialgorithm`, `bang-motion` Anti-PPT, `claude-shorts`, `html-anime`, `claude-animated-shorts`)
 - [`TOOLING.md`](TOOLING.md) — Hardware (`GTX 1650 4GB VRAM`), Flatpak NVIDIA offload, FFmpeg BT.709 & AAC headroom rules
 - [`2d/`](2d/SKILL.md) — `p5.brush` (`v3.3.2` standalone painterly engine + `2d/p5_brush_bridge.js`), `DoodleRig` (12 fps animate-on-twos cel + 30 fps camera), `CartoonRig`, `DiagramKit`, Exploded Axonometric SVG, `Visualize`, `Manim`, `BoneDry` 2D, `Remotion` skills, `ClaudeAnimationBase`, and [`video-system/toon`](2d/toon_reel_bridge.md)

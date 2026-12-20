@@ -1,25 +1,28 @@
 ---
 name: aa-animation-skill
 description: >-
-  AA Animation Skill v5.0 — Quality-gated multi-engine code-to-film studio
+  AA Animation Skill v5.1 — Quality-gated multi-engine code-to-film studio
   organized cleanly into WORKFLOW_PLAN.md, story/, 2d/, 3d/, audio/, qc/, and
-  sourcing/. Always checks assets/hardware first, runs a visual Style Bake-Off
-  gallery (code or Gemini/Nano Banana frames) before building, routes every shot
-  across diagrams vs. Manim vs. p5.brush vs. toon/Vox vs. 2D-in-3D vs. Sculta
-  WASM CAD vs. Blender 5.2+ safely within 4 GB VRAM, and enforces readcheck,
-  Anti-PPT, flash, motion, slop, and broadcast BT.709 MP4 QC.
+  sourcing/. Always checks assets/hardware first, enforces the PERMANENT LAW
+  (show preview images of every major beat before rendering any video), supports
+  B&W chiaroscuro ink + 1 accent closed palettes (mono_crimson/amber/cyan) and
+  html-anime 24 fps cel/sakuga rules, and routes across 3 engines (Pure Code GLSL,
+  Hybrid Nano Banana + depthShot, Mix: Illustrated Art + Crisp Code Physics Diagrams)
+  plus Blender 5.2+ safely within 4 GB VRAM.
 ---
 
-# AA Animation Skill v5.0
+# AA Animation Skill v5.1
 
 **A script that exits `0` is NOT a finished film. The decoded frames, readable hold times, transition seams, and mixed audio are the product.**
+
+> **PERMANENT STUDIO LAW — IMAGE APPROVAL FIRST:** For **every** video, ALWAYS render and show preview images of all major beats (and style/engine options via `scripts/style_gallery.py`) **before** rendering the whole video. STOP until the user approves the images or asks for edits.
 
 ## 0. Mandatory First Steps (Never Skip)
 
 Read [`WORKFLOW_PLAN.md`](WORKFLOW_PLAN.md) before starting any video:
 1. **Preflight Assets & Hardware First:** Scan `02_assets/`, `03_blender_scenes/`, `05_renders/`, run `scripts/gpu_vram_guard.py` and `3d/cad_mesh_bridge.py --probe`.
 2. **Fact-Check, "Aha Moment" & Anti-Algorithm:** Draft script/beats using [`story/SKILL.md`](story/SKILL.md); reject cliché first picks (`antialgorithm`).
-3. **Visual Style Bake-Off Before Coding:** Generate 3–4 candidate screenshots (local code engines or Gemini / Nano Banana `image-generator`), pack into one sheet via [`scripts/style_gallery.py`](scripts/style_gallery.py), and **let the user pick by eye**.
+3. **3-Way Visual Bake-Off & Image-Approval Law (Before Any Video Render):** Show candidate stills across **(A) Pure Code GLSL/Canvas**, **(B) Hybrid Nano Banana + `depthShot.js` 2.5D**, and/or **(C) Mix (Nano Banana art plates + crisp code scientific diagrams/labels — zero AI garbled text!)** tiled via [`scripts/style_gallery.py`](scripts/style_gallery.py). Default house look: **B&W chiaroscuro ink + 1 single accent hue** (`1–5%` chromatic pixel share via `StageCore.LOOKS.mono_crimson / mono_amber / mono_cyan`). **Wait for user approval before rendering video.**
 
 ## 1. Progressive Domain Routing (Read Only What the Shot Needs)
 
@@ -34,13 +37,14 @@ Read [`WORKFLOW_PLAN.md`](WORKFLOW_PLAN.md) before starting any video:
 | **Open-Weights Local/Cloud Models & CC Sourcing** | [`references/huggingface-models.md`](references/huggingface-models.md) & [`sourcing/openverse_fetch.py`](sourcing/openverse_fetch.py) | Local `4 GB` vs Cloud `6–24+ GB` (`TRELLIS`, `Hunyuan3D-2`, `UniRig`, `HY-Motion`, `PartPacker`), Openverse CC + `CREDITS.md` |
 | **Dual Scroll-Film Web Companion** | [`../aa-web-skill/references/scrolltide-motion.md`](../aa-web-skill/references/scrolltide-motion.md) | `scrolltide/ai-studio-skill` pinned scroll films & interactive web lessons |
 
-## 2. Five Non-Negotiable Craft Floors
+## 2. Six Non-Negotiable Craft Floors
 
-1. **Frame 0 Is the Poster:** Never fade up from black (`YAVG > 6.0`). One focal hero filling `60–80%` of usable frame height in a single cohesive `StageCore.LOOKS` palette.
-2. **Animate What Belongs (`make-the-film` + `bang-motion`):** Show causal change, **never** `>= 3` faded slide `<section>`s or `> 2` text levels per beat. Keep living motion active (`<= 3.0s` freeze limit) or intentional `on-twos` cel boil under smooth `30 fps` cameras.
-3. **Readable Typography & `readcheck`:** Titles `>= 56px`, labels `>= 32px`, subtitle clear band (`y = 930..1045`). Register readable strings via `StageCore.claimText()` or `window.TEXTS(t)` (`hold >= max(1.5s, cjk/4.5 + latin/15 + 1.5s)`).
-4. **Vector Law & Log-Space Zooms:** Interpolate zooms via `StageCore.logZoom()`, match axis/sign/velocity across continuous transitions (`cutTheCurveExit/Entry`, `zoomThroughExit/Entry`), and shift musical mode with lighting temperature (`keep-warm`).
-5. **Proof Before Scaling:** Preflight -> Style Bake-Off -> Stills & `--layout-check` -> Workprint (`--workprint`) -> *Look-Name-Change* fixes -> SFX (`-14 LUFS`, `+12 dB` VO margin, TP `<= -1.0 dBFS`) -> `1080p30` BT.709 Master -> QC + `read_file` frame inspection.
+1. **Image Approval Law (Never Skip):** Always show still preview images of every major beat before rendering any full video.
+2. **Frame 0 Is the Poster:** Never fade up from black (`YAVG > 6.0`). One focal hero filling `60–80%` of usable frame height in a single closed `StageCore.LOOKS` palette (`mono_crimson` / `mono_amber` / `mono_cyan` default `1–5%` accent).
+3. **Animate What Belongs (`make-the-film` + `bang-motion` + `html-anime`):** Show causal change, **never** `>= 3` faded slide `<section>`s or `> 2` text levels per beat. Hard-edged chiaroscuro cels, `24 fps` cel timing on twos (sparks/speedlines on ones), and **one expensive sakuga shot** per sequence. Keep living motion active (`<= 3.0s` freeze limit).
+4. **Readable Typography & `readcheck`:** Titles `>= 56px`, labels `>= 32px`, subtitle clear band (`y = 930..1045`). Register readable strings via `StageCore.claimText()` or `window.TEXTS(t)` (`hold >= max(1.5s, cjk/4.5 + latin/15 + 1.5s)`). Never let AI image models bake scientific text — overlay crisp code vectors & equations instead (`Option C · Mix`).
+5. **Vector Law & Log-Space Zooms:** Interpolate zooms via `StageCore.logZoom()`, match axis/sign/velocity across continuous transitions (`cutTheCurveExit/Entry`, `zoomThroughExit/Entry`), and shift musical mode with lighting temperature (`keep-warm`).
+6. **Proof Before Scaling:** Preflight -> Image-Approval Bake-Off (`A`/`B`/`C`) -> **User Approves Images** -> `--layout-check` -> Workprint (`--workprint`) -> *Look-Name-Change* fixes -> SFX (`-14 LUFS`, `+12 dB` VO margin, TP `<= -1.0 dBFS`) -> `1080p` BT.709 Master -> QC + `read_file` frame inspection.
 
 ## 3. Core CLI Loop
 
