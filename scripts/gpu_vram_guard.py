@@ -94,7 +94,7 @@ def probe_stale_processes() -> list[dict]:
         except subprocess.SubprocessError:
             continue
         for line in out:
-            if "gpu_vram_guard.py" in line or "pgrep" in line or "crashpad_handler" in line:
+            if "gpu_vram_guard.py" in line or "pgrep" in line or "crashpad_handler" in line or "blender-mcp" in line:
                 continue
             pid_s, _, cmd = line.partition(" ")
             if pid_s.isdigit():
