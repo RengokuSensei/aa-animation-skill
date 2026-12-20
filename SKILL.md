@@ -1,24 +1,25 @@
 ---
 name: aa-animation-skill
 description: >-
-  AA Animation Skill v5.1 — Quality-gated multi-engine code-to-film studio
+  AA Animation Skill v5.2 — Quality-gated multi-engine code-to-film studio
   organized cleanly into WORKFLOW_PLAN.md, story/, 2d/, 3d/, audio/, qc/, and
-  sourcing/. Always checks assets/hardware first, enforces the PERMANENT LAW
-  (show preview images of every major beat before rendering any video), supports
-  B&W chiaroscuro ink + 1 accent closed palettes (mono_crimson/amber/cyan) and
-  html-anime 24 fps cel/sakuga rules, and routes across 3 engines (Pure Code GLSL,
-  Hybrid Nano Banana + depthShot, Mix: Illustrated Art + Crisp Code Physics Diagrams)
-  plus Blender 5.2+ safely within 4 GB VRAM.
+  sourcing/. Always checks assets/hardware first, enforces the PERMANENT 3-GATE LAW
+  (ask color mode -> preview stills -> approved render), enforces the Engine-Truth
+  Rule (never fake a continuous physical transformation with static AI photo parallax),
+  supports B&W chiaroscuro ink + 1 accent closed palettes (mono_crimson/amber/cyan),
+  and routes across Unified One-Take Raymarched GLSL, Blender 5.2+, and Mix cleanly
+  within 4 GB VRAM.
 ---
 
-# AA Animation Skill v5.1
+# AA Animation Skill v5.2
 
-**A script that exits `0` is NOT a finished film. The decoded frames, readable hold times, transition seams, and mixed audio are the product.**
+**A script that exits `0` is NOT a finished film. The decoded frames, real physical motion continuity, readable hold times, transition seams, and mixed audio are the product.**
 
-> **PERMANENT STUDIO LAW — 3-GATE PROTOCOL:**
+> **PERMANENT STUDIO LAW — 3-GATE PROTOCOL + ENGINE-TRUTH RULE:**
 > 1. **Gate 1 — Ask Color Mode First:** Before generating **any** trial images or video, always ask the user: **B&W Chiaroscuro Ink + 1 Accent Color** (`mono_crimson` / `mono_amber` / `mono_cyan`, `1–5%` accent pixels) **OR Normal Full-Color**?
-> 2. **Gate 2 — Show Preview Images First:** Render and show preview **still images** of all major beats (and style/engine options via `scripts/style_gallery.py`).
+> 2. **Gate 2 — Show Preview Images First:** Render and show preview **still images** of every major beat / live simulation stage (`scripts/style_gallery.py`).
 > 3. **Gate 3 — Wait for Approval:** Only render the full video after the user explicitly approves the stills (or requests edits).
+> 4. **Engine-Truth Rule (`v5.2`):** When the story describes a **continuous physical transformation** (formation, collapse, metamorphosis, orbit, cutaway opening), **build a true unified GLSL raymarched or Blender 3D simulation** — NEVER substitute static AI-generated plates + Ken-Burns/`depthShot` parallax + dip-to-black cuts (which read as photo slideshows). Reserve `Option C · Mix` (art plates + code overlays) for discrete multi-concept chapters, historical collage, and poster-style explainers.
 
 ## 0. Mandatory First Steps (Never Skip)
 

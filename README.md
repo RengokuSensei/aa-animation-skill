@@ -1,169 +1,152 @@
-# AA Animation Skill (`aa-animation-skill` v5.1)
+# AA Animation Skill (`aa-animation-skill` v5.2)
 
-A code-backed, domain-organized, quality-gated AI video & scientific animation studio skill for documentaries, painterly 2D illustration, Vox paper-collage explainers, isometric & exploded engineering schematics, 2D character stories & 2D-in-3D shorts, Three.js CoC DoF / WebGL2 `depthShot` visuals, Blender 5.x 3D sequences, pure-Rust CAD/mesh workflows, local Kokoro timed TTS + `earshot`-calibrated foley, and broadcast `1920x1080` BT.709 H.264 MP4 delivery.
-
----
-
-## Organized Architecture (`v5.1`)
-
-> **Permanent 3-Gate Studio Law:** (1) **Always ask Color Mode first** — *B&W chiaroscuro ink + 1 accent color (`1–5%`: `mono_crimson`, `mono_amber`, `mono_cyan`)* **vs.** *Normal Full-Color* — before generating trial images. (2) **Always show rendered preview images** of every major beat (via `scripts/style_gallery.py`). (3) **Wait for approval** before rendering any full video. Default visual engine: **Option C · Mix** (illustrated plates + `depthShot.js` 2.5D parallax + crisp code scientific overlays) paired with **Option B** full-bleed atmospheric beats.
-
-Structured with **progressive disclosure** (`SKILL.md` lean router -> domain guides) and **hardware-safe execution** for `4 GB` laptop GPUs + cloud offload:
-
-- [`SKILL.md`](SKILL.md) — Lean top-level domain router & 6 Non-Negotiable Craft Floors (incl. **Image-Approval-First Law**)
-- [`WORKFLOW_PLAN.md`](WORKFLOW_PLAN.md) — **7-Phase Master Production Plan**: Asset/Hardware Preflight -> Fact-Check & Anti-Algorithm -> **3-Engine Image Bake-Off (`A` Pure Code GLSL · `B` Hybrid Nano Banana + `depthShot` · `C` Mix: Illustrated Art + Crisp Code Physics Diagrams)** -> Audio/Voice Lock -> `4 GB` Laptop-Safe Budget -> QC & Shorts Repurposing
-- [`story/`](story/SKILL.md) — Story, Fact-Check, Director & Choreography (`toon-story`, `vox-director` A/B/C-roll + bake-off, `manim-composer`, `antialgorithm`, `bang-motion` Anti-PPT, `claude-shorts`, `html-anime`, `claude-animated-shorts`)
-- [`TOOLING.md`](TOOLING.md) — Hardware (`GTX 1650 4GB VRAM`), Flatpak NVIDIA offload, FFmpeg BT.709 & AAC headroom rules
-- [`2d/`](2d/SKILL.md) — `p5.brush` (`v3.3.2` standalone painterly engine + `2d/p5_brush_bridge.js`), `DoodleRig` (12 fps animate-on-twos cel + 30 fps camera), `CartoonRig`, `DiagramKit`, Exploded Axonometric SVG, `Visualize`, `Manim`, `BoneDry` 2D, `Remotion` skills, `ClaudeAnimationBase`, and [`video-system/toon`](2d/toon_reel_bridge.md)
-- [`3d/`](3d/SKILL.md) — `Blender 5.2+` (`lib/blender5/` + `keep-warm` closed-form shader haze & contact audit), `Three.js` + `3d/three_post.js`, `claude-animated-shorts` (2D-in-3D), `depthShot` 2.5D, `Sculta`/`Forma`, `Hullyeah`, `BoneDry`, `Jolteon` (`3d/cad_mesh_bridge.py`)
-- [`audio/`](audio/SKILL.md) — `build_sfx.py` (`21` procedural SFX incl. `whoosh_sub`, `riser_stutter`, `impact_gated`, Karplus-Strong `pluck`), `moment_finder.py --fine` (luma + chroma), local Kokoro ONNX timed TTS (`~/work/video-system/audio/narrate.py`), `VoiceStudio` (AGPL-3.0), `WhisperX`, `keep-warm` harmonic key-shift
-- [`qc/`](qc/SKILL.md) — `render_seek.py` (`--layout-check` + `readcheck`), `flash_check.py`, `motion_audit.py`, `slop_lint.py`, `probe_mp4.sh`, mechanical Anti-PPT check, *Look-Name-Change* loop
-- [`sourcing/`](sourcing/openverse_fetch.py) — Openverse CC0/PDM/CC-BY media & audio search/downloader + `CREDITS.md`, plus `freefield` & Cloud `6–24+ GB` 3D/motion tier (`references/huggingface-models.md`, `gpu_vram_guard.py`)
-- [`scripts/style_gallery.py`](scripts/style_gallery.py) — Packs 2–6 candidate code/Gemini/Nano Banana style previews into one visual picker PNG
-- [`lib/`](lib/) & [`scripts/`](scripts/) — Backward-compatible runtime core (`stage_core.js`, `depthshot.js`, `diagram_kit.js`, `cartoon_rig.js`, `doodle_rig.js`, `blender5/`, `vendor/brush.js`, `vendor/three.module.min.js`) — **91** repos tracked in [`references/upstream_watchlist.json`](references/upstream_watchlist.json)
+A local-first, quality-gated, multi-engine **code-to-film studio skill** for continuous procedural WebGL2 3D raymarched films, Blender 5.2+ 3D scenes, `p5.brush` painterly 2D, isometric/exploded diagrams, `depthShot.js` 2.5D parallax, local `Kokoro-82M` word-timed narration + `earshot` procedural foley, and broadcast `1920×1080` BT.709 H.264 MP4 delivery — engineered to run safely inside **`4 GB` laptop VRAM**.
 
 ---
 
-## Official Showcase Trailer (`1080p30`, with Sound)
+## Showcase Trailer (`1080p24` Unified One-Take · Pure Code GLSL)
 
-[![AA Animation Skill v5 Showcase Trailer](assets/trailer_v5_preview.webp)](https://github.com/RengokuSensei/aa-animation-skill/releases/download/v5.0.0/AA_SKILL_TRAILER_V5_1080P.mp4)
+[![Forged in Iron — Unified One-Take 3D GLSL Simulation](assets/trailer_v52_preview.webp)](https://github.com/RengokuSensei/aa-animation-skill/releases/download/v5.2.0/forged_in_iron_unified_1080p24.mp4)
 
-- **Watch / Download Full `1080p30` Master (with Kokoro-82M Voice & Sound, `31.8s`, `18.1 MiB`, `-14.6 LUFS`, `+12.1 dB` VO/bed):** https://github.com/RengokuSensei/aa-animation-skill/releases/download/v5.0.0/AA_SKILL_TRAILER_V5_1080P.mp4
-- **Engines Demonstrated:** `p5.brush v3.3.2` Watercolor & Ink -> `2:1` Exploded Stack + Live Damped Spring Curve (`y(t) = e⁻²·¹ᵗ sin(ωt)`) -> WebGL2 `depthShot.js` 2.5D Parallax Dolly -> `Sculta` CAD + `three_post.js` Physical CoC Bokeh + `2D-in-3D` Billboarded Scientist (`D minor → D major` warm flare at `15.68s`) -> **Blender 5.3.0 EEVEE** (`126` frames, `16 smp`, `AgX`, `4 GB VRAM`) -> `CartoonRig`/`DoodleRig` `12 fps` Animate-On-Twos over `30 fps` Thin-Lens Camera -> Real 16-Band FFT Spectrum + Karplus-Strong `D4-F#4-A4-D5` `pluck` (`readcheck`, `flash_check`, `motion_audit`, `slop_lint`, `probe_mp4` Passed)
+- **Watch / Download Full `1080p24` Master (`72.625s`, `189 MiB`, `h264`, `yuv420p`, `bt709`, `aac 48 kHz`, `-14.3 LUFS`, `+20.3 dB` VO/bed):** https://github.com/RengokuSensei/aa-animation-skill/releases/download/v5.2.0/forged_in_iron_unified_1080p24.mp4
+- **What It Proves (100% Pure Code · Zero Gemini Images · Zero Cuts):**
+  1. **Volumetric Nebula Collapse → Protostar Ignition** (`0.0–5.3s`)
+  2. **Boiling Convective Main-Sequence Star** + opposing gravity/fusion vectors (`5.3–10.4s`)
+  3. **Live Star + AME2020 Binding-Energy Curve (`Fe-56` Wall)** (`10.4–22.0s`)
+  4. **True 3D CSG Wedge Cutaway** peeling open 7 concentric spinning shells (`H → He → C → Ne → O → Si → Fe-56`) with 3D-projected lip-locked leaders (`22.0–35.6s`)
+  5. **Iron Core Implosion → Turbulent Rayleigh-Taylor Supernova Rebound** + `24 fps` speedlines & `Au`/`Pt`/`U` tags (`35.6–46.2s`)
+  6. **Hollow Remnant → Pulsar & Orbiting `NS–NS` Merger (`GW170817`)** (`46.2–59.8s`)
+  7. **True Curved-Ray Schwarzschild Black Hole** (`96` adaptive geodesic steps, exact plane-crossing Keplerian disk, Doppler photon ring at `b_crit = 2.58 × Rₛ`, `59.8–72.6s`)
+- **Verified QC Metrics:** `motion_audit`: **`0.0%` still ratio**, **`0.00s` longest frozen span** (only jumps at ignition & supernova) · `slop_lint`: **PASS** (`indigo_slop=0.0%`) · `probe_mp4`: **PASS** (`BT.709`, zero black segments, `I=-14.3 LUFS`, `TP=-1.4 dBFS`) · `flash_check`: flags **only** the intentional 2-frame supernova rebound flash (`38.208–38.250s`).
+- **Honest Craft Notes:** This single-file pure-GLSL build is a huge leap over static AI-plate slideshows, though there is still room to push higher: denser curl-advected nebula self-shadowing, richer organic cosmic SFX beds, custom editorial display fonts, and `--crf 21–23` encoding to drop grainy `189 MiB` masters down to `~30–50 MiB`.
 
 ---
 
-## How to Use
+## Core Laws (`v5.2` — Learned the Hard Way)
 
-### 1. Install Into Your Project or Agent Harness
+> **1. Permanent 3-Gate Studio Law**
+> - **Gate 1 — Ask Color Mode First:** *B&W Chiaroscuro Ink + 1 Accent Color (`1–5%`: `mono_crimson` / `mono_amber` / `mono_cyan`)* **OR** *Normal Full-Color* — before generating trial images or code renders.
+> - **Gate 2 — Show Preview Stills First:** Render keyframes of every major beat/stage via `scripts/style_gallery.py`.
+> - **Gate 3 — Render Video ONLY After Approval:** Never run a full MP4 render until the user approves the preview stills (or signs off on tweaks).
+>
+> **2. Engine-Truth Rule (`v5.2`)**
+> Static AI images + `depthShot.js` 2.5D parallax + dark cuts read as **photo slideshows**, not real transformation. Pick the engine that actually matches the verb in the story:
+> - *"forms, collapses, peels open, orbits, morphs, bends light"* → **Unified One-Take Raymarched GLSL** or **Blender 5.2+ 3D**
+> - *"explains a diagram, equation, timeline, or archive"* → **DiagramKit / Manim / Vox Collage / `Option C · Mix`** (art plates + zero-typo code overlays)
 
-Drop this folder into `.agents/skills/aa-animation-skill` inside your workspace (or `~/.gemini/skills/aa-animation-skill` globally):
+---
+
+## How to Get the Best Results From This Repository
+
+### 1. Choose the Right Engine Matrix
+
+| Story Goal | Best Engine in This Repo | Why It Wins | Avoid |
+|---|---|---|---|
+| **Continuous physical transformation** (star → supernova → black hole, cell division, fluid/orbit journey) | **One-Take WebGL2 GLSL Raymarch** ([`references/engine-recipes.md §7`](references/engine-recipes.md)) | Zero cuts, true 3D morphing, `0%` frozen frames, `~3.5 min` @ `1080p24` on `4 GB` VRAM | Static Gemini plates + parallax slides |
+| **Detailed hard-surface / cinematic 3D world** (planets, instruments, lighting, depth of field) | **Blender 5.2+ EEVEE** (`lib/blender5/`) or **Three.js + `three_post.js`** | True PBR shadows, beveled geometry, editable `.blend`, `AgX` tone-mapping | Heavy Cycles volumetrics on `4 GB` VRAM |
+| **Multi-concept documentary explainer / scientific poster beats** | **`Option C · Mix`** (wordless art plates + `depthShot.js` + crisp code labels/plots) | Museum-grade illustration *plus* zero-typo verified formulas & graphs | Letting image generators spell text/equations |
+| **Mechanisms, pipelines, proofs & math** | **`DiagramKit` (`2:1` exploded)**, **SVG**, or **`Manim`** | Instant clarity, step-by-step causality | Noisy atmospheric fog hiding anatomy |
+| **Hand-drawn / character / editorial stories** | **`p5.brush v3.3.2`**, **`DoodleRig`/`CartoonRig`** (`12 fps` on-twos), **`Vox` collage** | Warmth, silhouette acting, paper texture | Generic dark-purple card decks |
+
+### 2. Install Once
+
+Clone directly into your workspace's agent skills directory (or globally under `~/.gemini/skills/`):
 
 ```bash
 git clone https://github.com/RengokuSensei/aa-animation-skill.git .agents/skills/aa-animation-skill
 ```
 
-**Core Dependencies (Local Rendering & Audio Synthesis):**
-- **Python `3.10+`** with `numpy`, `scipy`, `pillow`, and `playwright` (+ Playwright Chromium installed once via `python3 -m playwright install chromium`)
+**Required local tools:**
+- **Python `3.10+`** with `numpy`, `scipy`, `pillow`, `playwright` (`python3 -m playwright install chromium`)
 - **`ffmpeg` & `ffprobe`** (`6.x` or `7.x` on `PATH`)
-- **Optional Upgrades (for specialized shots):** Blender `5.2+` (3D scenes), `librosa` (advanced musical onset tracking; otherwise `numpy` fallback runs automatically), `faster-whisper` (word-level voice alignment), `manim` (vector math overlays).
+- **Optional:** Blender `5.2+` (3D scenes), local **Kokoro-82M ONNX** (`narrate.py` for millisecond phoneme/word timings), `faster-whisper` (external voice alignment), `manim` (math overlays).
 
----
+### 3. Best-Practice Prompt Templates (Copy & Paste)
 
-### 2. Using via Prompt (Antigravity / Claude Code / Codex / `aa`)
-
-Ask your coding agent to build from this skill using concrete story, timing, and engine intent:
-
+**A. Continuous One-Take Physics Film (Zero Cuts · Pure GLSL):**
 ```text
-Using aa-animation-skill, build a 45-second 16:9 scientific explainer on how stellar
-nuclear fusion balances gravity. Slice voiceover from audio/vo.mp3, check BPM/pauses,
-render stills and a workprint first, synthesize procedural SFX cues, audit flashes and
-motion continuity, and export a 1920x1080 BT.709 MP4.
+Using aa-animation-skill (v5.2 Engine-Truth Rule), build a 60–75s ONE-TAKE, zero-cut
+1920x1080 WebGL2 GLSL raymarched film showing [X transforming into Y -> Z].
+No AI stills, no dip-to-black slides. Use B&W chiaroscuro ink + 1 accent hue (1–5%).
+Lock every morph and minimal 3D-projected label to Kokoro-82M word timings, follow the
+3-Gate Law (show keyframes of every stage first via style_gallery.py), run --workprint
++ motion_audit before final 1080p render, and finish with all 4 QC gates.
 ```
 
-The agent automatically follows the **5-Stage Quality-Gated Pipeline**:
-1. **Measure Timing First:** Runs `extract_audio_slice.py --analyze --beats` to lock animations to real voice pauses and musical beat grids.
-2. **Stills & Layout Gate:** Renders key timestamps (`--stills`) + `--layout-check` to catch text overlaps or dark Frame-0 thumbnails before batch rendering.
-3. **Fast Rhythm Workprint:** Exports a `640x360 @ 12fps` workprint with audio so you approve flow before spending minutes rendering 1080p.
-4. **Automated Audits:** Runs `flash_check.py`, `motion_audit.py`, and `bpy_52_lint.py` (for Blender scripts) to detect accidental white flashes, frozen stretches `>3s`, or deprecated Blender 5.x calls.
-5. **Procedural Foley & Final Master:** Generates clean 48 kHz WAV cues via `build_sfx.py`, mixes to `-14 LUFS`, renders `1920x1080` (`--shutter-subframes 4` when fast camera motion needs blur), and verifies with `probe_mp4.sh`.
-
----
-
-### 3. Direct CLI Workflow (Step-by-Step Commands)
-
-#### Step 0 — Preflight GPU VRAM & Engine Budget (`freefield`-inspired Guard)
-```bash
-python3 scripts/gpu_vram_guard.py --engine blender
-python3 scripts/gpu_vram_guard.py --engine comfy_moge_depth --variant lite
+**B. Illustrated Documentary Explainer (`Option C · Mix`):**
+```text
+Using aa-animation-skill, create a 4-beat scientific explainer on [TOPIC].
+Ask color mode first (Gate 1), generate wordless plates paired with exact verified
+code diagrams/equations (zero AI-rendered text), animate subtle depthShot.js parallax,
+and stop at Gate 2 with style_gallery.py stills for approval before rendering video.
 ```
 
-#### Step A — Slice Narration & Detect Pauses + BPM Beats
-```bash
-python3 scripts/extract_audio_slice.py input.mp3 \
-  --start 0.0 --end 45.0 --out out/slice.wav \
-  --analyze --beats --json-out out/timing.json
+**C. Blender 5.2+ EEVEE 3D Shot (`4 GB` VRAM Safe):**
+```text
+Using aa-animation-skill (lib/blender5/), build a 16-sample EEVEE AgX 3D shot of
+[SUBJECT]. Run gpu_vram_guard.py and bpy_52_lint.py first, use bevels + closed-form
+shader haze (no heavy raymarched volumes), render a single preview still (Gate 2),
+and render resumable PNGs via NVIDIA offload only after approval.
 ```
 
-#### Step B — Check Scene Layout & Frame-0 Poster Before Rendering
-Every HTML/Canvas/Three.js scene implements `window.seek(t)` (`window.FPS`, `window.DUR`, `window.READY`, optional `window.LAYOUT`) and loads helper libraries from `lib/motion_engine/`:
+### 4. Recommended CLI Workflow (Full Quality Loop)
+
 ```bash
-python3 scripts/render_seek.py scene.html --layout-check
-python3 scripts/render_seek.py scene.html --stills 0,4.5,12.0 --out-dir out/stills
-python3 scripts/render_seek.py scene.html --sheet out/contact.png --every 2.0
-```
+# 0. Preflight hardware & VRAM budget
+python3 scripts/gpu_vram_guard.py --engine webgl2_depthshot   # or: --engine blender
 
-#### Step C — Workprint -> Draft -> Final 1080p Render
-```bash
-# Fast end-to-end workprint (640x360 @ 12fps) to verify rhythm & audio sync
-python3 scripts/render_seek.py scene.html --workprint --render out/workprint.mp4 --audio out/slice.wav
-
-# Half-res draft (960x540 @ 30fps)
-python3 scripts/render_seek.py scene.html --draft --render out/draft.mp4 --audio out/slice.wav --workers 3
-
-# Full 1080p BT.709 master with optional 4-subframe 180-deg shutter motion blur
-python3 scripts/render_seek.py scene.html --shutter-subframes 4 --render out/final.mp4 --audio out/mix.m4a --workers 3
-```
-> Note: On Linux machines with NVIDIA GPUs (`/dev/nvidia0`), `render_seek.py` automatically configures headless EGL offload (`libEGL_nvidia.so.0`), falling back to `--swiftshader` CPU WebGL when running headless without GPU access. Pass `--swiftshader` explicitly to force software rendering.
-
-#### Step D — Zero-Sample Procedural Foley SFX
-Create a `cues.json` timeline (`{"duration": 45.0, "room_tone": [[0, 45]], "cues": [{"type": "whoosh", "t": 1.2}, {"type": "boom", "t": 12.4}]}`):
-```bash
-python3 scripts/build_sfx.py --list
+# 1. Generate or analyze timed audio FIRST (locks every visual morph to spoken words)
+python3 scripts/extract_audio_slice.py voice.mp3 --start 0 --end 60 --out audio/slice.wav --analyze --beats --json-out timing.json
 python3 scripts/build_sfx.py --cues cues.json --out audio/sfx.wav
-```
-Mix narration + SFX + ducked music to `-14 LUFS`:
-```bash
-ffmpeg -y -i narration.wav -i music.mp3 -i audio/sfx.wav -filter_complex \
-  "[1:a]volume=-11dB[bg];[2:a]volume=-4dB[fx];[0:a][bg][fx]amix=inputs=3:duration=first:dropout_transition=2,loudnorm=I=-14:TP=-1.3:LRA=11[aout]" \
-  -map "[aout]" -c:a aac -b:a 256k out/mix.m4a
-```
 
-#### Step E — Blender 5.x Linting & Headless GPU Render
-Always lint `.py` scene builders before running Blender:
-```bash
-python3 scripts/bpy_52_lint.py scene_builder.py
-__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia \
-  flatpak run org.blender.Blender -b --factory-startup scene.blend -P render.py --python-exit-code 1
-```
+# 2. Gate 2 — Render stage keyframes + pack contact sheet (STOP for user approval!)
+python3 scripts/render_seek.py scene.html --layout-check
+python3 scripts/render_seek.py scene.html --stills 0.5,8.5,29.8,38.8,67.0 --out-dir out/stills
+python3 scripts/style_gallery.py --item "01 · Nebula" out/stills/still_00_t0.50s.png --item "02 · Star" out/stills/still_01_t8.50s.png --out out/gallery.png
 
-#### Step F — Quality-Control & Anti-Slop Gates (Mandatory Before Publishing)
-```bash
+# 3. Fast rhythm workprint (catches frozen spans >3s in ~15–25s before full render!)
+python3 scripts/render_seek.py scene.html --workprint --workers 3 --render out/workprint.mp4 --audio audio/mix.m4a
+python3 scripts/motion_audit.py out/workprint.mp4
+
+# 4. Final 1080p BT.709 master (--crf 21–23 for compact web size; --crf 17–18 for archival master)
+python3 scripts/render_seek.py scene.html --shutter-subframes 2 --workers 3 --crf 22 --render out/final.mp4 --audio audio/mix.m4a
+
+# 5. Mandatory 4-Gate Post-Render QC (+ inspect decoded PNGs with your eyes!)
 python3 scripts/flash_check.py out/final.mp4
 python3 scripts/motion_audit.py out/final.mp4
 python3 scripts/slop_lint.py out/final.mp4 --html scene.html --precut out/precut.png
-bash scripts/probe_mp4.sh out/final.mp4 1920x1080 30
+bash scripts/probe_mp4.sh out/final.mp4 1920x1080 24
 ```
+
+> **Pro tip for Linux / NVIDIA:** `render_seek.py` auto-enables headless EGL offload (`libEGL_nvidia.so.0`) when `/dev/nvidia0` exists. For Blender Flatpak use:
+> `__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia flatpak run org.blender.Blender -b --factory-startup scene.blend -P render.py --python-exit-code 1`
+
+> **Pro tip for audio:** Aim for **`-14 LUFS` integrated**, **`True Peak ≤ -1.0 dBFS`**, and **`VO / bed margin ≥ +12 dB`** (use a brief `0.15–0.4s` music breath drop before hero reveals and shift musical mode with lighting temperature, e.g. `D minor → D major`).
 
 ---
 
-## Included Engine Modules & References
+## Organized Repository Map (`v5.2`)
 
 | Path | Capability |
 |---|---|
-| [`SKILL.md`](SKILL.md) | 8-Engine Production Router, 5-Stage Pipeline & Anti-Slop Rules |
-| [`scripts/gpu_vram_guard.py`](scripts/gpu_vram_guard.py) | Live NVIDIA VRAM, RAM, disk, quantized `lite` ComfyUI & Hugging Face model tier router |
-| [`scripts/slop_lint.py`](scripts/slop_lint.py) | Anti-Slop Gates (`G2/G3/G5` debug chrome, indigo-purple pixel detector & precut seam strips) |
-| [`scripts/extract_audio_slice.py`](scripts/extract_audio_slice.py) | Precision FFmpeg WAV slicing + pauses + BPM/drop grid + `--whisperx` forced alignment |
-| [`lib/motion_engine/stage_core.js`](lib/motion_engine/stage_core.js) | Seeded `mulberry32`, 7 editorial `LOOKS`, `logZoom`, `beatGrid`/`beatPunch`, Vector Law cut transitions, collision guards (`claimBox`/`placeFree`), Ken Burns plates, tabular counters |
-| [`lib/motion_engine/depthshot.js`](lib/motion_engine/depthshot.js) | WebGL2 2.5D depth-parallax still camera (true dolly `pz`, water shimmer, sway, energy line pulses, depth sprites) |
-| [`lib/motion_engine/diagram_kit.js`](lib/motion_engine/diagram_kit.js) | Isometric 4-tone mechanical/scientific projector, cylinders, animated signal traces & framed diagram plates |
-| [`lib/motion_engine/cartoon_rig.js`](lib/motion_engine/cartoon_rig.js) | Articulated 2D cel-shaded cartoon scientists & storybook props |
-| [`lib/motion_engine/doodle_rig.js`](lib/motion_engine/doodle_rig.js) | Hand-drawn tapered calligraphic strokes, clipped pen/woodcut hatching & sequential drawing engine |
-| [`lib/blender5/scene_core.py`](lib/blender5/scene_core.py) | Blender 5.2/5.3 `BLENDER_EEVEE`/Cycles, AgX, bloom, haze, terminator rim, `build_gn_tree`, `audit_mesh_integrity` |
-| [`lib/blender5/anim_curves.py`](lib/blender5/anim_curves.py) | Fritsch-Carlson `monotone_cubic` splines, damped springs, moving holds, Blender 5.x channelbag F-curve baking |
-| [`references/style-recipes.md`](references/style-recipes.md) | Editorial 8-palette cookbook, 3 motion layers & anti-slop discipline |
-| [`references/huggingface-models.md`](references/huggingface-models.md) | Open-weights HF local (`Kokoro-82M`, `Depth-Anything-V2`, `WhisperX`) vs cloud (`Wan2.2`, `TRELLIS.2`) tiers |
-| [`references/camera-and-story.md`](references/camera-and-story.md) | 3-Clock pacing, 6-layer shot sheet, camera move disambiguation, Footage-as-Light, Workprint loop |
-| [`references/motion-grammar.md`](references/motion-grammar.md) | Easing curves, 1/3 simultaneous motion rule, 7 Look presets, typography scaling, Frame-0 poster rules |
-| [`references/engine-recipes.md`](references/engine-recipes.md) | Copy-pasteable recipes across Playwright, depthShot, DiagramKit, Manim, Procedural SFX & Blender 5.x |
-| [`references/director-pattern.md`](references/director-pattern.md) | 4-rule directorial checklist for both 16:9 films and standalone 9:16 interactive HTML shorts |
+| [`SKILL.md`](SKILL.md) | Top-level router, 3-Gate Studio Law, **Engine-Truth Rule** & Craft Floors |
+| [`WORKFLOW_PLAN.md`](WORKFLOW_PLAN.md) | 7-Phase master production plan & `4 GB` VRAM compute budget |
+| [`story/`](story/SKILL.md) · [`2d/`](2d/SKILL.md) · [`3d/`](3d/SKILL.md) | Domain playbooks (`p5.brush`, `DoodleRig`, `CartoonRig`, `DiagramKit`, `Blender 5.2+`, `Three.js`, `depthShot`) |
+| [`audio/`](audio/SKILL.md) · [`qc/`](qc/SKILL.md) | `Kokoro-82M` timed narration, `build_sfx.py` (`21` procedural cues), `flash_check`, `motion_audit`, `slop_lint`, `probe_mp4` |
+| [`scripts/gpu_vram_guard.py`](scripts/gpu_vram_guard.py) | Live VRAM/RAM/disk tier router (local `4 GB` vs. quantized `lite` vs. cloud) |
+| [`scripts/style_gallery.py`](scripts/style_gallery.py) | Contact-sheet picker for Gate 2 visual approval |
+| [`scripts/render_seek.py`](scripts/render_seek.py) | Deterministic Playwright capture (`--layout-check`, `--stills`, `--workprint`, `--shutter-subframes`) |
+| [`lib/motion_engine/`](lib/motion_engine/) | `stage_core.js`, `depthshot.js`, `diagram_kit.js`, `cartoon_rig.js`, `doodle_rig.js` |
+| [`lib/blender5/`](lib/blender5/) | Blender 5.2/5.3 `scene_core.py` (`AgX`, terminator rim, haze) & `anim_curves.py` |
+| [`references/engine-recipes.md`](references/engine-recipes.md) | Copy-paste recipes — **incl. §7 Unified One-Take Raymarched GLSL (CSG cutaway + curved-ray Black Hole)** |
+| [`references/huggingface-models.md`](references/huggingface-models.md) | Local `4 GB` vs. cloud `6–24+ GB` open-weights model matrix |
+| [`sourcing/openverse_fetch.py`](sourcing/openverse_fetch.py) | CC0/PDM/CC-BY media search & downloader with auto `CREDITS.md` |
 
 ---
 
 ## Automated Ecosystem Tracking
 
-A weekly GitHub Action ([`.github/workflows/weekly-upstream-watch.yml`](.github/workflows/weekly-upstream-watch.yml)) monitors related open-source animation, visualization, and rendering tools listed in [`references/upstream_watchlist.json`](references/upstream_watchlist.json) and writes digest updates to [`UPSTREAM_WATCH_REPORT.md`](UPSTREAM_WATCH_REPORT.md):
+A weekly GitHub Action ([`.github/workflows/weekly-upstream-watch.yml`](.github/workflows/weekly-upstream-watch.yml)) monitors upstream open-source animation and rendering repos in [`references/upstream_watchlist.json`](references/upstream_watchlist.json) and updates [`UPSTREAM_WATCH_REPORT.md`](UPSTREAM_WATCH_REPORT.md):
 
 ```bash
 python3 scripts/check_upstream_repos.py --write-state --md-report UPSTREAM_WATCH_REPORT.md

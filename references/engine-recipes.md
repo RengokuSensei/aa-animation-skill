@@ -127,3 +127,27 @@ Adapted from open-weights ComfyUI orchestration (`freefield`):
    - `MoGe-2` depth estimation (`depth-map`, `0.66 GB` peak) fits locally even on 4 GB cards and outputs grayscale depth maps ready for WebGL2 `depthshot.js`.
    - Heavy diffusion workflows (`Wan 2.2 Fun Camera` `15.3 GB` full / `9.1 GB` lite; `FLUX 3 Klein` / `Qwen Relight` `5.3–21.5 GB`; `LTX-2.5` `27.3 GB` full / `17.8 GB` `w4a8` lite) route automatically to quantized `lite` packs (`nvfp4`/`w4a8`/`w6a8`) or Modal/RunPod offload when local VRAM is insufficient, evicting VRAM between engine switches (`POST /free` pattern).
 2. **Schema-Driven Plate & Look Grammar (`cinema-video` / `relight`):** Combine ordered camera moves (`prefix + <=3 ordered moves + prompt + tempo + lens + lighting + palette`) when generating still plates or relit historical layers before compositing them deterministically under `depthshot.js` or Blender `Footage as Light`.
+
+---
+
+## 7. Unified One-Take Raymarched WebGL2 GLSL Lifecycle (`v5.2` Proven Pattern)
+
+Use this pattern **whenever the viewer must watch one object continuously form, evolve, open, collapse, and transform** — zero external images, zero dip-to-black cuts, `< 250 MB` VRAM on a `4 GB` GTX 1650 (`~3m32s` for `1,743` frames @ `1920x1080`, `24 fps`, `--shutter-subframes 2`):
+
+1. **Narration-Locked State Vector `evaluateState(t)`:** Drive every shader uniform (`uNebula`, `uProtostar`, `uStar`, `uStarR`, `uCutOpen`, `uShellLit`, `uIronDead`, `uImplode`, `uSupernova`, `uSnRadius`, `uRemnant`, `uPulsar`, `uMerger`, `uBH`, `uBhRs`, `uDisk`) smoothly with `smoothstep` / cubic easing keyed directly to exact `Kokoro-82M` word timestamps in `timeline.json`.
+2. **True 3D Wedge Cutaway SDF (Flat Razor Normals + Protruding Core):**
+   ```glsl
+   vec3 rp = p; rp.xz = rot2(-0.55) * rp.xz;
+   float halfAng = mix(0.0, 1.02, openU);
+   vec3 n1 = vec3( cos(halfAng), 0.0, -sin(halfAng));
+   vec3 n2 = vec3(-cos(halfAng), 0.0, -sin(halfAng));
+   float dCutOut = -max(max(dot(rp, n1), dot(rp, n2)), -rp.y - 0.06 * R);
+   float dFinal = min(max(length(p) - R, dCutOut), length(p) - coreR);
+   ```
+   To pin 2D leader dots **exactly** onto the left cutaway slice lip, take `(-sin(halfAng) * r, y, cos(halfAng) * r)` and apply the **inverse rotation `rot2(+0.55)`** before projecting via the exact same camera basis `(uCamPos, uCamFwd, uCamRight, uCamUp, uFovScale)` used by the fragment shader.
+3. **Curved-Ray Geodesic Black Hole (No Dotted Disk Slicing):**
+   - Integrate `accel = -1.5 * Rs * h2 * p / pow(r2, 2.5)` over `~96` adaptive steps (`dt` tightened near the accretion plane `abs(prevYP)`).
+   - **Critical fix:** Always test **exact plane crossings** (`if (prevYP * yP <= 0.0 || abs(yP) < hDisk * 1.6)`) and interpolate `hp = mix(p, nextP, abs(prevYP) / (abs(prevYP) + abs(yP)))` — eliminates stepping dots across thin Keplerian rings.
+   - **Leader projection:** Gravitational lensing optically enlarges the shadow radius from `1.5 * Rs` to the critical impact parameter **`b_crit = 3*sqrt(3)/2 * Rs ≈ 2.598 * Rs`**. Pin photon-ring callouts at `[-2.58 * Rs, 0, 0]`, never `[-1.5 * Rs, 0, 0]`.
+4. **Closed B&W + 1-Accent Discipline:** Keep chromatic pixel share strictly `~0.5%–4.5%` using scalar luminance `lum` + scalar accent `acc` mapped cleanly inside `#060607` ink, `#EFE9DD` parchment, and `#F5931E` Solar Amber (tighten `smoothstep` thresholds rather than letting whole disks clip solid orange).
+5. **Known Trade-offs to Improve Next:** Use `pow(1.0 - abs(fbm*2.0 - 1.0), 3.6)` ridged tendrils + self-shadowing for denser nebula dust; use round sphere-cell distance (`fract(...) - 0.5`) instead of `floor()` hash squares for supernova sparks; prefer `--crf 21–23` for web trailers (`crf 17` + animated grain hits `~21 Mbps` / `189 MB` per 72s).

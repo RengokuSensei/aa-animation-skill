@@ -1,4 +1,4 @@
-# Master Video Production Plan & Hardware-Safe Operating Protocol (`v5.0`)
+# Master Video Production Plan & Hardware-Safe Operating Protocol (`v5.2`)
 
 Follow this exact 7-phase plan on **every** documentary, explainer, launch reel, or short so quality stays cinematic, the user approves the look early, and the laptop (**i7-11800H · GTX 1650 Max-Q 4 GB VRAM · 16 GB RAM**) never thrashes or runs out of VRAM.
 
@@ -65,8 +65,11 @@ See [`story/SKILL.md`](story/SKILL.md):
 
 Use **motivated cuts** and match every sentence to the single visual form that explains it fastest:
 
+> **ENGINE-TRUTH RULE (`v5.2` — Hard-Won Lesson):** Static AI images + `depthShot.js` 2.5D parallax + dark cuts **cannot** show a subject physically forming, peeling open, imploding, or warping space. Whenever the narration is a **continuous transformation** (e.g., *nebula → star → cutaway → supernova → black hole*), default to **One-Take Raymarched WebGL2 GLSL** (fast, `~3–4 min` @ `1080p24` on `4 GB` VRAM, zero cuts) or **Blender 5.2+ EEVEE**. Reserve `Option C · Mix` strictly for discrete multi-concept diagrams, posters, and archival plates.
+
 | What the Narration Is Doing | Best Visual Tool | Why It Beats Other Options |
 |---|---|---|
+| **Continuous physical transformation** (star/planet formation, collapse, explosion, metamorphosis) | **One-Take Raymarched GLSL** (WebGL2 single shader, `references/engine-recipes.md §7`) | Zero cuts, true 3D morphing, analytic CSG cutaways, curved-ray lensing, `0%` still ratio, runs locally in `4 GB` VRAM |
 | **Explaining structure, layers, pipelines, causes, or system anatomy** | **Diagram:** `DiagramKit` (`2:1` exploded axonometric), editorial SVG (`<= 9` nodes, `1–2` focal accents, zero shadows), or `Aaryan1524/Visualize` cutaway | Removes distracting spectacle; horizontal leaders and step reveals let the viewer trace mechanisms in 1 second |
 | **Deriving equations, scaling laws, proofs, graphs, orbits** | **Math Vector:** `Manim` (`manim-composer` + `manimce`) or `KaTeX` + `StageCore.drawPolylineProgress` | Continuous algebraic morphing shows *why* variables change rather than flashing static formulas |
 | **Showing historical evidence, archives, maps, newspapers, quotes** | **Editorial Collage / 2.5D:** `Vox` paper-collage (`vox-director`) or `depthShot` (`MoGe-2` / `Depth-Anything-V2` + `px/py/pz` dolly) | Grounds claims in real artifacts while subtle parallax keeps the frame alive |
@@ -115,7 +118,7 @@ Use **motivated cuts** and match every sentence to the single visual form that e
      ```
    - **Render resumable PNG sequences**, never blind straight-to-MP4 for multi-minute shots.
 3. **Playwright / HTML / Three.js Budget:**
-   - `--workers 3` max on 16 GB RAM (`render_seek.py`), **Proof stills** -> **`--workprint` (`640x360 @ 12fps`)** -> **`--draft` (`960x540 @ 30fps`)** -> **`1080p30` master** (`--shutter-subframes 4` *only* on fast motion scenes).
+   - `--workers 3` max on 16 GB RAM (`render_seek.py`), **Proof stills** -> **`--workprint` (`640x360 @ 12fps`)** -> **`--draft` (`960x540 @ 30fps`)** -> **`1080p` master** (`--shutter-subframes 2–4` when motion needs blur; note `--crf 21–23` keeps grainy procedural GLSL masters `~30–60 MB` instead of `180+ MB` at `crf 17`).
 4. **FFmpeg Thermal Cap:** Always pass `-threads 8` to `-threads 10` (leaves headroom for OS/desktop).
 5. **Cloud / High-VRAM Offload Boundary:** Models requiring `>= 6–24+ GB VRAM` (`TRELLIS`, `Hunyuan3D-2`, `PartPacker`, `UniRig`, `Puppeteer`, `HY-Motion-1.0`, `HunyuanWorld-1.0`, `Pixal3D`, `LTX-2.5`, `Wan2.2`) are **strictly cloud/workstation tier** (`references/huggingface-models.md`). Never force them onto a 4 GB laptop GPU.
 
