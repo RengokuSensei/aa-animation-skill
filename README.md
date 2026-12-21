@@ -1,31 +1,13 @@
-# AA Animation Skill (`aa-animation-skill` v5.2)
+# AA Animation Skill (`aa-animation-skill` v5.4)
 
-A local-first, quality-gated, multi-engine **code-to-film studio skill** for continuous procedural WebGL2 3D raymarched films, Blender 5.2+ 3D scenes, `p5.brush` painterly 2D, isometric/exploded diagrams, `depthShot.js` 2.5D parallax, local `Kokoro-82M` word-timed narration + `earshot` procedural foley, and broadcast `1920×1080` BT.709 H.264 MP4 delivery — engineered to run safely inside **`4 GB` laptop VRAM**.
-
----
-
-## Showcase Trailer (`1080p24` Unified One-Take · Pure Code GLSL)
-
-[![Forged in Iron — Unified One-Take 3D GLSL Simulation](assets/trailer_v52_preview.webp)](https://github.com/RengokuSensei/aa-animation-skill/releases/download/v5.2.0/forged_in_iron_unified_1080p24.mp4)
-
-- **Watch / Download Full `1080p24` Master (`72.625s`, `40.1 MiB`, `h264`, `yuv420p`, `bt709`, `+faststart`, `aac 48 kHz`, `-14.3 LUFS`, `+20.3 dB` VO/bed):** https://github.com/RengokuSensei/aa-animation-skill/releases/download/v5.2.0/forged_in_iron_unified_1080p24.mp4
-- **What It Proves (100% Pure Code · Zero Gemini Images · Zero Cuts):**
-  1. **Volumetric Nebula Collapse → Protostar Ignition** (`0.0–5.3s`)
-  2. **Boiling Convective Main-Sequence Star** + opposing gravity/fusion vectors (`5.3–10.4s`)
-  3. **Live Star + AME2020 Binding-Energy Curve (`Fe-56` Wall)** (`10.4–22.0s`)
-  4. **True 3D CSG Wedge Cutaway** peeling open 7 concentric spinning shells (`H → He → C → Ne → O → Si → Fe-56`) with 3D-projected lip-locked leaders (`22.0–35.6s`)
-  5. **Iron Core Implosion → Turbulent Rayleigh-Taylor Supernova Rebound** + `24 fps` speedlines & `Au`/`Pt`/`U` tags (`35.6–46.2s`)
-  6. **Hollow Remnant → Pulsar & Orbiting `NS–NS` Merger (`GW170817`)** (`46.2–59.8s`)
-  7. **True Curved-Ray Schwarzschild Black Hole** (`96` adaptive geodesic steps, exact plane-crossing Keplerian disk, Doppler photon ring at `b_crit = 2.58 × Rₛ`, `59.8–72.6s`)
-- **Verified QC Metrics:** `motion_audit`: **`0.0%` still ratio**, **`0.00s` longest frozen span** (only jumps at ignition & supernova) · `slop_lint`: **PASS** (`indigo_slop=0.0%`) · `probe_mp4`: **PASS** (`BT.709`, zero black segments, `I=-14.3 LUFS`, `TP=-1.4 dBFS`) · `flash_check`: flags **only** the intentional 2-frame supernova rebound flash (`38.208–38.250s`).
-- **Honest Craft Notes:** This single-file pure-GLSL build is a huge leap over static AI-plate slideshows, though there is still room to push higher: denser curl-advected nebula self-shadowing, richer organic cosmic SFX beds, and custom editorial display fonts. (Re-encoded for fast web streaming at `crf 24` `+faststart` — down from `189 MiB` archival `crf 17` to `40.1 MiB` with identical `1080p24` `BT.709` framing and `-14.3 LUFS` audio.)
+A local-first, quality-gated, multi-engine **code-to-film studio skill** for reusable Three.js + DoF/Bloom simulations (`lib/three_kits/cosmic_lifecycle.js`), Blender 5.2+ 3D scenes, `p5.brush` painterly 2D, isometric/exploded diagrams, `depthShot.js` 2.5D parallax, local `Kokoro-82M` word-timed narration + `earshot` procedural foley, offline OFL cinema fonts (`Space Grotesk`, `Cormorant Garamond`, `JetBrains Mono`), and broadcast `1920×1080` BT.709 H.264 MP4 delivery — engineered to run safely inside **`4 GB` laptop VRAM**.
 
 ---
 
-## Core Laws (`v5.2` — Learned the Hard Way)
+## Core Laws (`v5.4` — Learned the Hard Way)
 
 > **1. Permanent 3-Gate Studio Law**
-> - **Gate 1 — Ask Color Mode First:** *B&W Chiaroscuro Ink + 1 Accent Color (`1–5%`: `mono_crimson` / `mono_amber` / `mono_cyan`)* **OR** *Normal Full-Color* — before generating trial images or code renders.
+> - **Gate 1 — Ask Color Mode First (Zero Exceptions):** *B&W Chiaroscuro Ink + 1 Accent Color (`1–5%`: `mono_crimson` / `mono_amber` / `mono_cyan`)* **OR** *Normal Full-Color* — before rendering **any** preview sheet, kit demo, trial image, or video.
 > - **Gate 2 — Show Preview Stills First:** Render keyframes of every major beat/stage via `scripts/style_gallery.py`.
 > - **Gate 3 — Render Video ONLY After Approval:** Never run a full MP4 render until the user approves the preview stills (or signs off on tweaks).
 >
@@ -93,7 +75,7 @@ and render resumable PNGs via NVIDIA offload only after approval.
 
 ```bash
 # 0. Preflight hardware & VRAM budget
-python3 scripts/gpu_vram_guard.py --engine webgl2_depthshot   # or: --engine blender
+python3 scripts/gpu_vram_guard.py --engine threejs            # or: --engine blender / webgl2_depthshot
 
 # 1. Generate or analyze timed audio FIRST (locks every visual morph to spoken words)
 python3 scripts/extract_audio_slice.py voice.mp3 --start 0 --end 60 --out audio/slice.wav --analyze --beats --json-out timing.json
@@ -138,6 +120,8 @@ bash scripts/probe_mp4.sh out/final.mp4 1920x1080 24
 | [`scripts/consult_freellmapi.py`](scripts/consult_freellmapi.py) | Budgeted `2–4` model second-opinion client for `freellmapi.service` ([rules & shortlist](references/freellmapi-consultation.md)) |
 | [`scripts/render_seek.py`](scripts/render_seek.py) | Deterministic Playwright capture (`--layout-check`, `--stills`, `--workprint`, `--shutter-subframes`) |
 | [`lib/motion_engine/`](lib/motion_engine/) | `stage_core.js`, `depthshot.js`, `diagram_kit.js`, `cartoon_rig.js`, `doodle_rig.js` |
+| [`lib/three_kits/`](lib/three_kits/) | `cosmic_lifecycle.js` (12-stage conserved Three.js + `three_post.js` kit) |
+| [`lib/vendor/fonts/`](lib/vendor/fonts/) | Offline OFL variable fonts (`Space Grotesk`, `Cormorant Garamond`, `JetBrains Mono`) + KaTeX/Devanagari |
 | [`lib/blender5/`](lib/blender5/) | Blender 5.2/5.3 `scene_core.py` (`AgX`, terminator rim, haze) & `anim_curves.py` |
 | [`references/engine-recipes.md`](references/engine-recipes.md) | Copy-paste recipes — **incl. §7 Unified One-Take Raymarched GLSL (CSG cutaway + curved-ray Black Hole)** |
 | [`references/huggingface-models.md`](references/huggingface-models.md) | Local `4 GB` vs. cloud `6–24+ GB` open-weights model matrix |
