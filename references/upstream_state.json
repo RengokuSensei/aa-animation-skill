@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-20T09:25:35Z",
+  "last_checked": "2026-12-21T11:27:33Z",
   "repos": {
     "JamesDimachkie/make-the-film": {
       "head_sha": "04f6df4952",
@@ -68,24 +68,24 @@
       ]
     },
     "kaomei/stickman-video-director": {
-      "head_sha": "237d947839",
-      "head_date": "2026-12-20T08:56:10Z",
-      "head_message": "Localize thumbnail navigation and YouTube publishing guides in seven languages",
+      "head_sha": "fe587eb7ff",
+      "head_date": "2026-12-21T09:57:51Z",
+      "head_message": "Open full-length B6 videos in the player from all ten READMEs",
       "recent": [
         {
-          "sha": "237d947839",
-          "date": "2026-12-20T08:56:10Z",
-          "message": "Localize thumbnail navigation and YouTube publishing guides in seven languages"
+          "sha": "fe587eb7ff",
+          "date": "2026-12-21T09:57:51Z",
+          "message": "Open full-length B6 videos in the player from all ten READMEs"
         },
         {
-          "sha": "11a9d1ccd1",
-          "date": "2026-12-20T08:45:18Z",
-          "message": "Use \u89c6\u9891\u53d1\u5e03\u5305 for the Chinese publishing kit and update localized README checks"
+          "sha": "de9c8fbec8",
+          "date": "2026-12-21T09:50:46Z",
+          "message": "Ship B6 Studio 62 with native camera tools, three example projects and two new films in ten languages"
         },
         {
-          "sha": "44776ee2ea",
-          "date": "2026-12-20T08:18:17Z",
-          "message": "Serve README thumbnail previews from the gallery across all nine languages"
+          "sha": "7880462987",
+          "date": "2026-12-21T09:31:55Z",
+          "message": "Loop both B6 previews for the full 20 seconds"
         }
       ]
     },
@@ -178,24 +178,24 @@
       ]
     },
     "ManimCommunity/manim": {
-      "head_sha": "637c86fd63",
-      "head_date": "2026-11-30T10:10:34Z",
-      "head_message": "Fix a hex parameter name and drop a stale kwargs entry (#5187)",
+      "head_sha": "8c3e74176c",
+      "head_date": "2026-12-21T04:16:47Z",
+      "head_message": "Expose all path functions (#5253)",
       "recent": [
+        {
+          "sha": "8c3e74176c",
+          "date": "2026-12-21T04:16:47Z",
+          "message": "Expose all path functions (#5253)"
+        },
+        {
+          "sha": "35026a5d07",
+          "date": "2026-12-21T01:54:39Z",
+          "message": "Refresh Ubuntu package lists before installing CI dependencies (#5254)"
+        },
         {
           "sha": "637c86fd63",
           "date": "2026-11-30T10:10:34Z",
           "message": "Fix a hex parameter name and drop a stale kwargs entry (#5187)"
-        },
-        {
-          "sha": "8c258a0082",
-          "date": "2026-11-26T12:56:53Z",
-          "message": "Import `itertools` always as `it`"
-        },
-        {
-          "sha": "18320e2f0f",
-          "date": "2026-11-25T19:37:37Z",
-          "message": "refactor: use attribute access for the global config in manim/mobject/graphing (#5181)"
         }
       ]
     },
@@ -244,24 +244,24 @@
       ]
     },
     "Vincentwei1021/video-shotcraft": {
-      "head_sha": "1315efef73",
-      "head_date": "2026-12-20T09:20:32Z",
-      "head_message": "Merge pull request #206 from Vincentwei1021/codex/wechat-group-7-20261220",
+      "head_sha": "ea1eaab4ed",
+      "head_date": "2026-12-21T06:24:04Z",
+      "head_message": "Merge pull request #210 from Vincentwei1021/codex/wechat-contact-invite",
       "recent": [
         {
-          "sha": "1315efef73",
-          "date": "2026-12-20T09:20:32Z",
-          "message": "Merge pull request #206 from Vincentwei1021/codex/wechat-group-7-20261220"
+          "sha": "ea1eaab4ed",
+          "date": "2026-12-21T06:24:04Z",
+          "message": "Merge pull request #210 from Vincentwei1021/codex/wechat-contact-invite"
         },
         {
-          "sha": "013e6572f0",
-          "date": "2026-12-20T08:41:08Z",
-          "message": "Switch WeChat community to group 7 with refreshed QR"
+          "sha": "1b7c946ed5",
+          "date": "2026-12-21T06:07:29Z",
+          "message": "Use WeChat contact QR for community invitations"
         },
         {
-          "sha": "94b137823f",
-          "date": "2026-12-17T15:52:50Z",
-          "message": "docs: remove APINEBULA sponsor (#201)"
+          "sha": "bcb2b8db90",
+          "date": "2026-12-21T05:43:15Z",
+          "message": "Merge pull request #209 from Vincentwei1021/codex/wechat-group-7-20261221"
         }
       ]
     },
@@ -415,46 +415,46 @@
       ]
     },
     "heygen-com/hyperframes": {
-      "head_sha": "a06b2f699b",
-      "head_date": "2026-12-20T08:57:49Z",
-      "head_message": "fix(cli): print sizes of 1 GiB and up in GB (#10543)",
+      "head_sha": "59f8b5040b",
+      "head_date": "2026-12-21T10:46:04Z",
+      "head_message": "feat(share): optional host hook to extend a fresh export body (#10590)",
       "recent": [
         {
-          "sha": "a06b2f699b",
-          "date": "2026-12-20T08:57:49Z",
-          "message": "fix(cli): print sizes of 1 GiB and up in GB (#10543)"
+          "sha": "59f8b5040b",
+          "date": "2026-12-21T10:46:04Z",
+          "message": "feat(share): optional host hook to extend a fresh export body (#10590)"
         },
         {
-          "sha": "c28af4456f",
-          "date": "2026-12-20T06:13:46Z",
-          "message": "docs: state the 2 GB cloud project limit (#10542)"
+          "sha": "b9c201737a",
+          "date": "2026-12-21T10:20:29Z",
+          "message": "docs: stop blocking /_next/ in robots.txt (#10555)"
         },
         {
-          "sha": "ed03ab543d",
-          "date": "2026-12-20T06:11:59Z",
-          "message": "chore: release v0.10.56 (#10539)"
+          "sha": "e7cc030091",
+          "date": "2026-12-21T09:47:25Z",
+          "message": "fix(studio): follow-ups to pending edit ids (#10589)"
         }
       ]
     },
     "mrdoob/three.js": {
-      "head_sha": "3927a1ffce",
-      "head_date": "2026-12-19T18:06:26Z",
-      "head_message": "Examples: Add `webgpu_demo_hall`. (#36036)",
+      "head_sha": "37a5bebd98",
+      "head_date": "2026-12-21T10:32:55Z",
+      "head_message": "WebGPURenderer: Add `options` to compile methods. (#36075)",
       "recent": [
         {
-          "sha": "3927a1ffce",
-          "date": "2026-12-19T18:06:26Z",
-          "message": "Examples: Add `webgpu_demo_hall`. (#36036)"
+          "sha": "37a5bebd98",
+          "date": "2026-12-21T10:32:55Z",
+          "message": "WebGPURenderer: Add `options` to compile methods. (#36075)"
         },
         {
-          "sha": "2d050a4b7c",
-          "date": "2026-12-19T10:19:35Z",
-          "message": "Examples: Use `RGFormat` for velocity where possible. (#36069)"
+          "sha": "25138ad81b",
+          "date": "2026-12-21T10:11:44Z",
+          "message": "Bindings: Honor storage buffers in `updateSharedForRender()`. (#36102)"
         },
         {
-          "sha": "548d135127",
-          "date": "2026-12-19T09:45:03Z",
-          "message": "Examples: Clean up. (#36068)"
+          "sha": "ef8cc6431e",
+          "date": "2026-12-21T04:16:19Z",
+          "message": "r188"
         }
       ]
     },
@@ -503,10 +503,15 @@
       ]
     },
     "OpenSpace/OpenSpace": {
-      "head_sha": "471464b380",
-      "head_date": "2026-12-18T15:51:30Z",
-      "head_message": "Add support for synchronizing application version 2 (#4410)",
+      "head_sha": "ba05fb2712",
+      "head_date": "2026-12-21T08:51:15Z",
+      "head_message": "Update GUI hash",
       "recent": [
+        {
+          "sha": "ba05fb2712",
+          "date": "2026-12-21T08:51:15Z",
+          "message": "Update GUI hash"
+        },
         {
           "sha": "471464b380",
           "date": "2026-12-18T15:51:30Z",
@@ -516,11 +521,6 @@
           "sha": "a2f4bea2f4",
           "date": "2026-12-18T13:23:23Z",
           "message": "Fix incorrect loading of css/js for log.html"
-        },
-        {
-          "sha": "f84b376a49",
-          "date": "2026-12-18T13:19:58Z",
-          "message": "Fix spelling error for HRSC"
         }
       ]
     },
@@ -652,24 +652,24 @@
       ]
     },
     "Vincentwei1021/mg-styles-15": {
-      "head_sha": "4bce8d1750",
-      "head_date": "2026-12-20T09:20:46Z",
-      "head_message": "Merge pull request #19 from Vincentwei1021/codex/wechat-group-7-20261220",
+      "head_sha": "0f1f5db5c0",
+      "head_date": "2026-12-21T06:24:19Z",
+      "head_message": "Merge pull request #23 from Vincentwei1021/codex/wechat-contact-invite",
       "recent": [
         {
-          "sha": "4bce8d1750",
-          "date": "2026-12-20T09:20:46Z",
-          "message": "Merge pull request #19 from Vincentwei1021/codex/wechat-group-7-20261220"
+          "sha": "0f1f5db5c0",
+          "date": "2026-12-21T06:24:19Z",
+          "message": "Merge pull request #23 from Vincentwei1021/codex/wechat-contact-invite"
         },
         {
-          "sha": "2f8668abce",
-          "date": "2026-12-20T08:41:08Z",
-          "message": "Switch WeChat community to group 7 with refreshed QR"
+          "sha": "67f25d15b4",
+          "date": "2026-12-21T06:07:29Z",
+          "message": "Use WeChat contact QR for community invitations"
         },
         {
-          "sha": "d3b1e16f0a",
-          "date": "2026-12-14T07:24:43Z",
-          "message": "Merge pull request #18 from Vincentwei1021/codex/wechat-group-10-20261214"
+          "sha": "bd4e6934e8",
+          "date": "2026-12-21T05:43:30Z",
+          "message": "Merge pull request #22 from Vincentwei1021/codex/wechat-group-7-20261221"
         }
       ]
     },
@@ -718,10 +718,15 @@
       ]
     },
     "storytold/effectcraft": {
-      "head_sha": "0f888c589a",
-      "head_date": "2026-12-20T07:04:10Z",
-      "head_message": "Merge main to pick up the preview stack test correction from #5210",
+      "head_sha": "fac86c57d9",
+      "head_date": "2026-12-20T13:07:10Z",
+      "head_message": "packaging(macos): verify the packaged app, DMG and CLI after signing (#5211)",
       "recent": [
+        {
+          "sha": "fac86c57d9",
+          "date": "2026-12-20T13:07:10Z",
+          "message": "packaging(macos): verify the packaged app, DMG and CLI after signing (#5211)"
+        },
         {
           "sha": "0f888c589a",
           "date": "2026-12-20T07:04:10Z",
@@ -731,11 +736,6 @@
           "sha": "41aa4bb35b",
           "date": "2026-12-20T06:51:58Z",
           "message": "Include the GCC runtime and a file chooser portal in Linux setup"
-        },
-        {
-          "sha": "7fae7b70f0",
-          "date": "2026-12-20T06:44:31Z",
-          "message": "Test the preview stack without copying each 4 KiB frame"
         }
       ]
     },
@@ -862,46 +862,46 @@
       ]
     },
     "wrong-nebula/sculta": {
-      "head_sha": "bdf85539a2",
-      "head_date": "2026-12-14T15:12:09Z",
-      "head_message": "Document issues-only contributions and remove pull request instructions",
+      "head_sha": "729f70ed2d",
+      "head_date": "2026-12-21T10:00:39Z",
+      "head_message": "feat(core,cli,cad): expand universal converter to 20 formats with USD/USDZ, FBX, DAE, AMF, X3D, WRL, VOX, 2D<-",
       "recent": [
         {
-          "sha": "bdf85539a2",
-          "date": "2026-12-14T15:12:09Z",
-          "message": "Document issues-only contributions and remove pull request instructions"
+          "sha": "729f70ed2d",
+          "date": "2026-12-21T10:00:39Z",
+          "message": "feat(core,cli,cad): expand universal converter to 20 formats with USD/USDZ, FBX, DAE, AMF, X3D, WRL, VOX, 2D<-"
         },
         {
-          "sha": "f50ff23afa",
-          "date": "2026-12-14T09:00:36Z",
-          "message": "Mark post-release builds as 0.4.8-dev (#746)"
+          "sha": "9522a2366c",
+          "date": "2026-12-21T08:55:45Z",
+          "message": "docs(readme): document universal 3D format converter and new formats"
         },
         {
-          "sha": "72f85d57e7",
-          "date": "2026-12-14T08:53:18Z",
-          "message": "Release Sculta 0.4.7 with tested npm and native packages (#376)"
+          "sha": "b3771a1bf0",
+          "date": "2026-12-21T06:14:32Z",
+          "message": "feat(core,cli): add pure-Rust universal 3D format converter"
         }
       ]
     },
     "wrong-nebula/hullyeah": {
-      "head_sha": "da43dee73d",
-      "head_date": "2026-12-09T06:39:12Z",
-      "head_message": "Make uv_pack near-linear on dense meshes with thousands of charts",
+      "head_sha": "8f1f97c746",
+      "head_date": "2026-12-21T06:18:13Z",
+      "head_message": "docs(readme): document pure-quad retopology, Cube-Sphere/quad UVs, and Sculta handshake (#27)",
       "recent": [
         {
-          "sha": "da43dee73d",
-          "date": "2026-12-09T06:39:12Z",
-          "message": "Make uv_pack near-linear on dense meshes with thousands of charts"
+          "sha": "8f1f97c746",
+          "date": "2026-12-21T06:18:13Z",
+          "message": "docs(readme): document pure-quad retopology, Cube-Sphere/quad UVs, and Sculta handshake (#27)"
         },
         {
-          "sha": "5813da586f",
-          "date": "2026-12-05T15:58:07Z",
-          "message": "Repair winding across GLB shading seams per part (#11)"
+          "sha": "554a7acf2e",
+          "date": "2026-12-21T05:19:31Z",
+          "message": "feat(pave): structured Cartesian grid paving for beveled multi-hole CAD plates (#26)"
         },
         {
-          "sha": "f762877261",
-          "date": "2026-12-05T15:09:25Z",
-          "message": "Describe general cross-engine goal planning (#10)"
+          "sha": "dc0d6de35e",
+          "date": "2026-12-21T03:23:32Z",
+          "message": "feat(retopo): add analytic quadric + 4-RoSy motorcycle pure-quad retopology, target density, and Cube-Sphere U"
         }
       ]
     },
@@ -1196,10 +1196,15 @@
       ]
     },
     "petergpt/cpp-3d-styles": {
-      "head_sha": "839fc738a8",
-      "head_date": "2026-12-12T23:04:04Z",
-      "head_message": "Link film guides and shot lists directly so GitHub keeps the requested section",
+      "head_sha": "21d98c1644",
+      "head_date": "2026-12-20T09:25:38Z",
+      "head_message": "Release Sora in C++ with nine scenes, a wide Tokyo walk and the original score",
       "recent": [
+        {
+          "sha": "21d98c1644",
+          "date": "2026-12-20T09:25:38Z",
+          "message": "Release Sora in C++ with nine scenes, a wide Tokyo walk and the original score"
+        },
         {
           "sha": "839fc738a8",
           "date": "2026-12-12T23:04:04Z",
@@ -1209,33 +1214,28 @@
           "sha": "e2d6ae96b7",
           "date": "2026-12-12T22:40:27Z",
           "message": "Open 13 Night Shift shorts with editable C++ picture and sound under MIT"
-        },
-        {
-          "sha": "eaf95cbd06",
-          "date": "2026-12-12T18:40:34Z",
-          "message": "Show how wear follows moving enamel in a standalone C++20 example"
         }
       ]
     },
     "blixvip/html-anime": {
-      "head_sha": "6d26d6536b",
-      "head_date": "2026-12-19T04:40:41Z",
-      "head_message": "fix(site): restore copy labels and select the right fallback (#64)",
+      "head_sha": "4926b96fa4",
+      "head_date": "2026-12-20T23:21:00Z",
+      "head_message": "docs: add today's newly merged contributors to the credits (#70)",
       "recent": [
         {
-          "sha": "6d26d6536b",
-          "date": "2026-12-19T04:40:41Z",
-          "message": "fix(site): restore copy labels and select the right fallback (#64)"
+          "sha": "4926b96fa4",
+          "date": "2026-12-20T23:21:00Z",
+          "message": "docs: add today's newly merged contributors to the credits (#70)"
         },
         {
-          "sha": "59722f060b",
-          "date": "2026-12-19T04:39:28Z",
-          "message": "fix(render): bound accumulated ffmpeg stderr tails (#63)"
+          "sha": "9e47bffdf9",
+          "date": "2026-12-20T23:11:57Z",
+          "message": "fix(roof): hide close-up clip #s2 until 5.9s cut (#68)"
         },
         {
-          "sha": "57e9192fef",
-          "date": "2026-12-16T00:43:41Z",
-          "message": "fix(compile): collapse whitespace in dialogue like logline (#62)"
+          "sha": "cd0b8b3245",
+          "date": "2026-12-20T23:11:00Z",
+          "message": "fix(render): remove partial MP4 after a failed shot (#67)"
         }
       ]
     },
@@ -1526,24 +1526,24 @@
       ]
     },
     "remotion-dev/remotion": {
-      "head_sha": "f7bf0e882d",
-      "head_date": "2026-12-19T16:33:08Z",
-      "head_message": "Merge pull request #14392 from alec-watts/codex/projected-svg-filters-dec18",
+      "head_sha": "3fed196426",
+      "head_date": "2026-12-21T11:27:44Z",
+      "head_message": "Merge pull request #14486 from alec-watts/codex/canvas-zoom-layout-dec21",
       "recent": [
         {
-          "sha": "f7bf0e882d",
-          "date": "2026-12-19T16:33:08Z",
-          "message": "Merge pull request #14392 from alec-watts/codex/projected-svg-filters-dec18"
+          "sha": "3fed196426",
+          "date": "2026-12-21T11:27:44Z",
+          "message": "Merge pull request #14486 from alec-watts/codex/canvas-zoom-layout-dec21"
         },
         {
-          "sha": "30813faa78",
-          "date": "2026-12-19T16:16:32Z",
-          "message": "Align the tilted SVG flood fixture to whole pixels at both export scales"
+          "sha": "abb723e22b",
+          "date": "2026-12-21T11:27:35Z",
+          "message": "Merge pull request #14469 from alec-watts/codex/rounded-outlines-dec20"
         },
         {
-          "sha": "129802beaa",
-          "date": "2026-12-19T15:50:52Z",
-          "message": "Remove obsolete WebKit warning for same-document SVG filters"
+          "sha": "dd2e408877",
+          "date": "2026-12-21T11:27:21Z",
+          "message": "Merge pull request #14448 from alec-watts/codex/photo-grid-dec19"
         }
       ]
     },
@@ -1702,24 +1702,24 @@
       ]
     },
     "lcy362/agnes-video-generator": {
-      "head_sha": "08913527c8",
-      "head_date": "2026-12-20T08:56:26Z",
-      "head_message": "chore: release v8.3.8",
+      "head_sha": "3fc082f072",
+      "head_date": "2026-12-21T11:20:30Z",
+      "head_message": "docs(issues): correct the #221 closure status in the archive",
       "recent": [
         {
-          "sha": "08913527c8",
-          "date": "2026-12-20T08:56:26Z",
-          "message": "chore: release v8.3.8"
+          "sha": "3fc082f072",
+          "date": "2026-12-21T11:20:30Z",
+          "message": "docs(issues): correct the #221 closure status in the archive"
         },
         {
-          "sha": "ff49d015e0",
-          "date": "2026-12-20T08:50:56Z",
-          "message": "docs(issues): archive the 2026-12-20 issue triage (#184-#197)"
+          "sha": "abca8dd890",
+          "date": "2026-12-21T11:19:57Z",
+          "message": "docs(issues): record the v8.3.9 release and proxy hardening for #221"
         },
         {
-          "sha": "67497a43f2",
-          "date": "2026-12-20T08:50:54Z",
-          "message": "fix(video): adapt Agnes Video 3.0 Preview text-only protocol"
+          "sha": "27f42dd9f8",
+          "date": "2026-12-21T10:51:40Z",
+          "message": "chore: release v8.3.9"
         }
       ]
     },
@@ -1790,24 +1790,24 @@
       ]
     },
     "ahujasid/mcp-for-blender": {
-      "head_sha": "4cae3ff6fd",
-      "head_date": "2026-12-16T09:56:11Z",
+      "head_sha": "ed60f22a78",
+      "head_date": "2026-12-21T10:56:00Z",
       "head_message": "hygiene: version bump",
       "recent": [
         {
-          "sha": "4cae3ff6fd",
-          "date": "2026-12-16T09:56:11Z",
+          "sha": "ed60f22a78",
+          "date": "2026-12-21T10:56:00Z",
           "message": "hygiene: version bump"
         },
         {
-          "sha": "9911c352b1",
-          "date": "2026-12-16T09:50:58Z",
-          "message": "feat(renderboy): render_cloud takes any machine and memory RenderBoy has (#477)"
+          "sha": "360f1298ee",
+          "date": "2026-12-21T10:55:16Z",
+          "message": "feat: rig models with Tripo or Meshy (rig_model), Tripo H3.5 in Premium"
         },
         {
-          "sha": "c1f669ad77",
-          "date": "2026-12-15T17:49:54Z",
-          "message": "hygiene: vendor the published 2.6.6 wheel"
+          "sha": "3672b1a562",
+          "date": "2026-12-21T10:18:36Z",
+          "message": "hygiene: version bump"
         }
       ]
     },
