@@ -135,6 +135,7 @@ bash scripts/probe_mp4.sh out/final.mp4 1920x1080 24
 | [`audio/`](audio/SKILL.md) · [`qc/`](qc/SKILL.md) | `Kokoro-82M` timed narration, `build_sfx.py` (`21` procedural cues), `flash_check`, `motion_audit`, `slop_lint`, `probe_mp4` |
 | [`scripts/gpu_vram_guard.py`](scripts/gpu_vram_guard.py) | Live VRAM/RAM/disk tier router (local `4 GB` vs. quantized `lite` vs. cloud) |
 | [`scripts/style_gallery.py`](scripts/style_gallery.py) | Contact-sheet picker for Gate 2 visual approval |
+| [`scripts/consult_freellmapi.py`](scripts/consult_freellmapi.py) | Budgeted `2–4` model second-opinion client for `freellmapi.service` ([rules & shortlist](references/freellmapi-consultation.md)) |
 | [`scripts/render_seek.py`](scripts/render_seek.py) | Deterministic Playwright capture (`--layout-check`, `--stills`, `--workprint`, `--shutter-subframes`) |
 | [`lib/motion_engine/`](lib/motion_engine/) | `stage_core.js`, `depthshot.js`, `diagram_kit.js`, `cartoon_rig.js`, `doodle_rig.js` |
 | [`lib/blender5/`](lib/blender5/) | Blender 5.2/5.3 `scene_core.py` (`AgX`, terminator rim, haze) & `anim_curves.py` |

@@ -1,25 +1,26 @@
 ---
 name: aa-animation-skill
 description: >-
-  AA Animation Skill v5.2 — Quality-gated multi-engine code-to-film studio
+  AA Animation Skill v5.3 — Quality-gated multi-engine code-to-film studio
   organized cleanly into WORKFLOW_PLAN.md, story/, 2d/, 3d/, audio/, qc/, and
-  sourcing/. Always checks assets/hardware first, enforces the PERMANENT 3-GATE LAW
-  (ask color mode -> preview stills -> approved render), enforces the Engine-Truth
-  Rule (never fake a continuous physical transformation with static AI photo parallax),
-  supports B&W chiaroscuro ink + 1 accent closed palettes (mono_crimson/amber/cyan),
-  and routes across Unified One-Take Raymarched GLSL, Blender 5.2+, and Mix cleanly
-  within 4 GB VRAM.
+  sourcing/. Always checks assets/hardware first, enforces the 3-Gate Law,
+  Engine-Truth Rule, Process-Chain Law (no skipped intermediate physics),
+  3-Layer World Depth Floor (no lone sphere in void), real Three.js/Blender
+  library utilization, and critical-review consultation via freellmapi.service.
 ---
 
-# AA Animation Skill v5.2
+# AA Animation Skill v5.3
 
-**A script that exits `0` is NOT a finished film. The decoded frames, real physical motion continuity, readable hold times, transition seams, and mixed audio are the product.**
+**A script that exits `0` is NOT a finished film. The decoded frames, unbroken physical causality, layered 3D world depth, readable hold times, transition seams, and mixed audio are the product.**
 
-> **PERMANENT STUDIO LAW — 3-GATE PROTOCOL + ENGINE-TRUTH RULE:**
-> 1. **Gate 1 — Ask Color Mode First:** Before generating **any** trial images or video, always ask the user: **B&W Chiaroscuro Ink + 1 Accent Color** (`mono_crimson` / `mono_amber` / `mono_cyan`, `1–5%` accent pixels) **OR Normal Full-Color**?
-> 2. **Gate 2 — Show Preview Images First:** Render and show preview **still images** of every major beat / live simulation stage (`scripts/style_gallery.py`).
-> 3. **Gate 3 — Wait for Approval:** Only render the full video after the user explicitly approves the stills (or requests edits).
-> 4. **Engine-Truth Rule (`v5.2`):** When the story describes a **continuous physical transformation** (formation, collapse, metamorphosis, orbit, cutaway opening), **build a true unified GLSL raymarched or Blender 3D simulation** — NEVER substitute static AI-generated plates + Ken-Burns/`depthShot` parallax + dip-to-black cuts (which read as photo slideshows). Reserve `Option C · Mix` (art plates + code overlays) for discrete multi-concept chapters, historical collage, and poster-style explainers.
+> **PERMANENT STUDIO LAWS (`v5.3`):**
+> 1. **Gate 1 — Ask Color Mode First:** Before generating **any** trial images or video, ask: **B&W Chiaroscuro Ink + 1 Accent Color** (`mono_crimson` / `mono_amber` / `mono_cyan`, `1–5%` accent pixels) **OR Normal Full-Color**?
+> 2. **Gate 2 — Show Preview Images First:** Render preview stills of every major beat / live stage (`scripts/style_gallery.py`).
+> 3. **Gate 3 — Wait for Approval:** Only render video after the user approves the stills.
+> 4. **Engine-Truth & AI-Diffusion Honesty Rule:** Never fake a continuous physical transformation with static AI plates + parallax cuts (`Option C · Mix`). Conversely, **never promise pure Three.js/GLSL code will match AI video-diffusion character sakuga** (`Seedance`/`Kling`/`Wan`/`Veo` painterly anime fights) — name the real tool class honestly up front.
+> 5. **Process-Chain Law (No Skipped Steps):** Every formation/lifecycle film MUST list every intermediate physical state (*e.g., cloud → fragmentation → rotating flattened accretion disk → bipolar jets → T-Tauri clearing → main sequence → core exhaustion/giant → concentric shells → iron photodisintegration → shock stall → supernova fingers → collapse past TOV → event horizon*) and **visibly transition through them with conserved geometry/particles** — never fade out a cloud and pop in a ball.
+> 6. **3-Layer World Depth & Library-First Floor:** Never render one lone sphere inside an empty void. Use the repo's **actual 3D engines** (`lib/vendor/three.module.min.js` + `3d/three_post.js` `InstancedMesh` particles/debris/bloom, or `Blender 5.2+` `lib/blender5/`) instead of hand-typing bare monolithic fragment shaders, with foreground scale cues, multi-part midground hero, and atmospheric background parallax.
+> 7. **FreeLLMAPI Second-Opinion Rule (`references/freellmapi-consultation.md`):** Consult **at most 2–4 shortlisted specialist models** at `http://127.0.0.1:3001/v1` via `scripts/consult_freellmapi.py` (`FREELLMAPI_API_KEY`). **NEVER take their advice at face value** — verify every claim against live code, physics constants, and decoded frames.
 
 ## 0. Mandatory First Steps (Never Skip)
 

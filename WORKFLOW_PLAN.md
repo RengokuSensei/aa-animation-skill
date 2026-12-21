@@ -1,4 +1,4 @@
-# Master Video Production Plan & Hardware-Safe Operating Protocol (`v5.2`)
+# Master Video Production Plan & Hardware-Safe Operating Protocol (`v5.3`)
 
 Follow this exact 7-phase plan on **every** documentary, explainer, launch reel, or short so quality stays cinematic, the user approves the look early, and the laptop (**i7-11800H · GTX 1650 Max-Q 4 GB VRAM · 16 GB RAM**) never thrashes or runs out of VRAM.
 
@@ -66,6 +66,13 @@ See [`story/SKILL.md`](story/SKILL.md):
 Use **motivated cuts** and match every sentence to the single visual form that explains it fastest:
 
 > **ENGINE-TRUTH RULE (`v5.2` — Hard-Won Lesson):** Static AI images + `depthShot.js` 2.5D parallax + dark cuts **cannot** show a subject physically forming, peeling open, imploding, or warping space. Whenever the narration is a **continuous transformation** (e.g., *nebula → star → cutaway → supernova → black hole*), default to **One-Take Raymarched WebGL2 GLSL** (fast, `~3–4 min` @ `1080p24` on `4 GB` VRAM, zero cuts) or **Blender 5.2+ EEVEE**. Reserve `Option C · Mix` strictly for discrete multi-concept diagrams, posters, and archival plates.
+
+> **PROCESS-CHAIN & 3-LAYER WORLD FLOOR (`v5.3` — Benchmark Gap Fix):**
+> 1. **No Skipped Physical Stages:** Write an explicit transition chain table *before* coding. `motion_audit.py` only detects frozen pixels — it **cannot** catch jumping straight from a blurry nebula to a finished star, or popping from a dot ring straight into a black hole! Every stage must conserve matter, particles, radius, and angular momentum into the next.
+> 2. **No Lone Sphere in Empty Void:** Compare every preview still against `ref_1` multi-engine 3D benchmarks (foreground parallax/debris, rich multi-part midground geometry via `Three.js InstancedMesh` / `Blender 5.2+`, background atmospheric depth, rim light + selective bloom via `3d/three_post.js`).
+> 3. **Use Real Installed Libraries First:** Load `lib/vendor/three.module.min.js` + `3d/three_post.js` + `lib/motion_engine/stage_core.js` + `lib/vendor/katex.min.js` rather than hand-coding bare monolithic fragment shaders + plain `ctx.fillRect` labels.
+> 4. **Honest AI Video-Gen Boundary:** Full painterly anime character fights (like Seedance/Kling/Wan/Veo) require **diffusion I2V video-generation models** (`16–24+ GB` cloud VRAM or external API), **not** hand-coded Three.js scripts.
+> 5. **FreeLLMAPI Second-Opinion Check:** Optionally consult `2–3` shortlisted specialists via `scripts/consult_freellmapi.py` (`references/freellmapi-consultation.md`) — **treat output strictly as advisory hypotheses, never ground truth.**
 
 | What the Narration Is Doing | Best Visual Tool | Why It Beats Other Options |
 |---|---|---|
