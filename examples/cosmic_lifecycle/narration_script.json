@@ -1,0 +1,14 @@
+[
+  { "stage": 1,  "t0": 0.35,  "t1": 6.0,  "text": "It begins inside a cold molecular cloud, ten kelvin above absolute zero." },
+  { "stage": 2,  "t0": 6.20,  "t1": 12.0, "text": "Gravity fractures the filaments into dense spinning knots." },
+  { "stage": 3,  "t0": 12.20, "t1": 18.0, "text": "Angular momentum flattens infall into a glowing Keplerian disk." },
+  { "stage": 4,  "t0": 18.20, "t1": 24.0, "text": "Twisted magnetic fields fire collimated bipolar jets from both poles." },
+  { "stage": 5,  "t0": 24.20, "t1": 30.0, "text": "A violent T-Tauri wind sweeps away the natal cocoon." },
+  { "stage": 6,  "t0": 30.20, "t1": 36.0, "text": "Hydrogen fusion ignites, locking the star in hydrostatic balance." },
+  { "stage": 7,  "t0": 36.20, "t1": 42.0, "text": "As core fuel drains, the envelope swells into a red supergiant." },
+  { "stage": 8,  "t0": 42.20, "t1": 49.0, "text": "Seven concentric burning shells wrap around one dead iron core." },
+  { "stage": 9,  "t0": 49.15, "t1": 54.0, "text": "Iron absorbs energy and collapses while outer layers hang behind." },
+  { "stage": 10, "t0": 54.20, "t1": 59.0, "text": "Neutrinos drive an asymmetric shock wave bursting outward." },
+  { "stage": 11, "t0": 59.25, "t1": 65.5, "text": "Heavy elements scatter into deep space across molten filaments." },
+  { "stage": 12, "t0": 65.65, "t1": 72.0, "text": "Fallback matter crosses the horizon, bending light around pure shadow." }
+]

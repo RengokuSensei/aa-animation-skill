@@ -1,0 +1,21 @@
+{
+  "duration": 72.0,
+  "room_tone": [[0, 72.0]],
+  "cues": [
+    { "type": "pluck",         "t": 0.25,  "gain": 0.28 },
+    { "type": "whoosh_sub",    "t": 5.95,  "gain": 0.42 },
+    { "type": "whoosh_sub",    "t": 11.95, "gain": 0.42 },
+    { "type": "shimmer",       "t": 18.15, "gain": 0.34 },
+    { "type": "whoosh_sub",    "t": 23.95, "gain": 0.42 },
+    { "type": "shimmer",       "t": 30.15, "gain": 0.36 },
+    { "type": "whoosh_sub",    "t": 35.95, "gain": 0.38 },
+    { "type": "whoosh_sub",    "t": 41.95, "gain": 0.42 },
+    { "type": "heartbeat",     "t": 49.40, "gain": 0.45 },
+    { "type": "riser_stutter", "t": 53.95, "gain": 0.55 },
+    { "type": "impact_gated",  "t": 54.02, "gain": 0.72 },
+    { "type": "boom",          "t": 54.05, "gain": 0.62 },
+    { "type": "whoosh_sub",    "t": 59.05, "gain": 0.45 },
+    { "type": "drop",          "t": 65.50, "gain": 0.60 },
+    { "type": "pluck",         "t": 70.60, "gain": 0.30 }
+  ]
+}

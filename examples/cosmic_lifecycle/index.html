@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Cosmic Lifecycle Kit v5.4 — 12-Stage Example</title>
+<link rel="stylesheet" href="../../lib/vendor/fonts/cinema_fonts.css" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #05060a; color: #f0ebe1;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+  canvas#gl { display: block; width: 1920px; height: 1080px; position: absolute; inset: 0; }
+  svg#leaders {
+    position: absolute; inset: 0; width: 1920px; height: 1080px;
+    pointer-events: none;
+  }
+  #hud {
+    position: absolute; inset: 0; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 58px 92px 46px 92px;
+  }
+  .top-row { display: flex; justify-content: space-between; align-items: flex-start; }
+  .kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: rgba(240, 235, 225, 0.72);
+    font-variant-numeric: tabular-nums;
+  }
+  .title-block { max-width: 980px; }
+  .stage-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600; font-size: 64px; line-height: 1.02;
+    letter-spacing: -0.01em; color: #f5f0e6;
+    text-shadow: 0 2px 24px rgba(0,0,0,0.85);
+    margin-top: 8px;
+  }
+  .stage-sub {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 400; font-size: 30px; line-height: 1.25;
+    color: rgba(240, 235, 225, 0.80);
+    text-shadow: 0 2px 16px rgba(0,0,0,0.92);
+    margin-top: 8px;
+  }
+  .mode-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: rgba(240, 235, 225, 0.72);
+    border-top: 2px solid var(--accent, #38bdf8);
+    padding-top: 8px;
+  }
+  .bottom-bar { display: flex; align-items: center; gap: 22px; padding-bottom: 12px; }
+  .timeline { flex: 1; height: 2px; background: rgba(240, 235, 225, 0.18); position: relative; }
+  .timeline-fill { position: absolute; left: 0; top: -1px; height: 4px; background: var(--accent, #38bdf8); }
+  .tc {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px; color: rgba(240, 235, 225, 0.75);
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+</head>
+<body>
+<canvas id="gl" width="1920" height="1080"></canvas>
+<svg id="leaders" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="hud">
+  <div class="top-row">
+    <div class="title-block">
+      <div class="kicker" id="kicker">STAGE 01 / 12 · PROCESS CHAIN</div>
+      <div class="stage-title" id="stitle">Molecular Cloud</div>
+      <div class="stage-sub" id="ssub">Cold H₂ filaments · T ≈ 10 K</div>
+    </div>
+    <div class="mode-pill" id="modepill">B&amp;W INK + CYAN · THREE.JS</div>
+  </div>
+  <div class="bottom-bar">
+    <div class="timeline"><div class="timeline-fill" id="tfill"></div></div>
+    <div class="tc" id="tc">00.0s / 72.0s</div>
+  </div>
+</div>
+
+<script src="../../lib/motion_engine/stage_core.js"></script>
+<script type="module">
+  import { createCosmicLifecycle, TOTAL_DURATION, validateProcessChain } from '../../lib/three_kits/cosmic_lifecycle.js';
+
+  // Supported modes: ?mode=mono_cyan (default) | mono_crimson | mono_amber | full
+  const params = new URLSearchParams(location.search);
+  const colorMode = params.get('mode') || 'mono_cyan';
+  const accents = { full: '#ff9d42', mono_amber: '#f5931e', mono_crimson: '#e02a1e', mono_cyan: '#38bdf8' };
+  const isMono = colorMode.startsWith('mono_');
+  const accentHex = accents[colorMode] || '#38bdf8';
+  document.documentElement.style.setProperty('--accent', accentHex);
+
+  const kit = createCosmicLifecycle(document.getElementById('gl'), {
+    width: 1920, height: 1080, colorMode, dpr: 1, samples: 0,
+  });
+
+  const elKicker = document.getElementById('kicker');
+  const elTitle = document.getElementById('stitle');
+  const elSub = document.getElementById('ssub');
+  const elMode = document.getElementById('modepill');
+  const elFill = document.getElementById('tfill');
+  const elTc = document.getElementById('tc');
+  const svgLeaders = document.getElementById('leaders');
+
+  elMode.textContent = isMono ? `B&W INK + ${colorMode.slice(5).toUpperCase()} · THREE.JS` : 'FULL COLOR · THREE.JS';
+
+  function drawLeaders(anchors) {
+    while (svgLeaders.firstChild) svgLeaders.removeChild(svgLeaders.firstChild);
+    if (!anchors.length) return;
+    const sorted = [...anchors].filter((a) => a.visible).sort((a, b) => a.y - b.y);
+    const ns = 'http://www.w3.org/2000/svg';
+    const startY = 235;
+    const stepY = 78;
+    sorted.forEach((a, idx) => {
+      const isCore = a.id === 'Fe';
+      const strokeCol = isMono ? (isCore ? accentHex : '#a4a6aa') : a.color;
+      const textCol = isMono && isCore ? '#f5f0e6' : '#dcd7cc';
+      const ly = startY + idx * stepY;
+      const lx = 1380;
+      const elbowX = Math.min(lx - 38, Math.max(a.x + 48, 1210));
+      const p = document.createElementNS(ns, 'polyline');
+      p.setAttribute('points', `${a.x.toFixed(1)},${a.y.toFixed(1)} ${elbowX.toFixed(1)},${ly.toFixed(1)} ${(lx - 10).toFixed(1)},${ly.toFixed(1)}`);
+      p.setAttribute('fill', 'none');
+      p.setAttribute('stroke', strokeCol);
+      p.setAttribute('stroke-width', isCore ? '2.5' : '1.7');
+      p.setAttribute('stroke-opacity', isCore ? '0.98' : '0.82');
+      svgLeaders.appendChild(p);
+
+      const dot = document.createElementNS(ns, 'circle');
+      dot.setAttribute('cx', a.x.toFixed(1));
+      dot.setAttribute('cy', a.y.toFixed(1));
+      dot.setAttribute('r', isCore ? '6' : '4.5');
+      dot.setAttribute('fill', strokeCol);
+      svgLeaders.appendChild(dot);
+
+      const txt = document.createElementNS(ns, 'text');
+      txt.setAttribute('x', lx.toFixed(1));
+      txt.setAttribute('y', (ly + 8).toFixed(1));
+      txt.setAttribute('fill', textCol);
+      txt.setAttribute('font-family', 'JetBrains Mono, monospace');
+      txt.setAttribute('font-size', '26');
+      txt.setAttribute('font-weight', isCore ? '700' : '500');
+      txt.textContent = `${a.label}  ·  ${a.name}`;
+      svgLeaders.appendChild(txt);
+    });
+  }
+
+  window.FPS = 24;
+  window.DUR = TOTAL_DURATION;
+  window.PROCESS_CHAIN_CHECK = validateProcessChain(kit.PROCESS_CHAIN);
+  window.seek = (t) => {
+    const stage = kit.seek(t);
+    elKicker.textContent = `STAGE ${String(stage.index).padStart(2, '0')} / 12 · PROCESS CHAIN`;
+    elTitle.textContent = stage.title;
+    elSub.textContent = stage.sub;
+    elFill.style.width = `${Math.min(100, Math.max(0, (t / TOTAL_DURATION) * 100)).toFixed(2)}%`;
+    elTc.textContent = `${t.toFixed(1).padStart(4, '0')}s / ${TOTAL_DURATION.toFixed(1)}s`;
+    drawLeaders(kit.getProjectedAnchors());
+  };
+  window.TEXTS = (t) => {
+    const s = kit.getStageAt(t);
+    return [
+      { id: 'title', text: s.title, x0: 92, y0: 82, x1: 1020, y1: 170 },
+      { id: 'sub',   text: s.sub,   x0: 92, y0: 176, x1: 1020, y1: 230 },
+    ];
+  };
+
+  await document.fonts.ready;
+  window.seek(parseFloat(params.get('t') || '0.5'));
+  window.READY = true;
+</script>
+</body>
+</html>
