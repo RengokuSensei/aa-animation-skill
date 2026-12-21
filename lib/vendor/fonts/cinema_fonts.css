@@ -1,0 +1,33 @@
+/* Offline Latin Cinema Fonts (SIL Open Font License 1.1) — Space Grotesk, Cormorant Garamond, JetBrains Mono */
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: block;
+  src: url('./SpaceGrotesk-Variable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: block;
+  src: url('./CormorantGaramond-Variable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: block;
+  src: url('./CormorantGaramond-Italic-Variable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: block;
+  src: url('./JetBrainsMono-Variable.woff2') format('woff2');
+}

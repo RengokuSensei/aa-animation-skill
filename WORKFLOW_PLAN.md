@@ -35,7 +35,7 @@ See [`story/SKILL.md`](story/SKILL.md):
 ## Phase 2 — Color-Mode Ask, Closed Color Script & Mandatory 3-Gate Approval
 
 > **PERMANENT 3-GATE USER LAW (NON-NEGOTIABLE):**
-> 1. **Gate 1 — Ask Color Mode BEFORE Trial Images:** Always ask the user first whether this project should be **B&W Chiaroscuro Ink + 1 Accent Color** (`mono_crimson` / `mono_amber` / `mono_cyan`, `1–5%` accent pixels) **OR Normal Full-Color**.
+> 1. **Gate 1 — Ask Color Mode BEFORE ANY Preview (ZERO EXCEPTIONS):** Even for kit demos, smoke-tests, or `style_gallery.py` preview sheets, always ask first: **Normal Full-Color** OR **B&W Chiaroscuro Ink + 1 Accent Color** (`mono_crimson` / `mono_amber` / `mono_cyan`, matched to `/mnt/adi/send.recive/ai img style/` with **`1–5%` spot-accent pixels** and zero sepia/tinted wash).
 > 2. **Gate 2 — Show Rendered Preview Images BEFORE Any Video:** Generate and show still images of every major beat (never jump straight to video).
 > 3. **Gate 3 — Render Video ONLY After Approval:** Proceed to full video rendering only once the user likes the shown stills (or after revising them).
 

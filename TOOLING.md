@@ -3,7 +3,7 @@
 Machine baseline verified for local rendering (read only when hitting GPU/encoder/runtime limits):
 
 ## 1. Graphics & VRAM Ceiling (GTX 1650 Mobile Max-Q, 4 GB VRAM)
-- Run `python3 scripts/gpu_vram_guard.py --engine blender` (or `comfy_moge_depth`, `playwright_webgl`, `ffmpeg`) before heavy runs.
+- Run `python3 scripts/gpu_vram_guard.py --engine blender` (or `threejs`, `webgl2_depthshot`, `canvas2d`, `comfy_moge_depth`) before heavy runs.
 - Limits enforced by `micro_4gb` tier: `max_tex_px = 2048`, `eevee_samples = 24`, `playwright_workers = 3`, `shutter_subframes = 4`, FFmpeg `-threads 10`.
 - Terminate orphaned Blender processes (`pgrep blender`) cleanly after batch runs.
 

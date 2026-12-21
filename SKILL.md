@@ -14,7 +14,7 @@ description: >-
 **A script that exits `0` is NOT a finished film. The decoded frames, unbroken physical causality, layered 3D world depth, readable hold times, transition seams, and mixed audio are the product.**
 
 > **PERMANENT STUDIO LAWS (`v5.3`):**
-> 1. **Gate 1 — Ask Color Mode First:** Before generating **any** trial images or video, ask: **B&W Chiaroscuro Ink + 1 Accent Color** (`mono_crimson` / `mono_amber` / `mono_cyan`, `1–5%` accent pixels) **OR Normal Full-Color**?
+> 1. **Gate 1 — Ask Color Mode First (ZERO EXCEPTIONS):** Before rendering **any** preview sheet, kit demo, smoke-test gallery, trial image, or video, ask: **Normal Full-Color** OR **B&W Chiaroscuro Ink + 1 Accent Color** (`mono_crimson` / `mono_amber` / `mono_cyan`, matching `/mnt/adi/send.recive/ai img style/`: pure ink-black `#050506` + bone parchment `#EFEAE0` + engraving cross-hatching + **only `1–5%` spot-accent pixels**, zero sepia sky washes)? If B&W, confirm which single accent hue (`crimson` default, `amber`, or `cyan`).
 > 2. **Gate 2 — Show Preview Images First:** Render preview stills of every major beat / live stage (`scripts/style_gallery.py`).
 > 3. **Gate 3 — Wait for Approval:** Only render video after the user approves the stills.
 > 4. **Engine-Truth & AI-Diffusion Honesty Rule:** Never fake a continuous physical transformation with static AI plates + parallax cuts (`Option C · Mix`). Conversely, **never promise pure Three.js/GLSL code will match AI video-diffusion character sakuga** (`Seedance`/`Kling`/`Wan`/`Veo` painterly anime fights) — name the real tool class honestly up front.
@@ -54,7 +54,7 @@ Read [`WORKFLOW_PLAN.md`](WORKFLOW_PLAN.md) before starting any video:
 ## 3. Core CLI Loop
 
 ```bash
-python3 .agents/skills/aa-animation-skill/scripts/gpu_vram_guard.py --engine playwright_webgl
+python3 .agents/skills/aa-animation-skill/scripts/gpu_vram_guard.py --engine threejs
 python3 .agents/skills/aa-animation-skill/scripts/style_gallery.py --item "A · Ink" a.png --item "B · 3D" b.png --out out/style_options.png
 python3 .agents/skills/aa-animation-skill/scripts/render_seek.py scene.html --layout-check
 python3 .agents/skills/aa-animation-skill/scripts/render_seek.py scene.html --workprint --render out/workprint.mp4 --audio slice.wav
