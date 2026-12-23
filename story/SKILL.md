@@ -7,6 +7,8 @@ description: Story-making, fact-checking, anti-cliché ideation, Vox/3b1b/cartoo
 
 Read **before** writing any narration script, storyboard, or animation code.
 
+> **Mandatory script prose & storytelling gate:** Read [`references/storytelling-and-humanizer-rules.md`](../references/storytelling-and-humanizer-rules.md) before drafting or editing any narration script (covers **But / Therefore** causal chaining, **Information Gap** openings with zero cliché hooks/recaps, **Anecdote + Reflection**, **Dual-Script Hinglish**, and **`blader/humanizer` v5.0.2** anti-AI rules + lint check).
+
 ## 1. Story & Concept First
 
 | Goal | Pattern Source | Concrete Rule |

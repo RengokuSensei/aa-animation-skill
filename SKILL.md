@@ -1,15 +1,17 @@
 ---
 name: aa-animation-skill
 description: >-
-  AA Animation Skill v5.3 — Quality-gated multi-engine code-to-film studio
+  AA Animation Skill v5.5 — Quality-gated multi-engine code-to-film studio
   organized cleanly into WORKFLOW_PLAN.md, story/, 2d/, 3d/, audio/, qc/, and
   sourcing/. Always checks assets/hardware first, enforces the 3-Gate Law,
   Engine-Truth Rule, Process-Chain Law (no skipped intermediate physics),
   3-Layer World Depth Floor (no lone sphere in void), real Three.js/Blender
-  library utilization, and critical-review consultation via freellmapi.service.
+  library utilization, verified 52-repo Capability Atlas + Freefield cloud-GPU
+  & Ingredients-mode sakuga routing, and critical-review consultation via
+  freellmapi.service.
 ---
 
-# AA Animation Skill v5.3
+# AA Animation Skill v5.5
 
 **A script that exits `0` is NOT a finished film. The decoded frames, unbroken physical causality, layered 3D world depth, readable hold times, transition seams, and mixed audio are the product.**
 
@@ -39,7 +41,8 @@ Read [`WORKFLOW_PLAN.md`](WORKFLOW_PLAN.md) before starting any video:
 | **3D Scenes, CAD, Rigging, DoF Post, 2D-in-3D, 2.5D** | [`3d/SKILL.md`](3d/SKILL.md) | `Blender 5.2+` (`keep-warm` shader haze & audit), `Three.js` + `three_post.js`, `claude-animated-shorts`, `depthShot`, `Sculta`/`Hullyeah`/`BoneDry` |
 | **Narration, Voice, Foley Physics, Score & Sync** | [`audio/SKILL.md`](audio/SKILL.md) | `Kokoro` ONNX exact duration TTS, `VoiceStudio`, `WhisperX`, `build_sfx.py` (`21` cues + `pluck`), `moment_finder.py --fine`, `keep-warm` key-shift |
 | **Visual/Temporal QC, Anti-PPT, Readcheck & MP4 Gates** | [`qc/SKILL.md`](qc/SKILL.md) | `render_seek.py` (`--layout-check` + `readcheck`), `flash_check.py`, `motion_audit.py`, `slop_lint.py`, `probe_mp4.sh`, *Look-Name-Change* |
-| **Open-Weights Local/Cloud Models & CC Sourcing** | [`references/huggingface-models.md`](references/huggingface-models.md) & [`sourcing/openverse_fetch.py`](sourcing/openverse_fetch.py) | Local `4 GB` vs Cloud `6–24+ GB` (`TRELLIS`, `Hunyuan3D-2`, `UniRig`, `HY-Motion`, `PartPacker`), Openverse CC + `CREDITS.md` |
+| **Open-Weights Local/Cloud Models & CC Sourcing** | [`references/huggingface-models.md`](references/huggingface-models.md), [`references/freefield-and-ai-video-routing.md`](references/freefield-and-ai-video-routing.md) & [`sourcing/openverse_fetch.py`](sourcing/openverse_fetch.py) | Local `4 GB` vs Cloud `15–24+ GB` (`freefield` `genjutsu`/`mixed-media`/`camera-moves`, `TRELLIS`, `Hunyuan3D-2`, `UniRig`, `HY-Motion`), unpinned `Ingredients`-mode sakuga rules, Openverse CC |
+| **Complete 52-Repo Capability Atlas** | [`references/repo-capability-atlas.md`](references/repo-capability-atlas.md) | Verified audit of every local clone (`three-quarks`, `react-three-rapier`, `effectcraft`, `OpenMontage`, `Orkas-VideoStudio`, `lemo-opuscar` 99 styles, `anidoodle` 32 styles, `Clipwing-skills`, `remotion-skills`, `factory-skill`) |
 | **Dual Scroll-Film Web Companion** | [`../aa-web-skill/references/scrolltide-motion.md`](../aa-web-skill/references/scrolltide-motion.md) | `scrolltide/ai-studio-skill` pinned scroll films & interactive web lessons |
 
 ## 2. Six Non-Negotiable Craft Floors
