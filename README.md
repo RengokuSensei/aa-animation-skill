@@ -4,26 +4,22 @@ A local-first, quality-gated, multi-engine **code-to-film studio skill** for reu
 
 ---
 
-## Showcase Trailer (`v5.4` · `B&W Ink + Cyan` · Three.js)
+## Showcase (`v5.8.1` · Normal Full-Color · Three.js + `OpenIK3D`)
 
-[![Cosmic Lifecycle — B&W Chiaroscuro Ink + Cyan (Three.js v5.4)](assets/trailer_v54_preview.webp)](https://github.com/RengokuSensei/aa-animation-skill/releases/download/v5.4.0/cosmic_lifecycle_mono_cyan_1080p24.mp4)
+[![Joseph von Fraunhofer 1814 Workshop — Three.js + human_actor_3d.js (v5.8.1)](assets/ep02_act01_threejs_preview.webp)](https://github.com/RengokuSensei/aa-animation-skill/releases/download/v5.8.1/EP02_ACT01_THREEJS_20S_PROTOTYPE_1080P.mp4)
 
-- **Watch / Download Full `1080p24` Master (`72.0s`, `49.6 MiB`, `h264`, `yuv420p`, `bt709`, `+faststart`, `aac 48 kHz`, `-14.5 LUFS`, `TP=-1.7 dBFS`, `+19.2 dB` VO margin):**  
-  https://github.com/RengokuSensei/aa-animation-skill/releases/download/v5.4.0/cosmic_lifecycle_mono_cyan_1080p24.mp4
-- **What Changed vs. Earlier Single-File Shaders:** Built on the repo's real installed stack (`lib/three_kits/cosmic_lifecycle.js` + `three.module.min.js` + `3d/three_post.js` CoC bokeh DoF & dual-pass bloom + `lib/motion_engine/stage_core.js` + bundled OFL cinema fonts). Every intermediate physical state flows across **12 conserved stages** with **15,000 dual-population GPU particles** (soft gas puffs + crisp sparks), dark sightline-cleared 3D shards, procedural **45° woodcut cross-hatching** (`inkHatch`), and strictly **neutral B&W ink + single spot cyan** (`#38BDF8`, `≤ 3.1%` chromatic pixels).
+- **Watch / Download `1080p30` Master (`20.0s`, `10.3 MiB`, `h264`, `yuv420p`, `bt709`, `aac 48 kHz`, `-13.8 LUFS`, `TP=-1.7 dBFS`):**  
+  https://github.com/RengokuSensei/aa-animation-skill/releases/download/v5.8.1/EP02_ACT01_THREEJS_20S_PROTOTYPE_1080P.mp4
+- **Active Engine Stack:** `lib/vendor/three.module.min.js` + `3d/three_post.js` (Circle-of-Confusion bokeh DoF, dual-pass bloom, ACES Filmic) + `lib/three_kits/human_actor_3d.js` driven by `lib/motion_engine/openik_3d.js` two-bone arm IK + procedural walnut/plaster/brass PBR textures + bundled offline OFL cinema fonts (`Space Grotesk`, `Cormorant Garamond`, `JetBrains Mono`). Renders at ~`14.6 fps` @ `1080p30` on a `4 GB` GTX 1650 Max-Q.
 
-![All 12 Conserved Astrophysical Stages — Decoded 1080p24 Master Contact Sheet](assets/trailer_v54_stages.jpg)
+![EP02 Act 1 Fraunhofer 1814 Three.js Showcase — Decoded 1080p30 Contact Sheet](assets/ep02_act01_threejs_sheet.jpg)
 
 | Gate | Result | Measured Details |
 |---|---|---|
-| **`flash_check.py`** | **PASS** | `1728` frames @ `24 fps` · `mean_luma=24.4` · `max_luma=48.4` · zero unwanted flashes |
-| **`motion_audit.py`** | **PASS** | **`0.0%` still ratio** · **`0.00s` longest frozen stretch** · `median delta=3.78` · `max=20.73` |
-| **`slop_lint.py`** | **PASS** | `indigo_slop=0.0%` · `end_hold=0.0s` · `flat_max=0` · `cuts=[42.67]` |
-| **`probe_mp4.sh`** | **PASS** | `1920×1080` · `h264` · `yuv420p` · `bt709` (`tv`) · `24/1` · `0` black segments · **`I=-14.5 LUFS`** · **`TP=-1.7 dBFS`** |
-| **Chromatic Accent Share** | **PASS** | `0.05%` (`0s`) · `3.07%` (`21s`) · `0.59%` (`45.5s`) · `2.64%` (`56.5s`) · `1.28%` (`69s`) · `1.26%` (`71.8s`) |
-| **Anti-PPT Check** | **PASS** | `0` faded slide `<section>` tags · `LAYOUT_CHECK: CLEAN (289 timestamps, 24 readcheck texts)` |
-
-> **Honest Craft Notes:** At `42.6s`, there is a single dim transitional frame (`< 0.2s`) where the red supergiant swaps to the cutaway shell mesh, and the right-column cutaway leader labels sort top-to-bottom by screen Y (`O, Si, Ne, C, Fe-56, He, H`). Both are logged in [`references/lessons-learned-v54.md`](references/lessons-learned-v54.md) as `v5.5` polish items.
+| **`probe_mp4.sh`** | **PASS** | `1920×1080` · `h264` · `yuv420p` · `bt709` (`tv`) · `30/1` · `0` black segments · **`I=-13.8 LUFS`** · **`TP=-1.7 dBFS`** |
+| **`flash_check.py`** | **PASS** | `600` frames @ `30.00 fps` · `mean_luma=84.8` · `max_luma=166.1` · zero unwanted flashes |
+| **`motion_audit.py`** | **PASS** | **`0.0%` still ratio** · **`0.00s` longest frozen stretch** · `median delta=3.89` · `max=115.24` |
+| **Scene Cuts** | **CLEAN** | Motivated cuts detected at `4.83s`, `11.17s`, `15.00s` (wide → knob reach → spectrum wall → brass loupe) |
 
 ---
 
