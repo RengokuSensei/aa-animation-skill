@@ -1,4 +1,4 @@
-# AA Animation Skill (`aa-animation-skill` v5.4)
+# AA Animation Skill (`aa-animation-skill` v5.7)
 
 A local-first, quality-gated, multi-engine **code-to-film studio skill** for reusable Three.js + CoC DoF/Bloom simulations, Blender 5.2/5.3 EEVEE `AgX` scenes, `p5.brush` painterly 2D, isometric/exploded diagrams, `depthShot.js` 2.5D parallax, local `Kokoro-82M` narration + `earshot` procedural foley, offline OFL cinema fonts, and broadcast **`1920×1080` BT.709 H.264 MP4** delivery — engineered to run safely inside **`4 GB` laptop VRAM**.
 
@@ -27,7 +27,7 @@ A local-first, quality-gated, multi-engine **code-to-film studio skill** for reu
 
 ---
 
-## Core Studio Laws (`v5.4`)
+## Core Studio Laws (`v5.7`)
 
 1. **Gate 1 — Ask Color Mode First (Zero Exceptions):** Before rendering **any** preview sheet, kit demo, trial image, or video, ask: **Normal Full-Color** OR **B&W Chiaroscuro Ink + 1 Accent Color** (`mono_crimson` / `mono_amber` / `mono_cyan`, `1–5%` chromatic pixels, zero sepia sky washes).
 2. **Gate 2 — Show Preview Stills First:** Render keyframes of every major stage into a picker sheet via `scripts/style_gallery.py`.
@@ -36,6 +36,9 @@ A local-first, quality-gated, multi-engine **code-to-film studio skill** for reu
 5. **3-Layer World Depth & Library-First Floor:** Never render one lone sphere inside an empty void. Reuse `Three.js` + `three_post.js` + `StageCore` or `Blender 5.2/5.3` (`lib/blender5/`) with foreground bokeh cues, multi-part midground hero, and atmospheric background depth.
 6. **Engine-Truth & AI-Diffusion Honesty Rule:** Continuous physical transforms use **Three.js / GLSL / Blender 3D** (not static AI slides). Conversely, painterly anime character sakuga requires **diffusion I2V video-gen models** (`16–24+ GB` cloud VRAM or external API) — never pretend pure Three.js replaces them.
 7. **FreeLLMAPI Second-Opinion Rule:** Optionally consult `≤ 4` shortlisted specialist models via `scripts/consult_freellmapi.py` (`FREELLMAPI_API_KEY`). **Never take advice at face value** — verify every claim locally.
+8. **Audio-Locked Beat Sync & Zero-Drift Law (`v5.6`):** Never use hand-guessed `w:` weights across a narration stem; anchor every named object/year/discovery inside `clauses.json` from exact silence/WhisperX timestamps (`±1.0s`).
+9. **Character-Driven Story Staging Law (`v5.6`):** Never hold bare bars/diagrams `> 12–15s` in a human story — stage scenes with the modular 2-bone IK `CharRig` (`lib/motion_engine/character/`), `Shutter 36`, and `dynamic-article` callouts.
+10. **Visual Comprehension & Mute-Test Law (`v5.7`):** Watch every preview **with audio OFF**. Show a meaningful causal change every `2–4s`, draw every noun promised in a fact badge, pass the `360px` phone-scale check, and use cross-engine OpenIK (`openik_3d.js` + `openik_rig.py`) for articulated 3D motion ([`references/visual-comprehension-and-sync.md`](references/visual-comprehension-and-sync.md)).
 
 ---
 
@@ -146,19 +149,21 @@ Using aa-animation-skill v5.4, build a 60-72s 1920x1080 animation on [TOPIC].
 
 ---
 
-## Repository Map (`v5.4`)
+## Repository Map (`v5.7`)
 
 | Path | Purpose |
 |---|---|
-| [`SKILL.md`](SKILL.md) · [`WORKFLOW_PLAN.md`](WORKFLOW_PLAN.md) · [`TOOLING.md`](TOOLING.md) | Top-level router, 7-phase plan, Gate-1/2/3 laws & laptop compute limits |
+| [`SKILL.md`](SKILL.md) · [`WORKFLOW_PLAN.md`](WORKFLOW_PLAN.md) · [`TOOLING.md`](TOOLING.md) | Top-level router, 7-phase plan, 10 studio laws & laptop compute limits |
 | [`lib/three_kits/cosmic_lifecycle.js`](lib/three_kits/cosmic_lifecycle.js) | Reusable 12-stage conserved Three.js + `three_post.js` kit (`mono_cyan`/`crimson`/`amber`/`full`) |
 | [`examples/cosmic_lifecycle/`](examples/cosmic_lifecycle/) | Ready-to-render trailer harness (`index.html`, `cues.json`, `narration_script.json`) |
 | [`lib/vendor/fonts/`](lib/vendor/fonts/) | Offline OFL fonts (`Space Grotesk`, `Cormorant Garamond`, `JetBrains Mono`) + KaTeX/Devanagari |
-| [`lib/motion_engine/`](lib/motion_engine/) | `stage_core.js`, `depthshot.js`, `diagram_kit.js`, `cartoon_rig.js`, `doodle_rig.js` |
+| [`lib/motion_engine/`](lib/motion_engine/) | `stage_core.js`, `depthshot.js`, `diagram_kit.js`, `cartoon_rig.js`, `doodle_rig.js`, **`openik_3d.js`** (MIT OpenIK port: TwoBone/FABRIK/CCD/Multi-FABRIK + Hinge/BallSocket limits), **`character/`** (modular 2-bone IK `CharRig`) |
 | [`3d/three_post.js`](3d/three_post.js) · [`3d/cad_mesh_bridge.py`](3d/cad_mesh_bridge.py) | Physical CoC bokeh/bloom/ACES pipeline & WASM CAD/rigging bridge |
-| [`lib/blender5/`](lib/blender5/) | Blender `5.2/5.3` `scene_core.py` (`AgX`, closed-form haze, GN builder) & `anim_curves.py` |
+| [`lib/blender5/`](lib/blender5/) | Blender `5.2/5.3` `scene_core.py` (`AgX`, closed-form haze, GN builder), `anim_curves.py`, & **`openik_rig.py`** (OpenIK constraints + channelbag FABRIK baker) |
 | [`story/`](story/SKILL.md) · [`2d/`](2d/SKILL.md) · [`3d/`](3d/SKILL.md) · [`audio/`](audio/SKILL.md) · [`qc/`](qc/SKILL.md) | Progressive domain playbooks (read only what the shot needs) |
 | [`scripts/`](scripts/) | `render_seek.py`, `style_gallery.py`, `build_sfx.py`, `extract_audio_slice.py`, `gpu_vram_guard.py`, `consult_freellmapi.py`, `flash_check.py`, `motion_audit.py`, `slop_lint.py`, `probe_mp4.sh`, `contact_sheet.sh` |
+| [`references/visual-comprehension-and-sync.md`](references/visual-comprehension-and-sync.md) | EP02 Act 1 post-mortem, `clauses.json` schema, 6 Mute-Test rules & dual IK routing |
+| [`references/repo-capability-atlas.md`](references/repo-capability-atlas.md) · [`references/curated-sites-and-resources.md`](references/curated-sites-and-resources.md) | Verified `61`-clone capability atlas + live interactive demo sites & labs |
 | [`references/lessons-learned-v54.md`](references/lessons-learned-v54.md) | Post-mortem engineering notes from building & debugging the `v5.4` master |
 | [`references/freellmapi-consultation.md`](references/freellmapi-consultation.md) | Budgeted `≤ 4`-model second-opinion protocol & specialist shortlist |
 | [`references/huggingface-models.md`](references/huggingface-models.md) | Local `4 GB` vs. cloud `6–24+ GB` open-weights model matrix |

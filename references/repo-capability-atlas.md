@@ -1,6 +1,6 @@
-# Verified Source Repo Capability Atlas (`52` Local Clones · `aa-animation-skill` v5.5)
+# Verified Source Repo Capability Atlas (`61` Local Clones · `aa-animation-skill` v5.7)
 
-Audited directly against `/home/aditya/studio_repos/aa_animation_sources/` (`52` directories) and `references/upstream_watchlist.json` (`91` tracked entries). This prevents overlooking installed tools during production planning.
+Audited directly against `/home/aditya/studio_repos/aa_animation_sources/` (`61` non-empty directories) and `references/upstream_watchlist.json` (`101` tracked entries). This prevents overlooking installed tools during production planning.
 
 > **Mis-cloned directory alert (do NOT use):**
 > - `bondery/` — unrelated personal CRM (typo); use **`bonedry/`** (pure-Rust headless rigging/kinematics).
@@ -75,3 +75,64 @@ Audited directly against `/home/aditya/studio_repos/aa_animation_sources/` (`52`
 
 ## Watchlist-Only (Not Cloned Locally — Patterns Distilled)
 Includes `blixvip/html-anime` (24fps cel/sakuga rules), `scrolltide/ai-studio-skill`, `blader/humanizer` (`v5.0.2`), `cathrynlavery/diagram-design`, `Aaryan1524/Visualize`, `debpalash/VoiceStudio` (AGPL-3.0), `mrdoob/three.js` (vendored minified in `lib/vendor/`), `ManimCommunity/manim`, `motion-canvas/motion-canvas`, `remotion-dev/remotion`, `ahujasid/mcp-for-blender`, and heavy cloud 3D/motion models (`TRELLIS`, `Hunyuan3D-2`, `PartPacker`, `UniRig`, `HY-Motion-1.0`, `HunyuanWorld-1.0`, `sam-3d-objects`).
+
+## 6. Newly Added in `v5.6` (2026-12-24 — User-Fed Repos & Character Rig Ecosystem)
+
+### Local Clones Verified in `/home/aditya/studio_repos/aa_animation_sources/`
+| Repo | Size / Files | Real Capability | Wiring |
+|---|---|---|---|
+| **`shutter`** (`shutter-motion/shutter`, MIT) | `8.7 MB` / `81` files | **36 pure-code CSS3D/SVG motion templates** (`templates/{1..5}-*.html`, `window.renderAt(t)`) + **6 decoupled themes** (`ivory-bronze`, `obsidian-champagne`, `glacier-silver`, etc.) — optical blade wipes, 6-blade iris shutter, Z-depth peel, odometer, radar sweep, causal topology | Read target `templates/*.html` directly for Act 1–8 upgrades! |
+| **`dynamic-article`** (`parkavenue9639/dynamic-article`) | `4.3 MB` / `40` files | Deterministic 24s `window.seek(t)` editorial explainer syncing prose highlights directly to SVG nodes (`prose` preprint / `schematic` material / `hybrid`) + `scripts/check.py` | Ideal for explaining scientific papers/notes (Saha 1920, Payne 1925, Asplund 2021)! |
+| **`motion-prompts`** (`maning636/motion-prompts`) | `31 MB` / `713` files | **600 free motion prompts** + **10 runnable HTML templates** & preview GIFs *(full 1,047 template pack lives online)* | Reference prompt library for transition/card choreography |
+| **`gpt6-html-video-skill`** (`maeheelam-beep/gpt6-html-video-skill`) | `8.7 MB` | `skills/video-director/SKILL.md` + `examples/{typography,interface}/film.js` + `render.mjs` seekable HTML-to-MP4 director harness | Reference patterns for clean `render(t)` timing |
+| **`ai-video-gen`** (`Songhonglei/ai-video-gen`) | `4.9 MB` / `92` files | Next.js HTML/image storyboard agent architecture with single-shot regen & resume | Architectural reference |
+| **`YouTube-AI-Motion-Graphics`** (`sirioberati/YouTube-AI-Motion-Graphics`) | `20 MB` / `229` files | YouTube motion-graphics studio: `AGENTS.md`, `boards/`, `prompts/`, `skills/`, `tools/`, `checks.md`, `START-HERE.md` | Cloned & ready for beat boards + QC checks! |
+| *API-audited online (no local bloat):* | — | `blixvip/html-anime` (`36.7 MB`, MIT) & `nolangz/skills` (`58.4 MB`) — see Section 7 below & [`curated-sites-and-resources.md`](curated-sites-and-resources.md) | Confirmed live + full trees audited |
+
+### Built-In Modular Character Rig (`lib/motion_engine/character/`)
+- **`ik.js`** — analytic 2-bone IK solver (`solve2BoneIK`), `onTwos(t, 12)` cel boil, `blendPose`, damped `followTrail` spring wave
+- **`parts.js`** — isolated body-part functions (`drawLeg`, `drawTorso`, `drawArm`, `drawHead`, `drawProp`, `drawScarfOrTail`) with rim-light cel shading, blinks, gaze tracking, talk visemes, and period hats/props (`prism`, `flame`, `glassPlate`, `notebook`, `pointer`, `chalk`, `telescope`, `foilCoil`)
+- **`presets.js`** — 11 reusable historical scientist rigs (`fraunhofer`, `kirchhoff`, `bunsen`, `draper`, `janssen`, `saha`, `payne`, `russell`, `leighton`, `fossat`, `narrator`)
+- **`motions.js`** — composable IK motion clips (`idle`, `walk`, `inspect_prism`, `burn_flame`, `hold_plate`, `peer_scope`, `point_sky`, `write_board`, `eureka`, `debate`)
+- **`index.js`** — unified `CharRig.draw(ctx, { who, action, x, y, scale, facing, t, twos, speaking, monoAccent })` supporting both **Normal Full-Color** and **Gate-1 B&W + 1 Accent**!
+
+### External Character Rig & NVIDIA Motion Ecosystem (Reference / Cloud Tier)
+| Repo | Tier | Role |
+|---|---|---|
+| **`nv-tlabs/kimodo`** (NVIDIA Research) | Cloud CUDA | Kinematic motion diffusion (text + waypoints + keyframes → SOMA / SMPL-X `.npz`) |
+| **`NVlabs/ProtoMotions`** (NVIDIA) | Cloud CUDA | Physics-based character simulation & RL retargeting (Newton / MuJoCo / IsaacLab) |
+| **`NVIDIA/Audio2Face-3D-Training-Framework`** | Cloud CUDA | Audio-driven 3D facial animation & lip-sync SDK + Maya/UE plugins |
+| **`nv-tlabs/ardy`** & **`NVlabs/motionbricks`** | Cloud CUDA | Real-time continuous steering & modular motion primitives |
+| **`rigby2d/rigby2d`**, **`1j01/skele2d`**, **`iduu/grokbot-animation`** | Local JS/SVG | Open-source 2D skeletal rigging, IK, and procedural SVG animation blueprints |
+| **`wrong-nebula/bonedry`** *(already cloned locally!)* | Local WASM (`0` VRAM) | Pure-Rust 2D/3D rigging, SDLS IK, XPBD cloth, swept collision lint & `.anim.svg`/`.spine.json` export |
+
+---
+
+## 7. Newly Added in `v5.7` (2026-12-24 — OpenIK Ports, Story-Craft Repos & Live Site Atlas)
+
+See [`curated-sites-and-resources.md`](curated-sites-and-resources.md) for all verified live demo URLs and [`visual-comprehension-and-sync.md`](visual-comprehension-and-sync.md) for the Mute-Test & `clauses.json` law.
+
+### Newly Cloned Local Repos (`5` Compact Code Repos — Total `61` Local Clones)
+| Repo | Size / Files / HEAD | Real Capability | Wiring |
+|---|---|---|---|
+| **`openik-unity`** (`WouterApts/openik-unity`, MIT) | `8.2 MB` / `290` files / `0233c65` | FABRIK, CCD, Damped Least-Squares Jacobian, Multi-FABRIK tree, Two-Bone IK with pole + soft reach, Hinge, elliptical Ball-Socket swing/twist, Slider constraints | **Ported natively!** → `lib/motion_engine/openik_3d.js` (Three.js/JS), `character/ik.js` (`softenReach`), & `lib/blender5/openik_rig.py` (Blender 5.2+) |
+| **`animate`** (`cth9191/animate`, MIT) | `19 MB` / `114` files / `7e5eb56` | **7 style plug-ins** (`cut-paper`, `crosshatch`, `riso`, `sketchbook`, `math`, `pixel`, `isometric`), `craft.md`, `grammar/{STORY,FRAME,FORMATS}.md`, voice-clock `faster-whisper` sync, `review.mjs` phone-scale & dead-beat checks | **Distilled into `v5.7` Law 10** (`visual-comprehension-and-sync.md`) |
+| **`ai-3d-animator-skill`** (`matinsizen/ai-3d-animator-skill`, MIT) | `8.3 MB` / `54` files / `9f3a91f` | **14 art style bibles** + **5 dual Three.js + Blender rigged models** (`human`, `cat`, `jet`, `robot`, `car`), 12-principle exact frame timing charts, sound kit & QA checklist | Indexed for `3d/` & `qc/` + live Style Lab link |
+| **`The-Pelican-Test`** (`RoyceBella-commits/The-Pelican-Test`, MIT code) | `5.7 MB` / `116` files / `d325006` | **20 art-history styles** sharing one parametric rig across seamless frame borders, era-adaptive Web Audio score, deterministic `p5.brush` | Reference for shared-rig multi-era transitions |
+| **`grokbot-animation-anatomy`** (`ArvinYin1/grokbot-animation-anatomy`, MIT) | `3.1 MB` / `76` files / `debd416` | Zero-dep procedural SVG avatar engine (`grok-player.js`), 192-ray radial morph, 28 Bézier clips × 6 tracks, 120 Hz semi-implicit Euler springs, Rodrigues sphere eyes, 53 states & online editor | Reference for expressive procedural avatars/icons |
+
+### API-Audited Heavy / Online-First Repos (Skipped Full Local Clone to Protect Disk)
+| Repo | Size / License | Key Value & Live Site |
+|---|---|---|
+| **`sevenevesai/riso-windowseat`** | `52.2 MB` / MIT (`★332`) | Single-HTML procedural risograph films + `riso-film`/`riso-still`/`riso-score` skills + `check-film-invariants.py` · [seveneves.ai/riso](https://seveneves.ai/riso/) |
+| **`remi-kailli/blender-procedural-animation-skill`** | `57.2 MB` (`★251`) | Multi-agent Blender 3D pipeline (golden poses, hands, contacts, `hand_audit.py`, `probe_pair.py`; cites `rhubarb-lip-sync`) · [kail.li/en](https://kail.li/en) |
+| **`maxliebscher/animaJS`** | `214.7 MB` / MIT (`★181`) | **151 animated animals** for Three.js / WebGPU / WebGL 2 · [maxliebscher.github.io/animaJS](https://maxliebscher.github.io/animaJS/) |
+| **`chanlyccc/VibeFilming`** | `147.4 MB` / MIT (`★125`) | Music video director routing Seedance, Blender, Three.js, WebGL + FFmpeg (`BEAT_SYNC.md`, `DIRECTOR_GUIDE.md`) · [chanlyccc.github.io/VibeFilming](https://chanlyccc.github.io/VibeFilming/) |
+| **`illodev/drawn-by-code`** | `2,809.4 MB` (`★114`) | **Do NOT full-clone!** 25+ JS style skills (`style-engraving`, `style-blueprint`, `style-clay3d`, `style-micrograph`, `style-paper-cutout`) + interactive **SOMA** / **Angio** labs · [illodev.github.io/drawn-by-code](https://illodev.github.io/drawn-by-code/) |
+| **`blixvip/html-anime`** | `36.7 MB` / MIT (`★293`) | Shot-sheet → HTML anime engine (`harness/film.js`, `render-film.mjs`, `examples/moonlight-promise.json`) · [blixvip.github.io/html-anime](https://blixvip.github.io/html-anime/) |
+| **`nolangz/skills`** | `58.4 MB` (`★3`) | Vibe-motion skills (`disney-animation-rule-skill`, `svg-assembly-animator`, `threejs-earth-render`, `light-spotlight-render`, `ruler-progress-render`) + cites `vibe-motion/threejs-boids` |
+
+### Built-In `OpenIK` Cross-Engine Ports (`v5.7`)
+- **`lib/motion_engine/openik_3d.js`** — Zero-dep JS/Three.js port of `openik-unity`: `solveTwoBoneIK3D`, `solveFABRIK3D`, `solveCCD3D`, `solveMultiFABRIK3D`, `softenReach`, `clampHinge`, `clampSwingEllipse` (right-handed Y-up: pitch=X, yaw=Y), `clampTwistZ`, `applyToThreeObjects`.
+- **`lib/blender5/openik_rig.py`** — Blender 5.2+ armature constraint builders (`add_two_bone_ik`, `add_hinge_limits`, `add_ball_socket_limits`, `add_slider_limit`, `add_track_to`) + standalone pure-Python `solve_fabrik_3d` + `bake_fabrik_object_chain` (channelbag-safe, `bpy_52_lint: CLEAN`).
+- **`lib/motion_engine/character/ik.js`** — Upgraded with OpenIK exponential `softenReach` easing (prevents snapping at full arm/leg reach).

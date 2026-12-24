@@ -1,9 +1,9 @@
 ---
 name: aa-animation-qc
-description: Quality-gate protocol for aa-animation-skill v5.1 — enforces the Permanent Image-Approval-First Law plus visual, temporal, text-reading, motion, Anti-PPT, and broadcast loudness QC.
+description: Quality-gate protocol for aa-animation-skill v5.7 — enforces the 3-Gate Approval Law, Mute-Test Visual Comprehension, Clause-Sync (`clauses.json`), 360px phone-scale sheet, temporal, text-reading, motion, Anti-PPT, and broadcast loudness QC.
 ---
 
-# Quality Gate & Adversarial Inspection Protocol (`v5.1`)
+# Quality Gate & Adversarial Inspection Protocol (`v5.7`)
 
 > **LAW 0 — 3-GATE APPROVAL PROTOCOL (ZERO EXCEPTIONS):** (1) Before rendering **any** preview sheet, kit demo, trial image, or video, ask **Normal Full-Color** vs. **B&W Chiaroscuro Ink + 1 Accent Color** (`mono_crimson` / `mono_amber` / `mono_cyan`, `1–5%` spot-accent pixels matching `/mnt/adi/send.recive/ai img style/`). (2) Before running any full video render (`--render final.mp4`), export and show preview stills of every major beat (`--stills` + `style_gallery.py`). (3) Wait for explicit user approval or revision notes before rendering video.
 
@@ -42,3 +42,8 @@ After rendering stills, contact sheet, and final decoded frames (`ffmpeg -ss ...
 4. **Mechanical Anti-PPT Check (`bang-motion`):** Run `grep -c 'class="scene"\|<section' scene.html` — `>= 3` faded `<section>` tags indicates a slide deck rather than camera-driven motion. Keep `<= 2` text levels per beat.
 5. **3D Geometry Contact Audit (`keep-warm`):** For character/mechanical 3D shots, verify physical contacts (hands/feet/props vs ground/body) numerically per frame so clipping or floating is caught before multi-hour renders.
 6. **Root Fix Rule:** Never patch clarity with cheap camera zooms; fix geometry, palette contrast, timing, or font weight directly in code.
+7. **Mute-Test, Clause-Sync & Phone-Scale Gate (`v5.7` — [`references/visual-comprehension-and-sync.md`](../references/visual-comprehension-and-sync.md)):**
+   - **Mute Test:** Watch the contact sheet / workprint **with audio OFF** — every beat must communicate *what happened, what changed, and WHY* via physical action, arrows, or `Before → After` comparison (never bare looping bars).
+   - **Clause-Sync Check:** Verify every spoken proper noun / year / object in the narration lands within **`±1.0s`** of its exact `clauses.json` timestamp (zero hand-guessed `w:` weights!).
+   - **Fact-Badge Truth Audit:** Every noun claimed in a fact badge or eyebrow MUST visibly exist and animate on screen.
+   - **Phone-Scale Check (`animate` rule):** Scale a contact sheet down to **`360px` wide** (`ffmpeg -vf scale=360:-1`) and verify faces, focal pointers, and key labels still read clearly.

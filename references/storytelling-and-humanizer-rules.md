@@ -8,24 +8,33 @@
 
 ## 1. Story Architecture (Replace Lectures with Causal Stories)
 
-1. **No Cliché Cold Opens or Disconnected Recaps:**
-   - Never open with stock poetic hooks (*"look at the gold ring on your hand..."*, *"what if I told you..."*) or bolted-on previous-episode stats blocks (`EP01` percentages unrelated to the immediate mystery).
-   - **Open straight on the real anomaly** (Loewenstein's Information Gap): give the listener enough baseline truth to feel the missing piece *immediately* (e.g., *"हमारा सबसे करीबी star, सूरज, धरती से 15 crore kilometres दूर है… फिर भी scientists को पता है कि उसके अंदर क्या चल रहा है।"*).
-   - Keep context inside one brief line that pulls forward, not backwards.
+1. **No Cliché Cold Opens or Disconnected Recaps — Use the Flash-Forward Trailer Cold Open (`00:00–00:55`, Channel Default Adopted 2026-12-23):**
+   - Never open with stock poetic hooks (*"look at the gold ring on your hand..."*, *"what if I told you..."*), calm overview lectures (*"आज हम सीखेंगे..."*), or bolted-on previous-episode stats blocks.
+   - **Step A — Trailer Hook (`00:00–00:55`):** Fire **5–7 rapid, concrete climax mystery flashes** from across the episode *with zero explanation of how yet*, ending on the single central anomaly question (Loewenstein's Information Gap).
+   - **Step B — Grounded Scene 1 (`~01:00`):** Cut straight into a **real place, exact year/date, and actor** (*"1814, जर्मनी। एक अंधेरा workshop है..."*), never an abstract textbook definition.
+   - Map every trailer hook in a **Loop → Payoff Table** before writing so zero threads are dropped.
 
-2. **The *But / Therefore* Law (Kill "And Then…"):**
+2. **Historical Present Tense (`वर्तमान काल`) + Micro-Cliffhangers:**
+   - Shift peak discoveries, experiments, and climax sequences into the **present tense** (*"Leighton darkroom में plate धोते हैं, और हाथ रुक जाते हैं..."*) so the viewer stands inside the room right now.
+   - Plant short spoken snag/foreshadow lines every **~60–90 s** (*"सब सुलझता दिख रहा था, पर तभी..."*, *"पर एक दिक्कत अभी बाकी थी..."*) using natural everyday Hindustani — zero repetitive unscripted filler.
+
+3. **Zero Exam Terms Mid-Story (Permanent Channel Law, Adopted 2026-12-23):**
+   - Never insert `UPSC`, `exam`, `trap`, `Prelims`, `Mains`, `PYQ`, or `GS-` callouts inside spoken narrative acts — they break documentary immersion.
+   - Place all **PYQ revision cards strictly at the end** of the episode, after the story close and reflection quote.
+
+4. **The *But / Therefore* Law (Kill "And Then…"):**
    - Every act and every adjacent paragraph must connect via **conflict (`मगर / पर / but`)** or **consequence (`इसलिए / नतीजा / therefore`)**, never a grocery list (`और फिर... और फिर...`).
    - Draft a 1-line **Story Spine** before writing prose. If section B does not exist *because* section A exposed a crack, question, or consequence, reorder or cut it.
 
-3. **Nested Setup → Tension → Payoff Loops:**
+5. **Nested Setup → Tension → Payoff Loops:**
    - Close one micro-question every ~60–90 s while opening the next problem that answer creates.
    - Never leave a major loop unresolved at the end of the episode.
 
-4. **Anecdote + Reflection (Ira Glass):**
+6. **Anecdote + Reflection (Ira Glass):**
    - Anchor abstract physics, equations, and concepts in a concrete human moment first (who saw it, where they stood, what went wrong or surprised them), then explain the principle and why it matters.
    - *Example:* Bob Leighton developing plates at home in 1960 (*"मुझे तुम्हारी thesis मिल गई"*) before defining `p-modes` or acoustic inversions.
 
-5. **Write for the Ear, Not a Slide Deck:**
+7. **Write for the Ear, Not a Slide Deck:**
    - **Zero bullet lists inside spoken narrative acts.** Turn enumerated points into continuous causal spoken prose. Reserve bullets/cards only for separate visual-reference packs (e.g., UPSC PYQ archive cards, audit tables).
    - Vary sentence length naturally (long sweeping setup followed by a crisp plain sentence).
    - Place facts and numbers first; let concrete scale carry awe without cheering.

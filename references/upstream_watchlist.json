@@ -455,6 +455,56 @@
       "repo": "usebondery/bondery",
       "url": "https://github.com/usebondery/bondery.git",
       "focus": "Personal CRM (disambiguated from wrong-nebula/bonedry)"
+    },
+    {
+      "repo": "cth9191/animate",
+      "url": "https://github.com/cth9191/animate.git",
+      "focus": "7 procedural canvas style plug-ins, craft.md, grammar/{STORY,FRAME,FORMATS}.md, voice-clock & phone-scale review.mjs"
+    },
+    {
+      "repo": "sevenevesai/riso-windowseat",
+      "url": "https://github.com/sevenevesai/riso-windowseat.git",
+      "focus": "Single-HTML procedural risograph films, riso-{film,still,score} skills & check-film-invariants.py"
+    },
+    {
+      "repo": "remi-kailli/blender-procedural-animation-skill",
+      "url": "https://github.com/remi-kailli/blender-procedural-animation-skill.git",
+      "focus": "Multi-agent Blender 3D film pipeline: golden poses, 12 principles, hands & contact audits"
+    },
+    {
+      "repo": "maxliebscher/animaJS",
+      "url": "https://github.com/maxliebscher/animaJS.git",
+      "focus": "151 animated animals for Three.js, WebGPU & WebGL 2 wildlife motion lab"
+    },
+    {
+      "repo": "RoyceBella-commits/The-Pelican-Test",
+      "url": "https://github.com/RoyceBella-commits/The-Pelican-Test.git",
+      "focus": "20-era single-rig seamless frame-crossing art-history film & era-adaptive Web Audio score"
+    },
+    {
+      "repo": "chanlyccc/VibeFilming",
+      "url": "https://github.com/chanlyccc/VibeFilming.git",
+      "focus": "Beat-synced AI music video director routing Seedance, Blender, Three.js, WebGL & FFmpeg"
+    },
+    {
+      "repo": "illodev/drawn-by-code",
+      "url": "https://github.com/illodev/drawn-by-code.git",
+      "focus": "Open JS animation lab (2.8 GB — browse online!) with 25+ style skills & SOMA/Angio labs"
+    },
+    {
+      "repo": "matinsizen/ai-3d-animator-skill",
+      "url": "https://github.com/matinsizen/ai-3d-animator-skill.git",
+      "focus": "14 art style bibles, 5 dual Three.js + Blender rigged models & 12-principle exact frame timing charts"
+    },
+    {
+      "repo": "WouterApts/openik-unity",
+      "url": "https://github.com/WouterApts/openik-unity.git",
+      "focus": "MIT IK solvers (TwoBone, FABRIK, CCD, Jacobian, Multi-FABRIK) & Hinge/BallSocket/Slider limits — ported to JS & Blender 5.2+"
+    },
+    {
+      "repo": "ArvinYin1/grokbot-animation-anatomy",
+      "url": "https://github.com/ArvinYin1/grokbot-animation-anatomy.git",
+      "focus": "Zero-dep procedural SVG avatar engine, 192-ray radial morph, 120 Hz Euler springs, Rodrigues eyes & online editor"
     }
   ]
 }

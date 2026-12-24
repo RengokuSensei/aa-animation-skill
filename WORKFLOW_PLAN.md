@@ -1,4 +1,4 @@
-# Master Video Production Plan & Hardware-Safe Operating Protocol (`v5.3`)
+# Master Video Production Plan & Hardware-Safe Operating Protocol (`v5.7`)
 
 Follow this exact 7-phase plan on **every** documentary, explainer, launch reel, or short so quality stays cinematic, the user approves the look early, and the laptop (**i7-11800H · GTX 1650 Max-Q 4 GB VRAM · 16 GB RAM**) never thrashes or runs out of VRAM.
 
@@ -87,7 +87,8 @@ Use **motivated cuts** and match every sentence to the single visual form that e
 | **Scrollable interactive web companion / launch film** | **Dual Bridge:** `scrolltide/ai-studio-skill` + `aa-web-skill` | Turns the same visual assets into a scroll-driven interactive page (`?motion=static` accessible) |
 
 **Transition & Pacing Rules:**
-- **1 idea per shot** (`1.0–3.5s` for hooks/shorts; `3–8s` for documentary beats). Max **2 text hierarchy levels** per beat (`bang-motion` Anti-PPT rule: one hero number/line + one world label).
+- **1 idea per shot** (`1.0–3.5s` for hooks/shorts; `3–8s` for documentary beats; meaningful causal change every **`2–4s`**). Max **2 text hierarchy levels** per beat (`bang-motion` Anti-PPT rule: one hero number/line + one world label).
+- **Audio-Locked `clauses.json` Sync (`v5.7`):** Never use blind `w:` weights on voiced stems; anchor every named object/year/discovery to exact WhisperX or silence-trough timestamps (`±1.0s`). Pass the **Mute Test** (`references/visual-comprehension-and-sync.md`) before full rendering.
 - **Hard cuts** by default; **4–6 frame directional/zoom whips** (`toon/stage/whip.py` or `StageCore.cutTheCurveExit/Entry`) only on time/place jumps; **match axis, sign, and velocity** across continuous seams.
 - **No static holds `> 3.0s`**, except intentional comic/reveal beats (max 2 per film).
 

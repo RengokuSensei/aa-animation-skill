@@ -1,21 +1,23 @@
 ---
 name: aa-animation-skill
 description: >-
-  AA Animation Skill v5.5 — Quality-gated multi-engine code-to-film studio
+  AA Animation Skill v5.7 — Quality-gated multi-engine code-to-film studio
   organized cleanly into WORKFLOW_PLAN.md, story/, 2d/, 3d/, audio/, qc/, and
   sourcing/. Always checks assets/hardware first, enforces the 3-Gate Law,
-  Engine-Truth Rule, Process-Chain Law (no skipped intermediate physics),
-  3-Layer World Depth Floor (no lone sphere in void), real Three.js/Blender
-  library utilization, verified 52-repo Capability Atlas + Freefield cloud-GPU
-  & Ingredients-mode sakuga routing, and critical-review consultation via
-  freellmapi.service.
+  Engine-Truth Rule, Process-Chain Law, Audio-Locked Beat Sync Law (`clauses.json`
+  from exact silence/ASR — never guessed weights), Character-Driven Story
+  Staging Law (`character/{ik,parts,presets,motions,index}.js`), Visual
+  Comprehension & Mute-Test Law (EP02 Act 1 audit + `animate/craft.md`),
+  cross-engine OpenIK ports (`openik_3d.js` for Three.js/JS + `openik_rig.py`
+  for Blender 5.2+), 3-Layer World Depth Floor, verified 61-repo Capability
+  Atlas + live site directory, and freellmapi.service review consultation.
 ---
 
-# AA Animation Skill v5.5
+# AA Animation Skill v5.7
 
 **A script that exits `0` is NOT a finished film. The decoded frames, unbroken physical causality, layered 3D world depth, readable hold times, transition seams, and mixed audio are the product.**
 
-> **PERMANENT STUDIO LAWS (`v5.3`):**
+> **PERMANENT STUDIO LAWS (`v5.7`):**
 > 1. **Gate 1 — Ask Color Mode First (ZERO EXCEPTIONS):** Before rendering **any** preview sheet, kit demo, smoke-test gallery, trial image, or video, ask: **Normal Full-Color** OR **B&W Chiaroscuro Ink + 1 Accent Color** (`mono_crimson` / `mono_amber` / `mono_cyan`, matching `/mnt/adi/send.recive/ai img style/`: pure ink-black `#050506` + bone parchment `#EFEAE0` + engraving cross-hatching + **only `1–5%` spot-accent pixels**, zero sepia sky washes)? If B&W, confirm which single accent hue (`crimson` default, `amber`, or `cyan`).
 > 2. **Gate 2 — Show Preview Images First:** Render preview stills of every major beat / live stage (`scripts/style_gallery.py`).
 > 3. **Gate 3 — Wait for Approval:** Only render video after the user approves the stills.
@@ -23,6 +25,9 @@ description: >-
 > 5. **Process-Chain Law (No Skipped Steps):** Every formation/lifecycle film MUST list every intermediate physical state (*e.g., cloud → fragmentation → rotating flattened accretion disk → bipolar jets → T-Tauri clearing → main sequence → core exhaustion/giant → concentric shells → iron photodisintegration → shock stall → supernova fingers → collapse past TOV → event horizon*) and **visibly transition through them with conserved geometry/particles** — never fade out a cloud and pop in a ball.
 > 6. **3-Layer World Depth & Library-First Floor:** Never render one lone sphere inside an empty void. Use the repo's **actual 3D engines** (`lib/vendor/three.module.min.js` + `3d/three_post.js` `InstancedMesh` particles/debris/bloom, or `Blender 5.2+` `lib/blender5/`) instead of hand-typing bare monolithic fragment shaders, with foreground scale cues, multi-part midground hero, and atmospheric background parallax.
 > 7. **FreeLLMAPI Second-Opinion Rule (`references/freellmapi-consultation.md`):** Consult **at most 2–4 shortlisted specialist models** at `http://127.0.0.1:3001/v1` via `scripts/consult_freellmapi.py` (`FREELLMAPI_API_KEY`). **NEVER take their advice at face value** — verify every claim against live code, physics constants, and decoded frames.
+> 8. **Audio-Locked Beat Sync & Zero-Drift Law (`v5.6` — EP02 Act 1 Lesson):** **NEVER** time shots across a narration stem using rough hand-guessed relative weights (`w: 22, w: 24`). Always anchor every major named beat (e.g., *Vega 1872*, *88 constellations*, *Guntur 1868*, *Saha 1920*) directly to **exact audio silence troughs / WhisperX word timestamps** inside a **`clauses.json`** matrix (`±1.0s` accuracy; payoff lands in the pause right before the spoken word!).
+> 9. **Character-Driven Story Staging Law (`v5.6`):** Never hold a bare diagram or spectrum bar for `> 12–15s` during a human historical story. Act out every discovery using the modular **2-bone IK body-part rig** (`lib/motion_engine/character/{ik,parts,presets,motions,index}.js` — with OpenIK `softenReach`, `onTwos` 12 fps cel boil, lip-sync & blinks) paired with `Shutter 36` transitions and `dynamic-article` step-linked paper/diagram callouts.
+> 10. **Visual Comprehension & Mute-Test Law (`v5.7` — [`references/visual-comprehension-and-sync.md`](references/visual-comprehension-and-sync.md)):** Watch every preview contact sheet / workprint **with audio OFF**. If a viewer cannot tell *what is happening, what changed, and WHY* from the pictures, causal arrows, and `Before → After` comparisons alone, **stop and rebuild the visual metaphor** — never hide a generic looping diagram behind a subtitle badge. Show a meaningful causal change every **`2–4s`**, draw every noun promised in a fact badge, and check a `360px`-wide phone-scale sheet before rendering final `1080p`.
 
 ## 0. Mandatory First Steps (Never Skip)
 
@@ -37,12 +42,13 @@ Read [`WORKFLOW_PLAN.md`](WORKFLOW_PLAN.md) before starting any video:
 |---|---|---|
 | **End-to-End Plan & Laptop-Safe Compute Budget** | [`WORKFLOW_PLAN.md`](WORKFLOW_PLAN.md) | 7-phase plan, Diagram-vs-Animation decision matrix, `GTX 1650 4 GB` + cloud offload guardrails |
 | **Story, Fact-Check, Director, Vox/Shorts/Anime** | [`story/SKILL.md`](story/SKILL.md) | `toon-story`, `vox-director` (A/B/C-roll + bake-off), `manim-composer`, `antialgorithm`, `bang-motion` Anti-PPT, `claude-shorts` |
-| **2D Paint, Characters, Chalk, Diagrams, Math, Reels** | [`2d/SKILL.md`](2d/SKILL.md) | `p5.brush v3.3.2`, `DoodleRig` (on-twos), `CartoonRig`, `DiagramKit`, Exploded SVG, `Visualize`, `Manim`, `video-system/toon`, `Remotion` |
-| **3D Scenes, CAD, Rigging, DoF Post, 2D-in-3D, 2.5D** | [`3d/SKILL.md`](3d/SKILL.md) | `Blender 5.2+` (`keep-warm` shader haze & audit), `Three.js` + `three_post.js`, `claude-animated-shorts`, `depthShot`, `Sculta`/`Hullyeah`/`BoneDry` |
-| **Narration, Voice, Foley Physics, Score & Sync** | [`audio/SKILL.md`](audio/SKILL.md) | `Kokoro` ONNX exact duration TTS, `VoiceStudio`, `WhisperX`, `build_sfx.py` (`21` cues + `pluck`), `moment_finder.py --fine`, `keep-warm` key-shift |
-| **Visual/Temporal QC, Anti-PPT, Readcheck & MP4 Gates** | [`qc/SKILL.md`](qc/SKILL.md) | `render_seek.py` (`--layout-check` + `readcheck`), `flash_check.py`, `motion_audit.py`, `slop_lint.py`, `probe_mp4.sh`, *Look-Name-Change* |
-| **Open-Weights Local/Cloud Models & CC Sourcing** | [`references/huggingface-models.md`](references/huggingface-models.md), [`references/freefield-and-ai-video-routing.md`](references/freefield-and-ai-video-routing.md) & [`sourcing/openverse_fetch.py`](sourcing/openverse_fetch.py) | Local `4 GB` vs Cloud `15–24+ GB` (`freefield` `genjutsu`/`mixed-media`/`camera-moves`, `TRELLIS`, `Hunyuan3D-2`, `UniRig`, `HY-Motion`), unpinned `Ingredients`-mode sakuga rules, Openverse CC |
-| **Complete 52-Repo Capability Atlas** | [`references/repo-capability-atlas.md`](references/repo-capability-atlas.md) | Verified audit of every local clone (`three-quarks`, `react-three-rapier`, `effectcraft`, `OpenMontage`, `Orkas-VideoStudio`, `lemo-opuscar` 99 styles, `anidoodle` 32 styles, `Clipwing-skills`, `remotion-skills`, `factory-skill`) |
+| **2D Paint, Characters, Chalk, Diagrams, Math, Reels** | [`2d/SKILL.md`](2d/SKILL.md) | `p5.brush v3.3.2`, `CharRig` (`character/` + OpenIK `softenReach`), `DoodleRig`, `CartoonRig`, `DiagramKit`, `Shutter 36`, `dynamic-article`, `Manim` |
+| **3D Scenes, CAD, OpenIK Rigging, DoF Post, 2.5D** | [`3d/SKILL.md`](3d/SKILL.md) | `Blender 5.2+` (`lib/blender5/openik_rig.py`), `Three.js` + `openik_3d.js` + `three_post.js`, `depthShot`, `Sculta`/`Hullyeah`/`BoneDry` |
+| **Narration, Voice, Foley Physics, Score & Sync** | [`audio/SKILL.md`](audio/SKILL.md) | `Kokoro` ONNX exact duration TTS, `VoiceStudio`, `WhisperX`, `clauses.json` voice-clock, `build_sfx.py`, `moment_finder.py --fine` |
+| **Visual/Temporal QC, Mute-Test, Readcheck & MP4 Gates** | [`qc/SKILL.md`](qc/SKILL.md) | `render_seek.py` (`--layout-check` + `readcheck`), **Mute Test** + `360px` phone check, `flash_check.py`, `motion_audit.py`, `slop_lint.py`, `probe_mp4.sh` |
+| **Visual Comprehension & Clause-Sync Contract** | [`references/visual-comprehension-and-sync.md`](references/visual-comprehension-and-sync.md) | EP02 Act 1 post-mortem, `clauses.json` schema, 6 Mute-Test rules, dual IK routing |
+| **Open-Weights Local/Cloud Models & CC Sourcing** | [`references/huggingface-models.md`](references/huggingface-models.md), [`references/freefield-and-ai-video-routing.md`](references/freefield-and-ai-video-routing.md) & [`sourcing/openverse_fetch.py`](sourcing/openverse_fetch.py) | Local `4 GB` vs Cloud `15–24+ GB` (`freefield`, `TRELLIS`, `Hunyuan3D-2`, `UniRig`, `Kimodo`/`ProtoMotions`/`Audio2Face`), Openverse CC |
+| **Complete 61-Repo Capability Atlas & Live Sites** | [`references/repo-capability-atlas.md`](references/repo-capability-atlas.md) & [`references/curated-sites-and-resources.md`](references/curated-sites-and-resources.md) | Verified audit of all `61` local clones + `7` online/API-audited heavy repos (`openik-unity`, `animate`, `ai-3d-animator-skill`, `The-Pelican-Test`, `grokbot`, `riso-windowseat`, `drawn-by-code`, `animaJS`, `VibeFilming`, `shutter`, `dynamic-article`) |
 | **Dual Scroll-Film Web Companion** | [`../aa-web-skill/references/scrolltide-motion.md`](../aa-web-skill/references/scrolltide-motion.md) | `scrolltide/ai-studio-skill` pinned scroll films & interactive web lessons |
 
 ## 2. Six Non-Negotiable Craft Floors

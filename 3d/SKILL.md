@@ -1,6 +1,6 @@
 ---
 name: aa-animation-3d
-description: 3D production, CAD, conditioning, rigging, and real-time rendering router for aa-animation-skill v4.0 (Blender 5.2+, Three.js + physical CoC DoF/Bloom postprocessing, depthShot WebGL2 2.5D parallax, Sculta/Forma CAD, Hullyeah mesh repair, BoneDry kinematics, Jolteon PBR renderer).
+description: 3D production, CAD, conditioning, OpenIK rigging, and real-time rendering router for aa-animation-skill v5.7 (Blender 5.2+ openik_rig.py, Three.js openik_3d.js + physical CoC DoF/Bloom postprocessing, depthShot WebGL2 2.5D parallax, Sculta/Forma CAD, Hullyeah mesh repair, BoneDry kinematics, Jolteon PBR renderer).
 ---
 
 # 3D Animation, CAD & Postprocessing Guide
@@ -16,7 +16,7 @@ Match each 3D task to the lightest tool that delivers real geometry, physical ma
 | **Animated 2.5D stills, archival photos, paintings with depth** | `lib/motion_engine/depthshot.js` | Pair image (`<=2048px`) + MoGe-2 depth map (`px/py/pz` dolly + 6-subframe shutter blur + water/energy masks + 3D sprites). |
 | **Parametric mechanical CAD, enclosures, gears, threads, lofts** | `Sculta` / `Forma` (`3d/cad_mesh_bridge.py`) | Evaluates `Sculta-Pipe` / `Forma-Pipe` in ~5–17 ms with strict watertight guarantees (`WT=ok NM=0`) and exports `.glb`/`.step`/`.svg`/`.blend`. |
 | **Repairing AI-generated or messy 3D scans** | `Hullyeah` (`3d/cad_mesh_bridge.py`) | Pipeline: `load() \| weld() \| repair_non_manifold() \| normalize() \| decimate() \| uv_pack() \| bake_maps() \| decompose()`. |
-| **Mechanical / character / foliage rigging & RL kinematics** | `BoneDry` (`bonedry`) | Imports Forma/Hullyeah `.glb` (Z-up meters), rigs joints/closed-loops/cloth, runs swept CCD lint (`QUAT_FLIP`, `FOOT_SLIDE`), exports `.glb`/`.usda`/`.mjcf`. |
+| **Mechanical / character / foliage rigging & RL kinematics** | `BoneDry` (`bonedry`), `lib/motion_engine/openik_3d.js`, `lib/blender5/openik_rig.py` | **Three.js / JS (`openik_3d.js`):** MIT port of `openik-unity` (`solveTwoBoneIK3D`, `solveFABRIK3D`, `solveCCD3D`, `solveMultiFABRIK3D`, Hinge & elliptical Ball-Socket swing/twist limits, `softenReach`). **Blender 5.2+ (`openik_rig.py`):** native `IK`/`LIMIT_LOCATION`/`TRACK_TO` + pure-Python `solve_fabrik_3d` baked via `ensure_channelbag`. **WASM (`BoneDry`):** SDLS IK, XPBD cloth, swept CCD lint. |
 | **Ultra-fast headless PBR still/sheet verification** | `Jolteon` (`jolteon --strict`) | OpenPBR v1.1.2 + AgX + 9-invariant oracle (`clip=0`, `hero_vis=100%`, `Y_p50`) before heavy Blender renders. |
 | **2D Inked Characters Inside Colorful 3D Worlds** | `mromidev/claude-animated-shorts` (Three.js pattern) | Flat bean-head/inked 2D character cards placed in ink-lined painted 3D sets with DoF backgrounds — huge charm on a `4 GB` laptop GPU. |
 | **Blender Speed & Audit Rules (`keep-warm`)** | `awesomeguy2323/keep-warm` + `ahujasid/mcp-for-blender` | Use **closed-form shader haze/glow** (avoid noisy sampled volumetrics), disable emission light-sampling on fog/haze cards, use camera-adaptive mesh tessellation, and verify geometry clearances/foot-planting on every frame before final render. |
