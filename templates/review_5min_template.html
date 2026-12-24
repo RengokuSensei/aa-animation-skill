@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AA Animation v6 — 5-Minute Interactive Template Review Gate</title>
+<style>
+  :root {
+    --bg: #080c14;
+    --surface: #0f1624;
+    --surface-2: #151f33;
+    --border: rgba(148, 163, 184, 0.22);
+    --text: #eef2f7;
+    --muted: #9eb0c9;
+    --gold: #f0b752;
+    --cyan: #38bdf8;
+    --ok: #34d399;
+    --warn: #f59e0b;
+    --bad: #f43f5e;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    overflow-x: clip; min-height: 100vh;
+  }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 20px; background: var(--surface); border-bottom: 1px solid var(--border);
+  }
+  .brand h1 { font-size: 1.05rem; font-weight: 700; }
+  .brand p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+  .gate-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 20px;
+    background: var(--surface-2); border-bottom: 1px solid var(--border);
+    font-size: 0.76rem;
+  }
+  .gate-chip {
+    padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); font-family: ui-monospace, monospace;
+  }
+  .gate-chip.pass { border-color: rgba(52, 211, 153, 0.5); color: var(--ok); }
+  .gate-chip.warn { border-color: rgba(245, 158, 11, 0.5); color: var(--warn); }
+  .gate-chip.fail { border-color: rgba(244, 63, 94, 0.55); color: var(--bad); }
+  .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button, .file-btn {
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    padding: 7px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600;
+    cursor: pointer; transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  button:hover, .file-btn:hover, button:focus-visible {
+    border-color: var(--cyan); outline: none;
+  }
+  button.primary { background: rgba(56, 189, 248, 0.16); border-color: var(--cyan); color: var(--cyan); }
+  button.ok-btn.active { background: rgba(52, 211, 153, 0.18); border-color: var(--ok); color: var(--ok); }
+  button.fix-btn.active { background: rgba(244, 63, 94, 0.18); border-color: var(--bad); color: var(--bad); }
+  button.mute-on { background: rgba(245, 158, 11, 0.2); border-color: var(--warn); color: var(--warn); }
+  input[type="file"] { display: none; }
+
+  main {
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr);
+    gap: 16px; padding: 16px 20px; align-items: start;
+  }
+  .stage-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .stage-viewport {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; background: #04060b;
+  }
+  .stage-viewport iframe {
+    width: 100%; height: 100%; border: 0; display: block; background: #04060b;
+  }
+  .stage-empty[hidden] { display: none; }
+  .stage-empty {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px; padding: 24px;
+    text-align: center; color: var(--muted); font-size: 0.9rem;
+  }
+  .caption-bar {
+    padding: 10px 14px; border-top: 1px solid var(--border); background: #0b111d;
+    min-height: 46px; font-size: 0.86rem; color: var(--text);
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .caption-bar.muted-hidden #capText { visibility: hidden; }
+  .cap-meta { font-family: ui-monospace, monospace; font-size: 0.74rem; color: var(--gold); white-space: nowrap; }
+
+  .transport {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    padding: 12px 14px; border-top: 1px solid var(--border);
+  }
+  .scrub { flex: 1 1 220px; accent-color: var(--cyan); cursor: pointer; }
+  .tc { font-family: ui-monospace, monospace; font-size: 0.8rem; color: var(--muted); min-width: 120px; text-align: right; }
+
+  .timeline-strip {
+    display: flex; gap: 3px; padding: 10px 14px 14px; overflow-x: auto;
+    border-top: 1px solid var(--border);
+  }
+  .seg-pill {
+    flex: 1 0 38px; height: 22px; border-radius: 4px; border: 1px solid var(--border);
+    background: var(--surface-2); cursor: pointer; position: relative; font-size: 0.65rem;
+    color: var(--muted); display: flex; align-items: center; justify-content: center;
+  }
+  .seg-pill.current { outline: 2px solid var(--gold); color: var(--text); }
+  .seg-pill.approved { background: rgba(52, 211, 153, 0.25); border-color: var(--ok); }
+  .seg-pill.fix { background: rgba(244, 63, 94, 0.28); border-color: var(--bad); }
+
+  .beats-panel {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    max-height: calc(100vh - 150px); overflow-y: auto; padding: 12px; display: flex;
+    flex-direction: column; gap: 10px;
+  }
+  .beats-summary {
+    display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted);
+    padding: 4px 4px 8px; border-bottom: 1px solid var(--border);
+  }
+  .beat-card {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .beat-card.active { border-color: var(--gold); }
+  .beat-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    font-family: ui-monospace, monospace; font-size: 0.74rem; color: var(--gold);
+  }
+  .engine-tag {
+    padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border);
+    color: var(--cyan); font-size: 0.68rem; text-transform: uppercase;
+  }
+  .beat-title { font-size: 0.88rem; font-weight: 600; }
+  .beat-meta { font-size: 0.75rem; color: var(--muted); line-height: 1.4; }
+  .beat-controls { display: flex; gap: 6px; margin-top: 2px; }
+  .beat-controls button { padding: 4px 10px; font-size: 0.74rem; }
+  .beat-note {
+    width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 8px; font-size: 0.76rem; resize: vertical; min-height: 36px;
+  }
+  @media (max-width: 960px) {
+    main { grid-template-columns: minmax(0, 1fr); }
+    .beats-panel { max-height: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1 id="projTitle">5-Minute Interactive Template Review Gate</h1>
+    <p id="projSub">Load a <code>timeline_5min.json</code> (URL <code>?manifest=path.json</code> or picker) — approve every beat before rendering MP4.</p>
+  </div>
+  <div class="top-actions">
+    <select id="modeSel" aria-label="Color Mode (Gate 1)" style="background:var(--surface-2);color:var(--text);border:1px solid var(--border);padding:7px 10px;border-radius:8px;font-size:0.78rem;font-weight:600;">
+      <option value="full" selected>Mode: Normal Full-Color</option>
+      <option value="mono_amber">Mode: B&amp;W Ink + Amber</option>
+      <option value="mono_cyan">Mode: B&amp;W Ink + Cyan</option>
+      <option value="mono_crimson">Mode: B&amp;W Ink + Crimson</option>
+    </select>
+    <label class="file-btn">Load Manifest JSON<input id="manifestFile" type="file" accept=".json" /></label>
+    <button type="button" id="muteTestBtn" title="Mute audio and hide narration text">Mute Test: OFF</button>
+    <button type="button" id="approveAllBtn">Approve All Clean</button>
+    <button type="button" class="primary" id="exportBtn">Export Decisions JSON</button>
+  </div>
+</header>
+
+<section class="gate-bar" id="gateBar" aria-label="Automated pre-review quality gates">
+  <span class="gate-chip">Waiting for manifest...</span>
+</section>
+
+<main>
+  <section class="stage-card">
+    <div class="stage-viewport">
+      <iframe id="stageFrame" title="Live deterministic scene preview" hidden></iframe>
+      <div class="stage-empty" id="stageEmpty">
+        <strong>No chunk loaded yet</strong>
+        <span>Serve your project folder via <code>python3 -m http.server</code> and open:<br/><code>review_5min_template.html?manifest=./timeline_5min.json</code></span>
+        <span style="font-size:0.78rem">Shortcuts: <b>Space</b> play/pause &middot; <b>&larr;/&rarr;</b> step 1 frame &middot; <b>M</b> Mute Test &middot; <b>A</b> approve beat &middot; <b>F</b> flag fix</span>
+      </div>
+    </div>
+    <div class="caption-bar" id="captionBar">
+      <span id="capText">Audio &amp; trigger-word readout appears here (hidden during Mute Test).</span>
+      <span class="cap-meta" id="capMeta">—</span>
+    </div>
+    <div class="transport">
+      <button type="button" class="primary" id="playBtn">Play</button>
+      <button type="button" id="stepBack">&larr;</button>
+      <button type="button" id="stepFwd">&rarr;</button>
+      <select id="speedSel" aria-label="Playback speed" style="background:var(--surface-2);color:var(--text);border:1px solid var(--border);padding:6px;border-radius:8px;">
+        <option value="0.5">0.5&times;</option>
+        <option value="1" selected>1.0&times;</option>
+        <option value="1.5">1.5&times;</option>
+        <option value="2">2.0&times;</option>
+      </select>
+      <input type="range" class="scrub" id="scrubber" min="0" max="300" step="0.033" value="0" />
+      <span class="tc" id="tc">00:00.0 / 05:00.0</span>
+    </div>
+    <div class="timeline-strip" id="timelineStrip"></div>
+  </section>
+
+  <aside class="beats-panel">
+    <div class="beats-summary">
+      <span id="sumCount">0 beats</span>
+      <span id="sumStatus">0 approved &middot; 0 flagged</span>
+    </div>
+    <div id="beatsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+  </aside>
+</main>
+
+<audio id="voiceAudio" preload="metadata"></audio>
+
+<script>
+/**
+ * Expected timeline_5min.json schema (<= 300s hard limit enforced by Gate 1):
+ * {
+ *   "chunk_id": "ep02_act01_chunkA",
+ *   "title": "EP02 Act 1A — Fraunhofer to Saha/Payne (0:00–4:11)",
+ *   "stage_url": "./index.html",
+ *   "audio_url": "../../../02_assets/audio/ep02_v3_narration/act01_v3_mix.m4a",
+ *   "audio_offset_s": 0,
+ *   "fps": 30,
+ *   "dur": 250.88,
+ *   "macro_worlds": [
+ *     { "id": "mw_01", "t0": 0, "t1": 24.6, "backdrop": "lit_room_tungsten", "engine": "threejs" }
+ *   ],
+ *   "micro_beats": [
+ *     {
+ *       "id": "mb_01", "macro_id": "mw_01", "t0": 0.0, "t1": 4.8,
+ *       "engine": "threejs", "trigger_word": "1814", "lead_ms": 200,
+ *       "action": "Wide tungsten Munich workshop establish -> slit sunbeam opens",
+ *       "must_show": ["Fraunhofer actor", "shutter slit", "prism"],
+ *       "mute_test": "Viewer sees an 1814 optician open a dark shutter to let sunlight hit a prism."
+ *     }
+ *   ]
+ * }
+ */
+const $ = (id) => document.getElementById(id);
+let manifest = null;
+let decisions = {};
+let playing = false;
+let curT = 0;
+let rafId = null;
+let lastMs = 0;
+let muteTest = false;
+let storageKey = 'aa_review_5min_default';
+const audio = $('voiceAudio');
+const frame = $('stageFrame');
+
+const fmt = (s) => {
+  s = Math.max(0, Number(s) || 0);
+  const m = Math.floor(s / 60), r = (s % 60).toFixed(1).padStart(4, '0');
+  return `${String(m).padStart(2, '0')}:${r}`;
+};
+
+function saveLocal() {
+  try { localStorage.setItem(storageKey, JSON.stringify(decisions)); } catch {}
+}
+function loadLocal() {
+  try {
+    const raw = localStorage.getItem(storageKey);
+    if (raw) decisions = JSON.parse(raw);
+  } catch { decisions = {}; }
+}
+
+function runGates(m) {
+  const gates = [];
+  const dur = Number(m.dur || 0);
+  gates.push({
+    name: 'Chunk ≤ 5m',
+    cls: dur > 0 && dur <= 305 ? 'pass' : 'fail',
+    msg: `${dur.toFixed(1)}s`,
+  });
+  const beats = m.micro_beats || [];
+  const maxBeat = beats.reduce((mx, b) => Math.max(mx, (b.t1 - b.t0)), 0);
+  gates.push({
+    name: 'Cadence ≤ 5s',
+    cls: maxBeat <= 5.0 ? 'pass' : (maxBeat <= 7.0 ? 'warn' : 'fail'),
+    msg: `max ${maxBeat.toFixed(1)}s`,
+  });
+  const missingEngine = beats.filter((b) => !b.engine).length;
+  gates.push({
+    name: 'Engine Tags',
+    cls: missingEngine === 0 ? 'pass' : 'fail',
+    msg: missingEngine === 0 ? `${beats.length}/${beats.length}` : `${missingEngine} missing`,
+  });
+  const voids = (m.macro_worlds || []).filter((w) => /void|black|empty/i.test(w.backdrop || '') && !/space|nebula|eclipse/i.test(w.backdrop || '')).length;
+  gates.push({
+    name: 'No Bare Void',
+    cls: voids === 0 ? 'pass' : 'fail',
+    msg: voids === 0 ? 'OK' : `${voids} bare`,
+  });
+  const noMute = beats.filter((b) => !(b.mute_test || '').trim()).length;
+  gates.push({
+    name: 'Mute Test',
+    cls: noMute === 0 ? 'pass' : 'warn',
+    msg: noMute === 0 ? '100%' : `${noMute} blank`,
+  });
+  const noProps = beats.filter((b) => !Array.isArray(b.must_show) || b.must_show.length === 0).length;
+  gates.push({
+    name: 'Must-Show',
+    cls: noProps === 0 ? 'pass' : 'warn',
+    msg: noProps === 0 ? '100%' : `${noProps} missing`,
+  });
+  $('gateBar').innerHTML = gates.map((g) => `<span class="gate-chip ${g.cls}">${g.name}: ${g.msg}</span>`).join('');
+}
+
+function getBeatAt(t) {
+  if (!manifest || !manifest.micro_beats) return null;
+  return manifest.micro_beats.find((b) => t >= b.t0 && t < b.t1) || manifest.micro_beats[manifest.micro_beats.length - 1];
+}
+
+function syncStage(t) {
+  curT = Math.max(0, Math.min(manifest ? manifest.dur : 300, t));
+  $('scrubber').value = curT;
+  $('tc').textContent = `${fmt(curT)} / ${fmt(manifest ? manifest.dur : 300)}`;
+  try {
+    const win = frame.contentWindow;
+    if (win && typeof win.seek === 'function') {
+      win.seek(curT + (Number(manifest?.audio_offset_s) || 0));
+    }
+  } catch {}
+  const beat = getBeatAt(curT);
+  if (beat) {
+    $('capText').textContent = `${beat.trigger_word ? `[${beat.trigger_word}${beat.lead_ms ? ` -${beat.lead_ms}ms` : ''}] ` : ''}${beat.action || ''}`;
+    $('capMeta').textContent = `${beat.id} · ${beat.engine || 'unset'}`;
+    document.querySelectorAll('.beat-card').forEach((el) => el.classList.toggle('active', el.dataset.id === beat.id));
+    document.querySelectorAll('.seg-pill').forEach((el) => el.classList.toggle('current', el.dataset.id === beat.id));
+  }
+}
+
+function renderSummary() {
+  const beats = manifest?.micro_beats || [];
+  let ok = 0, fix = 0;
+  beats.forEach((b) => {
+    const st = decisions[b.id]?.status;
+    if (st === 'approved') ok++;
+    else if (st === 'fix') fix++;
+  });
+  $('sumCount').textContent = `${beats.length} micro-beats · ${(manifest?.macro_worlds || []).length} worlds`;
+  $('sumStatus').textContent = `${ok} approved · ${fix} flagged`;
+  document.querySelectorAll('.seg-pill').forEach((el) => {
+    const st = decisions[el.dataset.id]?.status;
+    el.classList.toggle('approved', st === 'approved');
+    el.classList.toggle('fix', st === 'fix');
+  });
+}
+
+function renderBeats() {
+  const beats = manifest?.micro_beats || [];
+  $('timelineStrip').innerHTML = beats.map((b, i) =>
+    `<div class="seg-pill" data-id="${b.id}" data-t="${b.t0}" title="${b.id} (${b.t0.toFixed(1)}–${b.t1.toFixed(1)}s)">${i + 1}</div>`
+  ).join('');
+  document.querySelectorAll('.seg-pill').forEach((el) => {
+    el.addEventListener('click', () => seekAll(Number(el.dataset.t)));
+  });
+
+  $('beatsList').innerHTML = beats.map((b) => {
+    const d = decisions[b.id] || { status: '', note: '' };
+    return `<article class="beat-card" data-id="${b.id}">
+      <div class="beat-head">
+        <span>${b.id} · ${fmt(b.t0)}–${fmt(b.t1)} (${(b.t1 - b.t0).toFixed(1)}s)</span>
+        <span class="engine-tag">${b.engine || 'unset'}</span>
+      </div>
+      <div class="beat-title">${b.action || '(no action described)'}</div>
+      <div class="beat-meta"><b>Trigger:</b> ${b.trigger_word || '—'} · <b>Lead:</b> ${b.lead_ms || 0}ms<br/>
+        <b>Must show:</b> ${(b.must_show || []).join(', ') || '—'}<br/>
+        <b>Mute test:</b> ${b.mute_test || '—'}</div>
+      <div class="beat-controls">
+        <button type="button" class="ok-btn ${d.status === 'approved' ? 'active' : ''}" data-act="approved" data-bid="${b.id}">Approve</button>
+        <button type="button" class="fix-btn ${d.status === 'fix' ? 'active' : ''}" data-act="fix" data-bid="${b.id}">Needs Fix</button>
+        <button type="button" data-jump="${b.t0}">Jump</button>
+      </div>
+      <textarea class="beat-note" data-note-bid="${b.id}" placeholder="Note any sync drift, framing issue, or prop fix...">${d.note || ''}</textarea>
+    </article>`;
+  }).join('');
+
+  $('beatsList').querySelectorAll('[data-jump]').forEach((btn) =>
+    btn.addEventListener('click', () => seekAll(Number(btn.dataset.jump)))
+  );
+  $('beatsList').querySelectorAll('[data-act]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.bid, act = btn.dataset.act;
+      decisions[id] = { ...(decisions[id] || {}), status: act };
+      saveLocal();
+      btn.parentElement.querySelectorAll('[data-act]').forEach((x) => x.classList.toggle('active', x === btn));
+      renderSummary();
+    })
+  );
+  $('beatsList').querySelectorAll('[data-note-bid]').forEach((ta) =>
+    ta.addEventListener('input', () => {
+      const id = ta.dataset.noteBid;
+      decisions[id] = { ...(decisions[id] || {}), note: ta.value };
+      saveLocal();
+    })
+  );
+  renderSummary();
+}
+
+function seekAll(t) {
+  syncStage(t);
+  if (audio.src) {
+    try { audio.currentTime = curT + (Number(manifest?.audio_offset_s) || 0); } catch {}
+  }
+}
+
+function tick(ms) {
+  if (!playing) return;
+  const spd = Number($('speedSel').value) || 1;
+  if (audio.src && !audio.paused) {
+    syncStage(audio.currentTime - (Number(manifest?.audio_offset_s) || 0));
+  } else {
+    const dt = (ms - lastMs) / 1000;
+    lastMs = ms;
+    syncStage(curT + dt * spd);
+  }
+  if (manifest && curT >= manifest.dur) { togglePlay(false); return; }
+  rafId = requestAnimationFrame(tick);
+}
+
+function togglePlay(force) {
+  playing = typeof force === 'boolean' ? force : !playing;
+  $('playBtn').textContent = playing ? 'Pause' : 'Play';
+  if (playing) {
+    lastMs = performance.now();
+    if (audio.src && !muteTest) {
+      audio.playbackRate = Number($('speedSel').value) || 1;
+      audio.currentTime = curT + (Number(manifest?.audio_offset_s) || 0);
+      audio.play().catch(() => {});
+    }
+    rafId = requestAnimationFrame(tick);
+  } else {
+    cancelAnimationFrame(rafId);
+    audio.pause();
+  }
+}
+
+function loadManifest(m, baseUrl = location.href) {
+  manifest = m;
+  storageKey = `aa_review_5min_${m.chunk_id || 'chunk'}`;
+  loadLocal();
+  $('projTitle').textContent = m.title || '5-Minute Interactive Template Review Gate';
+  $('projSub').textContent = `Chunk: ${m.chunk_id || 'unnamed'} · ${fmt(m.dur || 0)} @ ${m.fps || 30} fps — MP4 render blocked until approved.`;
+  $('scrubber').max = String(m.dur || 300);
+  if (m.stage_url) {
+    const resolvedStage = new URL(m.stage_url, baseUrl).href;
+    frame.dataset.baseStage = resolvedStage;
+    frame.onload = () => setTimeout(() => syncStage(curT), 750);
+    frame.src = resolvedStage;
+    frame.hidden = false;
+    $('stageEmpty').hidden = true;
+  }
+  if (m.audio_url) {
+    audio.src = new URL(m.audio_url, baseUrl).href;
+  }
+  runGates(m);
+  renderBeats();
+  syncStage(0);
+}
+
+$('playBtn').addEventListener('click', () => togglePlay());
+$('scrubber').addEventListener('input', (e) => seekAll(Number(e.target.value)));
+$('stepBack').addEventListener('click', () => seekAll(curT - 1 / (manifest?.fps || 30)));
+$('stepFwd').addEventListener('click', () => seekAll(curT + 1 / (manifest?.fps || 30)));
+$('speedSel').addEventListener('change', () => { audio.playbackRate = Number($('speedSel').value) || 1; });
+$('modeSel').addEventListener('change', () => {
+  const m = $('modeSel').value;
+  try {
+    const win = frame.contentWindow;
+    if (win && typeof win.setColorMode === 'function') { win.setColorMode(m); return; }
+  } catch {}
+  if (manifest?.stage_url) {
+    const base = (frame.dataset.baseStage || manifest.stage_url).split('?')[0];
+    frame.src = `${base}?mode=${encodeURIComponent(m)}&t=${curT.toFixed(2)}`;
+  }
+});
+$('muteTestBtn').addEventListener('click', () => {
+  muteTest = !muteTest;
+  audio.muted = muteTest;
+  $('captionBar').classList.toggle('muted-hidden', muteTest);
+  $('muteTestBtn').textContent = `Mute Test: ${muteTest ? 'ON' : 'OFF'}`;
+  $('muteTestBtn').classList.toggle('mute-on', muteTest);
+});
+$('approveAllBtn').addEventListener('click', () => {
+  if (!manifest) return;
+  (manifest.micro_beats || []).forEach((b) => {
+    if (!decisions[b.id]?.status) decisions[b.id] = { ...(decisions[b.id] || {}), status: 'approved' };
+  });
+  saveLocal(); renderBeats();
+});
+$('exportBtn').addEventListener('click', () => {
+  const payload = {
+    chunk_id: manifest?.chunk_id || 'unknown',
+    exported_at: new Date().toISOString(),
+    ready_to_render: (manifest?.micro_beats || []).every((b) => decisions[b.id]?.status === 'approved'),
+    decisions,
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${payload.chunk_id}_review_decisions.json`;
+  a.click();
+});
+$('manifestFile').addEventListener('change', async (e) => {
+  const f = e.target.files?.[0];
+  if (!f) return;
+  loadManifest(JSON.parse(await f.text()));
+});
+
+window.addEventListener('keydown', (e) => {
+  if (['TEXTAREA', 'INPUT', 'SELECT'].includes(document.activeElement?.tagName)) return;
+  if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+  else if (e.key === 'ArrowLeft') seekAll(curT - 1 / (manifest?.fps || 30));
+  else if (e.key === 'ArrowRight') seekAll(curT + 1 / (manifest?.fps || 30));
+  else if (e.key.toLowerCase() === 'm') $('muteTestBtn').click();
+  else if (e.key.toLowerCase() === 'a' || e.key.toLowerCase() === 'f') {
+    const b = getBeatAt(curT);
+    if (!b) return;
+    decisions[b.id] = { ...(decisions[b.id] || {}), status: e.key.toLowerCase() === 'a' ? 'approved' : 'fix' };
+    saveLocal(); renderBeats();
+  }
+});
+
+const qUrl = new URLSearchParams(location.search).get('manifest');
+if (qUrl) {
+  const absManifest = new URL(qUrl, location.href).href;
+  fetch(absManifest).then((r) => r.json()).then((m) => loadManifest(m, absManifest)).catch(() => {});
+}
+</script>
+</body>
+</html>

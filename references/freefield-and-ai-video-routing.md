@@ -18,8 +18,15 @@ Your local laptop (`GTX 1650 Max-Q 4 GB VRAM · 16 GB RAM · ~29 GB free disk`) 
 | **`motion-transfer`** | `Wan Animate 2` (`int8`) | **`16.6 GB`** | Animates your character sheet from a **driving video you own** (never copyrighted third-party footage). |
 | **`video` / `video-t2v`** | `LTX-2.5 22B` distilled (`int8`) | **`21.5 GB`** | General video + synchronized audio generation. |
 | **`video-h3`** (`h3-video`) | `MiniMax H3` | **`75.7 GB`** download | Requires **`48 GB+`** GPU (`L40S` / `H100`). |
+| **`FreeVideo` (external, Apache-2.0)** — [`FlashML-org/FreeVideo`](https://github.com/FlashML-org/FreeVideo) | `MiniMax H3` via **8-step `VDN-H3`** (Video DeltaNet hybrid attention) | **`8 GB+` VRAM** · **`16 GB` RAM** · **CUDA SM `8.0+`** (RTX 30+) | **Cannot run locally on GTX 1650 Max-Q (`SM 7.5 Turing, 4 GB VRAM`, 27 GB free on `/mnt/adi`).** Use via rented `RTX 3090/4090` (`freevideo server --listen` + SSH tunnel) for **1–2 atmospheric hero establishing shots** only; keep scientific diagrams, spectra, and text in deterministic code! |
 
-*Note: `freefield` is Apache/open-weights with zero commercial "prominent person" corporate filtering blocks on stylized/original characters — still respect publicity rights & copyright on monetized YouTube uploads.*
+### Adapting `FreeVideo` Ideas Locally (Zero Incompatible Downloads)
+Even without SM 8.0+ hardware, `aa-animation-skill` adopts three patterns from `FreeVideo`'s Adaptive Execution Planner (`docs/execution-planning.md`):
+1. **Preflight Reject Over OOM Crash:** Measure live VRAM/RAM/disk via `gpu_vram_guard.py` before launching any heavy render and report shortfalls cleanly instead of crashing mid-chunk.
+2. **Preview-First Two-Pass Workflow:** Half-res / interactive template approval (`review_5min_template.html`) *before* committing full `1080p30` encoding (matches our 3-Gate & 5-min Chunk laws).
+3. **Timing History Estimates:** Log measured fps/duration per chunk so future chunk ETA forecasts use real local benchmarks.
+
+*Note: `freefield` and `FreeVideo` are Apache/open-weights with zero commercial "prominent person" corporate filtering blocks on stylized/original characters — still respect publicity rights & copyright on monetized YouTube uploads.*
 
 ---
 
