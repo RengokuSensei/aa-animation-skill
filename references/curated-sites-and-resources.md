@@ -20,6 +20,9 @@ Verified live URLs extracted directly from the audited repositories (`README.md`
 | [blixvip.github.io/html-anime](https://blixvip.github.io/html-anime/) | `blixvip/html-anime` (MIT) | Shot-sheet → HTML anime film showcase (no video diffusion model). |
 | [kail.li/en](https://kail.li/en) | `remi-kailli/blender-procedural-animation-skill` | Creator site for the multi-agent Blender procedural 3D film skill (golden poses, hands, contacts, 12 principles). |
 | [maning789link.top/lab](https://maning789link.top/lab/) | `maning636/motion-prompts` | Interactive lab & [station](https://maning789link.top/station.html) showcasing 600+ free motion prompts and runnable templates. |
+| [riponcm.github.io/CharAI](https://riponcm.github.io/CharAI/) | `riponcm/CharAI` (Apache-2.0) | Zero-dep 2D human character animation engine + [live playground](https://riponcm.github.io/CharAI/playground/) (hair/scarf physics, lip sync, hugs, moods). |
+| [pixiv/three-vrm](https://github.com/pixiv/three-vrm) | Community standard | Load VRM humanoid 3D avatars with spring bones, expressions & Mixamo retargeting in Three.js. |
+| [mehulcode12/vid2anim](https://github.com/mehulcode12/vid2anim) | Open-source pipeline | Video motion capture → universal retargeting onto Mixamo / VRM / custom Three.js rigs. |
 
 ---
 

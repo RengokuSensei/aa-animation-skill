@@ -1,19 +1,17 @@
 ---
 name: aa-animation-skill
 description: >-
-  AA Animation Skill v5.7 — Quality-gated multi-engine code-to-film studio
+  AA Animation Skill v5.8 — Quality-gated multi-engine code-to-film studio
   organized cleanly into WORKFLOW_PLAN.md, story/, 2d/, 3d/, audio/, qc/, and
-  sourcing/. Always checks assets/hardware first, enforces the 3-Gate Law,
-  Engine-Truth Rule, Process-Chain Law, Audio-Locked Beat Sync Law (`clauses.json`
-  from exact silence/ASR — never guessed weights), Character-Driven Story
-  Staging Law (`character/{ik,parts,presets,motions,index}.js`), Visual
-  Comprehension & Mute-Test Law (EP02 Act 1 audit + `animate/craft.md`),
-  cross-engine OpenIK ports (`openik_3d.js` for Three.js/JS + `openik_rig.py`
-  for Blender 5.2+), 3-Layer World Depth Floor, verified 61-repo Capability
-  Atlas + live site directory, and freellmapi.service review consultation.
+  sourcing/. Includes articulated Three.js 3D human actor (`human_actor_3d.js`)
+  driven by `openik_3d.js`, Blender 5.2+ `openik_rig.py`, `three_post.js`
+  (CoC DoF + bloom + ACES), `CharAI` Apache-2.0 2D human engine, Active Engine
+  Wiring Matrix (stop leaving installed repos unused!), 3-Gate Law, Process-Chain
+  Law, `clauses.json` Audio-Sync Law, Mute-Test Law, 71-dir repo atlas & live
+  sites, and freellmapi.service review consultation.
 ---
 
-# AA Animation Skill v5.7
+# AA Animation Skill v5.8
 
 **A script that exits `0` is NOT a finished film. The decoded frames, unbroken physical causality, layered 3D world depth, readable hold times, transition seams, and mixed audio are the product.**
 
@@ -43,12 +41,13 @@ Read [`WORKFLOW_PLAN.md`](WORKFLOW_PLAN.md) before starting any video:
 | **End-to-End Plan & Laptop-Safe Compute Budget** | [`WORKFLOW_PLAN.md`](WORKFLOW_PLAN.md) | 7-phase plan, Diagram-vs-Animation decision matrix, `GTX 1650 4 GB` + cloud offload guardrails |
 | **Story, Fact-Check, Director, Vox/Shorts/Anime** | [`story/SKILL.md`](story/SKILL.md) | `toon-story`, `vox-director` (A/B/C-roll + bake-off), `manim-composer`, `antialgorithm`, `bang-motion` Anti-PPT, `claude-shorts` |
 | **2D Paint, Characters, Chalk, Diagrams, Math, Reels** | [`2d/SKILL.md`](2d/SKILL.md) | `p5.brush v3.3.2`, `CharRig` (`character/` + OpenIK `softenReach`), `DoodleRig`, `CartoonRig`, `DiagramKit`, `Shutter 36`, `dynamic-article`, `Manim` |
-| **3D Scenes, CAD, OpenIK Rigging, DoF Post, 2.5D** | [`3d/SKILL.md`](3d/SKILL.md) | `Blender 5.2+` (`lib/blender5/openik_rig.py`), `Three.js` + `openik_3d.js` + `three_post.js`, `depthShot`, `Sculta`/`Hullyeah`/`BoneDry` |
+| **Active Engine Wiring & Anti-Shelfware Matrix** | [`references/active-engine-wiring.md`](references/active-engine-wiring.md) | Tier A/B/C honest audit: which repos are *actually executed* vs reference-only + mandatory 3-line Active Engine Header! |
+| **3D Scenes, PBR Craft, Human Actor IK, DoF Post** | [`3d/SKILL.md`](3d/SKILL.md) | `Three.js` + `three_post.js` + **`human_actor_3d.js`** + `openik_3d.js`, `Blender 5.2+` (`openik_rig.py`), procedural PBR wood/brass/plaster (`threeJS.mp4` bar), `Sculta`/`Hullyeah`/`BoneDry` |
 | **Narration, Voice, Foley Physics, Score & Sync** | [`audio/SKILL.md`](audio/SKILL.md) | `Kokoro` ONNX exact duration TTS, `VoiceStudio`, `WhisperX`, `clauses.json` voice-clock, `build_sfx.py`, `moment_finder.py --fine` |
 | **Visual/Temporal QC, Mute-Test, Readcheck & MP4 Gates** | [`qc/SKILL.md`](qc/SKILL.md) | `render_seek.py` (`--layout-check` + `readcheck`), **Mute Test** + `360px` phone check, `flash_check.py`, `motion_audit.py`, `slop_lint.py`, `probe_mp4.sh` |
 | **Visual Comprehension & Clause-Sync Contract** | [`references/visual-comprehension-and-sync.md`](references/visual-comprehension-and-sync.md) | EP02 Act 1 post-mortem, `clauses.json` schema, 6 Mute-Test rules, dual IK routing |
 | **Open-Weights Local/Cloud Models & CC Sourcing** | [`references/huggingface-models.md`](references/huggingface-models.md), [`references/freefield-and-ai-video-routing.md`](references/freefield-and-ai-video-routing.md) & [`sourcing/openverse_fetch.py`](sourcing/openverse_fetch.py) | Local `4 GB` vs Cloud `15–24+ GB` (`freefield`, `TRELLIS`, `Hunyuan3D-2`, `UniRig`, `Kimodo`/`ProtoMotions`/`Audio2Face`), Openverse CC |
-| **Complete 61-Repo Capability Atlas & Live Sites** | [`references/repo-capability-atlas.md`](references/repo-capability-atlas.md) & [`references/curated-sites-and-resources.md`](references/curated-sites-and-resources.md) | Verified audit of all `61` local clones + `7` online/API-audited heavy repos (`openik-unity`, `animate`, `ai-3d-animator-skill`, `The-Pelican-Test`, `grokbot`, `riso-windowseat`, `drawn-by-code`, `animaJS`, `VibeFilming`, `shutter`, `dynamic-article`) |
+| **Complete 64+ Repo Capability Atlas & Live Sites** | [`references/repo-capability-atlas.md`](references/repo-capability-atlas.md) & [`references/curated-sites-and-resources.md`](references/curated-sites-and-resources.md) | Verified audit of all local clones (incl. **`CharAI`**, **`animation-styles`**, **`stick-figure-shorts`**, `drawn-by-code` sparse, `VibeFilming`, `openik-unity`, `animate`, `ai-3d-animator-skill`) + live sites |
 | **Dual Scroll-Film Web Companion** | [`../aa-web-skill/references/scrolltide-motion.md`](../aa-web-skill/references/scrolltide-motion.md) | `scrolltide/ai-studio-skill` pinned scroll films & interactive web lessons |
 
 ## 2. Six Non-Negotiable Craft Floors

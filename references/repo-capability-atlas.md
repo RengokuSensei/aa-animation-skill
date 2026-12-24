@@ -136,3 +136,18 @@ See [`curated-sites-and-resources.md`](curated-sites-and-resources.md) for all v
 - **`lib/motion_engine/openik_3d.js`** — Zero-dep JS/Three.js port of `openik-unity`: `solveTwoBoneIK3D`, `solveFABRIK3D`, `solveCCD3D`, `solveMultiFABRIK3D`, `softenReach`, `clampHinge`, `clampSwingEllipse` (right-handed Y-up: pitch=X, yaw=Y), `clampTwistZ`, `applyToThreeObjects`.
 - **`lib/blender5/openik_rig.py`** — Blender 5.2+ armature constraint builders (`add_two_bone_ik`, `add_hinge_limits`, `add_ball_socket_limits`, `add_slider_limit`, `add_track_to`) + standalone pure-Python `solve_fabrik_3d` + `bake_fabrik_object_chain` (channelbag-safe, `bpy_52_lint: CLEAN`).
 - **`lib/motion_engine/character/ik.js`** — Upgraded with OpenIK exponential `softenReach` easing (prevents snapping at full arm/leg reach).
+
+---
+
+## 8. Newly Added in `v5.8` (2026-12-24 — 3D Human Actor Rig, `CharAI`, `animation-styles` & Active-Engine Audit)
+
+See [`active-engine-wiring.md`](active-engine-wiring.md) for the honest audit of which engines are **actually imported** vs **reference-only**.
+
+| Repo / Kit | Size / License | Real Capability | Wiring |
+|---|---|---|---|
+| **`lib/three_kits/human_actor_3d.js`** *(built-in)* | Native ES module | Articulated Three.js human (tailored frock coat, waistcoat, cravat, brass buttons, glasses, blinking eyes, brows, coat tails, palms/thumbs) driven live by **`openik_3d.js`** Soft Two-Bone IK | **Active in EP02 Act 1 3D Prototype!** |
+| **`CharAI`** (`riponcm/CharAI`, Apache-2.0) | `153 MB` / `582` files | Zero-dep side-view 2D human engine (`dist/char.js` + `<char-stage>` + `.char` scripts) — hair/scarf physics, moods, lip-sync, two-character hugs/handovers · [riponcm.github.io/CharAI](https://riponcm.github.io/CharAI/) | **Top 2D upgrade** over boxy `CharRig`! |
+| **`animation-styles`** (`deenukhan/animation-styles`, MIT) | `73 MB` / `120` files | **39 Remotion code-drawn animation styles** (chai film benchmark: whiteboard, chalk, woodcut, engraving, stained glass, cel anime, claymation, lidar, glass product) | Reference style catalog |
+| **`stick-figure-shorts`** (`deenukhan/stick-figure-shorts`) | `928 KB` / `27` files | Act-every-idea-out story shorts (zero fact cards, moody 1-light sets, plain subtitles) | Reference story grammar |
+| **`drawn-by-code` (sparse)** & **`VibeFilming`** | `12 MB` / `50 MB` | Sparse code/skills checkout of `drawn-by-code` (saved `2.79 GB`!) + full `VibeFilming` beat-sync director | Now locally readable |
+| *External Three.js IK/VRM refs (web-audited):* | — | `pixiv/three-vrm` (VRM humanoid/spring bones/expressions), `mehulcode12/vid2anim` (video mocap → Mixamo/VRM/Three.js), `upf-gti/IK-threejs` (CCD/FABRIK), `V-Sekai/three-vrm-1-sandbox-mixamo` | Logged for GLB/VRM avatar upgrades |

@@ -1,6 +1,6 @@
 ---
 name: aa-animation-3d
-description: 3D production, CAD, conditioning, OpenIK rigging, and real-time rendering router for aa-animation-skill v5.7 (Blender 5.2+ openik_rig.py, Three.js openik_3d.js + physical CoC DoF/Bloom postprocessing, depthShot WebGL2 2.5D parallax, Sculta/Forma CAD, Hullyeah mesh repair, BoneDry kinematics, Jolteon PBR renderer).
+description: 3D production, CAD, conditioning, OpenIK rigging, articulated human actors, and real-time rendering router for aa-animation-skill v5.8 (Three.js + human_actor_3d.js + three_post.js CoC DoF/Bloom/ACES, Blender 5.2+ openik_rig.py, depthShot 2.5D, Sculta/Forma CAD, Hullyeah, BoneDry, Jolteon PBR).
 ---
 
 # 3D Animation, CAD & Postprocessing Guide
@@ -12,7 +12,8 @@ Match each 3D task to the lightest tool that delivers real geometry, physical ma
 | Task | Tool / Module | Workflow |
 |---|---|---|
 | **Hero astrophysical/optical 3D, volumetric beams, Blender scenes** | `lib/blender5/scene_core.py` + `anim_curves.py` | Lint scripts via `scripts/bpy_52_lint.py`. Always launch Flatpak Blender headless with `__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia flatpak run org.blender.Blender -b ...`. Use `AgX` Medium High Contrast. |
-| **Browser/seek(t) 3D cosmos, particles, procedural meshes + DoF** | `lib/vendor/three.module.min.js` + `3d/three_post.js` | Use `createPostPipeline` (`samples: 4`, physical Circle-of-Confusion bokeh DoF, luminance-threshold bloom, filmic grade/vignette). Call `post.setFocus(dist, aperture)` per shot. |
+| **Browser/seek(t) 3D workshops, cosmos, particles, procedural PBR + DoF** | `lib/vendor/three.module.min.js` + `3d/three_post.js` | Use `createPostPipeline` (**pass `samples: 0`** on headless Chromium NVIDIA EGL with `DepthTexture`!), physical CoC bokeh DoF, dual-pass bloom, ACES Filmic. Meet the **`threeJS.mp4` PBR craft bar**: procedural canvas albedo/roughness/bump maps, bevelled multi-part hardware (knobs/collars/screws/lenses), strong key + cool fill + rim + volumetric dust beam, and motivated multi-angle camera cuts. |
+| **Articulated 3D human actors (OpenIK arms, blinks, tailored coats)** | `lib/three_kits/human_actor_3d.js` + `lib/motion_engine/openik_3d.js` | `buildHumanActor3D`, `solveArmWorldIK`, `animateHumanActor3D` — sculpted head/jaw/nose/spectacles, wool-sheen frock coat, waistcoat, cravat, brass buttons, coattail sway, feet locked at `y=0`, hands driven by `OpenIK3D.solveTwoBoneIK3D` world targets. See [`references/active-engine-wiring.md`](../references/active-engine-wiring.md) for the mandatory 3-line Active Engine Header! |
 | **Animated 2.5D stills, archival photos, paintings with depth** | `lib/motion_engine/depthshot.js` | Pair image (`<=2048px`) + MoGe-2 depth map (`px/py/pz` dolly + 6-subframe shutter blur + water/energy masks + 3D sprites). |
 | **Parametric mechanical CAD, enclosures, gears, threads, lofts** | `Sculta` / `Forma` (`3d/cad_mesh_bridge.py`) | Evaluates `Sculta-Pipe` / `Forma-Pipe` in ~5–17 ms with strict watertight guarantees (`WT=ok NM=0`) and exports `.glb`/`.step`/`.svg`/`.blend`. |
 | **Repairing AI-generated or messy 3D scans** | `Hullyeah` (`3d/cad_mesh_bridge.py`) | Pipeline: `load() \| weld() \| repair_non_manifold() \| normalize() \| decimate() \| uv_pack() \| bake_maps() \| decompose()`. |

@@ -505,6 +505,21 @@
       "repo": "ArvinYin1/grokbot-animation-anatomy",
       "url": "https://github.com/ArvinYin1/grokbot-animation-anatomy.git",
       "focus": "Zero-dep procedural SVG avatar engine, 192-ray radial morph, 120 Hz Euler springs, Rodrigues eyes & online editor"
+    },
+    {
+      "repo": "deenukhan/animation-styles",
+      "url": "https://github.com/deenukhan/animation-styles.git",
+      "focus": "39 Remotion code-drawn styles benchmarked on one 5s chai film (woodcut, engraving, stained glass, cel, lidar, clay)"
+    },
+    {
+      "repo": "riponcm/CharAI",
+      "url": "https://github.com/riponcm/CharAI.git",
+      "focus": "Apache-2.0 zero-dep 2D human character animation engine (dist/char.js, physics, lip-sync, two-character hugs)"
+    },
+    {
+      "repo": "deenukhan/stick-figure-shorts",
+      "url": "https://github.com/deenukhan/stick-figure-shorts.git",
+      "focus": "Moody one-light story shorts acting every idea out with zero fact cards"
     }
   ]
 }
