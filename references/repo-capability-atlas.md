@@ -187,3 +187,12 @@ All 9 repositories were audited live via the GitHub API (`stars`, `SPDX license`
 |---|---|---|---|
 | **`krisuuu2/realistic-3d-prompt`** *(local clone)* | `1.4 MB` / **MIT** | **10-step zero-asset Three.js realism checklist** (ridged+fBm `500×500` displacement, separate cliff mesh, height+slope shader, alpha-cut foliage, `10k+` `InstancedMesh`, `4096` cool-blue shadows, backlit SSS, planar Fresnel water, animated normals, localized golden-hour mist, selective bloom + ACES). | **Active** → [`material-styles-and-realism.md`](material-styles-and-realism.md) |
 | **`krisuuu2/code-animation-skill`** *(local clone)* | `1.8 MB` / **MIT** | **10 material-native code styles** (`Clockwork Macro`, `Living Woodblock`, `Claymation`, `Light Painting`, `Tiny World`, `Pop-Up Book`, `Blown Glass`, `Folk Art`, `Living Oil Paint`, `Knitted World`), 4 full runnable films, **Blender 5.2 Cycles presets + 7 traps**, `timeline.py` asserts, `ROUNDS.md`, fast-motion burst sheet, and **`accum.js`!** | **Ported offline!** → [`../lib/three_kits/accum_post.js`](../lib/three_kits/accum_post.js) + [`material-styles-and-realism.md`](material-styles-and-realism.md) |
+
+---
+
+## 12. Newly Added in `v6.4–v6.5` (2026-12-26 — Measured Cycles Benchmark & Link-Only Companion)
+
+| Repo / Module | Size / License | Real Capability & Studio Value | Wiring Status |
+|---|---|---|---|
+| **[`low-vram-cycles-recipe.md`](low-vram-cycles-recipe.md)** | Built-in | Real measured **`Colab T4 (15 GB)` vs `GTX 1650 (4 GB)`** Cycles benchmark (`610.7 MB` Blender peak VRAM, opposite OIDN rule: T4 `OPTIX + GPU OIDN` `10×` faster vs GTX 1650 `CUDA + CPU OIDN` `23%` faster, Blender `5.3.0` `Scene.node_tree` break, Logo Wipe rule). | **Active** (`v6.4`) |
+| **`codesiddhant/3d-animator-lite`** *(external link ONLY)* | `166 MB` clone (`260 KB` skill) / **Proprietary All-Rights-Reserved** *(free for personal/client output; **strictly NO redistribution, rewriting, or bundling!**)* | Atmospheric single-sentence looping Three.js `r185` scenes (paper lanterns, golden wave paper boat, lighthouse storm, red umbrella). **Also links companion [`animated-3d-character-maker`](https://github.com/codesiddhant/animated-3d-character-maker)** (check its license separately before use!). | **Local-only standalone CLI** — **ZERO files/code copied into `aa-animation-skill`!** For open MIT accumulation rendering in this repo, use [`../lib/three_kits/accum_post.js`](../lib/three_kits/accum_post.js). |
