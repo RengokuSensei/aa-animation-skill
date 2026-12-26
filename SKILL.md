@@ -1,17 +1,18 @@
 ---
 name: aa-animation-skill
 description: >-
-  AA Animation Skill v5.8 — Quality-gated multi-engine code-to-film studio
+  AA Animation Skill v6.1 — Quality-gated multi-engine code-to-film studio
   organized cleanly into WORKFLOW_PLAN.md, story/, 2d/, 3d/, audio/, qc/, and
   sourcing/. Includes articulated Three.js 3D human actor (`human_actor_3d.js`)
-  driven by `openik_3d.js`, Blender 5.2+ `openik_rig.py`, `three_post.js`
+  driven by `openik_3d.js`, Blender 5.3+ `openik_rig.py`, `three_post.js`
   (CoC DoF + bloom + ACES), `CharAI` Apache-2.0 2D human engine, Active Engine
-  Wiring Matrix (stop leaving installed repos unused!), 3-Gate Law, Process-Chain
-  Law, `clauses.json` Audio-Sync Law, Mute-Test Law, 71-dir repo atlas & live
-  sites, and freellmapi.service review consultation.
+  Wiring Matrix, 3-Gate Law, Process-Chain Law, `clauses.json` Audio-Sync Law,
+  Mute-Test Law, 70+ repo atlas (incl. `openmotion`, `claude-blender-skills`,
+  `threejs-shader-materials`, `awesome-gamedev-agent-skills`), Kaggle 30h GPU /
+  20h TPU + Colab T4 cloud offload, and freellmapi.service review consultation.
 ---
 
-# AA Animation Skill v5.8
+# AA Animation Skill v6.1
 
 **A script that exits `0` is NOT a finished film. The decoded frames, unbroken physical causality, layered 3D world depth, readable hold times, transition seams, and mixed audio are the product.**
 
@@ -41,7 +42,8 @@ Read [`WORKFLOW_PLAN.md`](WORKFLOW_PLAN.md) before starting any video:
 |---|---|---|
 | **End-to-End Plan & Laptop-Safe Compute Budget** | [`WORKFLOW_PLAN.md`](WORKFLOW_PLAN.md) | 7-phase plan, Diagram-vs-Animation decision matrix, `GTX 1650 4 GB` + cloud offload guardrails |
 | **Story, Fact-Check, Director, Vox/Shorts/Anime** | [`story/SKILL.md`](story/SKILL.md) | `toon-story`, `vox-director` (A/B/C-roll + bake-off), `manim-composer`, `antialgorithm`, `bang-motion` Anti-PPT, `claude-shorts` |
-| **2D Paint, Characters, Chalk, Diagrams, Math, Reels** | [`2d/SKILL.md`](2d/SKILL.md) | `p5.brush v3.3.2`, `CharRig` (`character/` + OpenIK `softenReach`), `DoodleRig`, `CartoonRig`, `DiagramKit`, `Shutter 36`, `dynamic-article`, `Manim` |
+| **2D Paint, Characters, Chalk, Diagrams, Math, Reels** | [`2d/SKILL.md`](2d/SKILL.md) | `p5.brush v3.3.2`, `CharRig` (`character/` + OpenIK `softenReach`), `DoodleRig`, `CartoonRig`, `DiagramKit`, `Shutter 36`, `dynamic-article`, **`anatomy` (`kit/{lathe,tube,audit}.mjs`)**, `Manim` |
+| **Isometric Machines & Sandwiched WebGL Cutaways** | [`references/anatomy-isometric-machines.md`](references/anatomy-isometric-machines.md) | `wheresryan22/anatomy` (`★33.1k`, MIT, local!): `interactive`/`WebGL`/`3D` modifiers, 5 themes, `line ends: 0`, `raptor-engine` shader sandwich! |
 | **Active Engine Wiring & Anti-Shelfware Matrix** | [`references/active-engine-wiring.md`](references/active-engine-wiring.md) | Tier A/B/C honest audit: which repos are *actually executed* vs reference-only + mandatory 3-line Active Engine Header! |
 | **3D Scenes, PBR Craft, Human Actor IK, DoF Post** | [`3d/SKILL.md`](3d/SKILL.md) | `Three.js` + `three_post.js` + **`human_actor_3d.js`** + `openik_3d.js`, `Blender 5.2+` (`openik_rig.py`), procedural PBR wood/brass/plaster (`threeJS.mp4` bar), `Sculta`/`Hullyeah`/`BoneDry` |
 | **Narration, Voice, Foley Physics, Score & Sync** | [`audio/SKILL.md`](audio/SKILL.md) | `Kokoro` ONNX exact duration TTS, `VoiceStudio`, `WhisperX`, `clauses.json` voice-clock, `build_sfx.py`, `moment_finder.py --fine` |
@@ -50,6 +52,7 @@ Read [`WORKFLOW_PLAN.md`](WORKFLOW_PLAN.md) before starting any video:
 | **Open-Weights Local/Cloud Models & CC Sourcing** | [`references/huggingface-models.md`](references/huggingface-models.md), [`references/freefield-and-ai-video-routing.md`](references/freefield-and-ai-video-routing.md) & [`sourcing/openverse_fetch.py`](sourcing/openverse_fetch.py) | Local `4 GB` vs Cloud `15–24+ GB` (`freefield`, `TRELLIS`, `Hunyuan3D-2`, `UniRig`, `Kimodo`/`ProtoMotions`/`Audio2Face`), Openverse CC |
 | **Complete 64+ Repo Capability Atlas & Live Sites** | [`references/repo-capability-atlas.md`](references/repo-capability-atlas.md) & [`references/curated-sites-and-resources.md`](references/curated-sites-and-resources.md) | Verified audit of all local clones (incl. **`CharAI`**, **`animation-styles`**, **`stick-figure-shorts`**, `drawn-by-code` sparse, `VibeFilming`, `openik-unity`, `animate`, `ai-3d-animator-skill`) + live sites |
 | **Dual Scroll-Film Web Companion** | [`../aa-web-skill/references/scrolltide-motion.md`](../aa-web-skill/references/scrolltide-motion.md) | `scrolltide/ai-studio-skill` pinned scroll films & interactive web lessons |
+| **Android / Termux Lite Mode** | [`references/android-termux-lite.md`](references/android-termux-lite.md) | `5.4 MB` core audit, ARM64 `Piper` ONNX (`~60 MB`) mobile-ready workflow |
 
 ## 2. Six Non-Negotiable Craft Floors
 

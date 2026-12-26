@@ -151,3 +151,21 @@ See [`active-engine-wiring.md`](active-engine-wiring.md) for the honest audit of
 | **`stick-figure-shorts`** (`deenukhan/stick-figure-shorts`) | `928 KB` / `27` files | Act-every-idea-out story shorts (zero fact cards, moody 1-light sets, plain subtitles) | Reference story grammar |
 | **`drawn-by-code` (sparse)** & **`VibeFilming`** | `12 MB` / `50 MB` | Sparse code/skills checkout of `drawn-by-code` (saved `2.79 GB`!) + full `VibeFilming` beat-sync director | Now locally readable |
 | *External Three.js IK/VRM refs (web-audited):* | — | `pixiv/three-vrm` (VRM humanoid/spring bones/expressions), `mehulcode12/vid2anim` (video mocap → Mixamo/VRM/Three.js), `upf-gti/IK-threejs` (CCD/FABRIK), `V-Sekai/three-vrm-1-sandbox-mixamo` | Logged for GLB/VRM avatar upgrades |
+
+---
+
+## 9. Newly Audited Repos (`v6.1` · 2026-12-26 — Motion, Blender, Shaders, GameDev & Multi-Agent)
+
+All 9 repositories were audited live via the GitHub API (`stars`, `SPDX license`, `pushed_at`, and `README`).
+
+| Repo | Stars / License / HEAD | Real Capability & Studio Value | Wiring Status |
+|---|---|---|---|
+| **`mrdoob/three.js`** | `★122,711` / MIT / `2026-12-24` | Core JS/WebGL/WebGPU 3D library powering planets, Parker spiral, rings, post-processing | **Active core** (vendored `lib/vendor/`) |
+| **`nexu-io/openmotion`** | `★20,952` / Apache-2.0 / `2026-12-26` | Open-source Claude Motion & CapCut alternative — **turns a reference video into editable motion timeline** (Node 22.18+) | **HIGH priority** — study reference-to-motion remixing! |
+| **`gamedev-skills/awesome-gamedev-agent-skills`** | `★18,151` / Apache-2.0 / `2026-12-20` | **82 game-dev agent skills across 12 engines** (Three.js, Godot, Blender, shaders, cameras, playtest loop) | **HIGH priority** — install/mine Three.js + Godot + shader skills! |
+| **`OrchestratorInc/agent-orchestrator`** | `★16,203` / Apache-2.0 / `2026-12-26` | Desktop fleet orchestrator to plan, run & supervise parallel coding/build agents | Architectural ref for multi-act parallel builds |
+| **`godotengine/godot`** | `★122,830` / MIT / `2026-12-22` | Lightweight multi-platform 2D/3D real-time engine (great candidate for future **Android/mobile** renderer!) | Candidate for mobile studio / real-time cutscenes |
+| **`higgsfield-ai/skills`** | `★2,257` / MIT / `2026-12-06` | Markdown agent skills (`v0.14.0`) for AI video/camera scoring workflows (`npx skills add higgsfield-ai/skills`) | Reference *(cloud API required for generation)* |
+| **`mromidev/claude-blender-skills`** | `★448` / MIT / `2026-10-25` | **3 complete realistic Blender workflows** (`blender-film` FPV + clay reveal, `blender-forest` scatter, `blender-car-film` multi-cam 5-8h→1h) with real Python scripts! | **HIGH priority** — mine clay-reveal & render-speedup scripts for Blender 5.3! |
+| **`MasatoMakino/threejs-shader-materials`** | `★361` / MIT / `2026-12-25` | Ready-to-import **ES6/TS Three.js shader material library** (`@masatomakino/threejs-shader-materials`) | **HIGH priority** — atmospheric rim, hex, Fresnel, dissolve & wave shaders! |
+| **`amirmushichge/blender-cinematic-loops`** | `★116` / **`NO LICENSE`** / `2026-12-12` | Seamless 6-sec Blender loop + geometry/wireframe/tracking/lighting pass-breakdown workflow | **Pattern-ref ONLY** *(no SPDX license — do not copy source code!)* |

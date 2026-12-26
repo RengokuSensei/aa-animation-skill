@@ -22,6 +22,7 @@ Verified live URLs extracted directly from the audited repositories (`README.md`
 | [maning789link.top/lab](https://maning789link.top/lab/) | `maning636/motion-prompts` | Interactive lab & [station](https://maning789link.top/station.html) showcasing 600+ free motion prompts and runnable templates. |
 | [riponcm.github.io/CharAI](https://riponcm.github.io/CharAI/) | `riponcm/CharAI` (Apache-2.0) | Zero-dep 2D human character animation engine + [live playground](https://riponcm.github.io/CharAI/playground/) (hair/scarf physics, lip sync, hugs, moods). |
 | [pixiv/three-vrm](https://github.com/pixiv/three-vrm) | Community standard | Load VRM humanoid 3D avatars with spring bones, expressions & Mixamo retargeting in Three.js. |
+| [skills.wheresryan.sh/anatomy](https://skills.wheresryan.sh/anatomy) | `wheresryan22/anatomy` (`★33.1k`, MIT, local!) | **52 interactive isometric machine figures** + `anatomy-figures` npm (5 themes) + sandwiched WebGL shaders + `kit/audit.mjs` zero-defect checks ([playbook](anatomy-isometric-machines.md)). |
 | [mehulcode12/vid2anim](https://github.com/mehulcode12/vid2anim) | Open-source pipeline | Video motion capture → universal retargeting onto Mixamo / VRM / custom Three.js rigs. |
 
 ---
