@@ -12,7 +12,7 @@
 | **Script & Timing** | Pure Python / Node.js JSON editing | `FreeLLMAPI` multi-model fact-check & polish |
 | **Hindi / English TTS** | **`Piper` single-speaker ONNX (`~60 MB`)** — faster than real-time on ARM64 CPU! | **Training / fine-tuning** a consented single-speaker voice (`Piper` VITS / `Kokoro` / `F5-TTS`) |
 | **Transcription / Align** | `whisper.cpp` `tiny`/`base` `q5` (`~75–140 MB`) | `WhisperX` `large-v3` word-level Hindi alignment |
-| **Character & Diagrams** | **Pure JS Canvas 2D / SVG** (`norwegian_cat_host.js` `~12 KB`, charts, `dynamic-article`) | Heavy `Three.js` GLSL, `Blender 5.2`, `Hunyuan3D-2` / `TRELLIS` |
+| **Character & Diagrams** | **Pure JS Canvas 2D / SVG** (`norwegian_cat_host.js` `~12 KB`, charts, `dynamic-article`) + **pure-CPU C++ 3D (`g++ -O2`, `cpp-3d-styles`)** | Heavy `Three.js` GLSL, `Blender 5.2`, `Hunyuan3D-2` / `TRELLIS` |
 | **Frame Rasterization** | Headless Chromium (`--swiftshader`) **or** `node-canvas` / `pycairo` @ `1280×720 24fps` (`--workers 1–2`) | `1920×1080 30fps` multi-worker + shutter subframes |
 | **Mux & Loudnorm** | Termux `ffmpeg` (`libx264 -preset veryfast -threads 4`, `two-pass loudnorm`) | Same |
 

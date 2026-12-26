@@ -169,3 +169,12 @@ All 9 repositories were audited live via the GitHub API (`stars`, `SPDX license`
 | **`mromidev/claude-blender-skills`** | `★448` / MIT / `2026-10-25` | **3 complete realistic Blender workflows** (`blender-film` FPV + clay reveal, `blender-forest` scatter, `blender-car-film` multi-cam 5-8h→1h) with real Python scripts! | **HIGH priority** — mine clay-reveal & render-speedup scripts for Blender 5.3! |
 | **`MasatoMakino/threejs-shader-materials`** | `★361` / MIT / `2026-12-25` | Ready-to-import **ES6/TS Three.js shader material library** (`@masatomakino/threejs-shader-materials`) | **HIGH priority** — atmospheric rim, hex, Fresnel, dissolve & wave shaders! |
 | **`amirmushichge/blender-cinematic-loops`** | `★116` / **`NO LICENSE`** / `2026-12-12` | Seamless 6-sec Blender loop + geometry/wireframe/tracking/lighting pass-breakdown workflow | **Pattern-ref ONLY** *(no SPDX license — do not copy source code!)* |
+
+---
+
+## 10. Newly Added in `v6.2` (2026-12-26 — Pure-CPU C++ 3D Styles & Retention Playbook v2)
+
+| Repo / Upgrade | Size / License | Real Capability & Studio Value | Wiring Status |
+|---|---|---|---|
+| **`petergpt/cpp-3d-styles`** *(local clone)* | `141 MB` / **MIT** (`g++ 13.3.0` verified!) | **630 searchable procedural C++ 3D style recipes** (`styles.py` + offline `index.sqlite`), **16 longer reference films** (`sora-in-cpp`, `night-shift`, `twelve-steps-from-the-sea`, `parkour`), **`check_bones.cpp`** rigid-bone drift verifier (`1%` shutter tolerance), and 8 directing/motion/optics laws — **100% pure CPU, zero GPU/VRAM!** | **Active reference & CLI** → [`cpp-3d-styles-playbook.md`](cpp-3d-styles-playbook.md) |
+| **`storytelling-and-humanizer-rules.md` (v2)** | Built-in | Added **5 Verified Audience-Retention Mechanics** from verbatim YouTube transcripts (`Because Science`, `GetsetflySCIENCE`, `Nitish Rajput`) + expanded automated lint check regex (catches Devanagari English terms & staged Hindi openers). | **Active** → [`storytelling-and-humanizer-rules.md`](storytelling-and-humanizer-rules.md) |

@@ -1,18 +1,19 @@
 ---
 name: aa-animation-skill
 description: >-
-  AA Animation Skill v6.1 — Quality-gated multi-engine code-to-film studio
+  AA Animation Skill v6.2 — Quality-gated multi-engine code-to-film studio
   organized cleanly into WORKFLOW_PLAN.md, story/, 2d/, 3d/, audio/, qc/, and
   sourcing/. Includes articulated Three.js 3D human actor (`human_actor_3d.js`)
   driven by `openik_3d.js`, Blender 5.3+ `openik_rig.py`, `three_post.js`
   (CoC DoF + bloom + ACES), `CharAI` Apache-2.0 2D human engine, Active Engine
   Wiring Matrix, 3-Gate Law, Process-Chain Law, `clauses.json` Audio-Sync Law,
-  Mute-Test Law, 70+ repo atlas (incl. `openmotion`, `claude-blender-skills`,
-  `threejs-shader-materials`, `awesome-gamedev-agent-skills`), Kaggle 30h GPU /
-  20h TPU + Colab T4 cloud offload, and freellmapi.service review consultation.
+  Mute-Test Law, 70+ repo atlas (incl. `cpp-3d-styles` 630 pure-CPU C++ 3D
+  styles, `openmotion`, `claude-blender-skills`, `threejs-shader-materials`),
+  YouTube-transcript retention playbook v2, Kaggle 30h GPU / 20h TPU + Colab T4
+  cloud offload, and freellmapi.service review consultation.
 ---
 
-# AA Animation Skill v6.1
+# AA Animation Skill v6.2
 
 **A script that exits `0` is NOT a finished film. The decoded frames, unbroken physical causality, layered 3D world depth, readable hold times, transition seams, and mixed audio are the product.**
 
@@ -44,6 +45,7 @@ Read [`WORKFLOW_PLAN.md`](WORKFLOW_PLAN.md) before starting any video:
 | **Story, Fact-Check, Director, Vox/Shorts/Anime** | [`story/SKILL.md`](story/SKILL.md) | `toon-story`, `vox-director` (A/B/C-roll + bake-off), `manim-composer`, `antialgorithm`, `bang-motion` Anti-PPT, `claude-shorts` |
 | **2D Paint, Characters, Chalk, Diagrams, Math, Reels** | [`2d/SKILL.md`](2d/SKILL.md) | `p5.brush v3.3.2`, `CharRig` (`character/` + OpenIK `softenReach`), `DoodleRig`, `CartoonRig`, `DiagramKit`, `Shutter 36`, `dynamic-article`, **`anatomy` (`kit/{lathe,tube,audit}.mjs`)**, `Manim` |
 | **Isometric Machines & Sandwiched WebGL Cutaways** | [`references/anatomy-isometric-machines.md`](references/anatomy-isometric-machines.md) | `wheresryan22/anatomy` (`★33.1k`, MIT, local!): `interactive`/`WebGL`/`3D` modifiers, 5 themes, `line ends: 0`, `raptor-engine` shader sandwich! |
+| **Pure-CPU C++ 3D Styles & Rig/Directing Audit (`v6.2`)** | [`references/cpp-3d-styles-playbook.md`](references/cpp-3d-styles-playbook.md) | `petergpt/cpp-3d-styles` (MIT, local `141 MB`): **630 searchable C++ 3D recipes** (`styles.py`), 16 films, `check_bones.cpp` drift test, 8 directing/motion/optics laws! |
 | **Active Engine Wiring & Anti-Shelfware Matrix** | [`references/active-engine-wiring.md`](references/active-engine-wiring.md) | Tier A/B/C honest audit: which repos are *actually executed* vs reference-only + mandatory 3-line Active Engine Header! |
 | **3D Scenes, PBR Craft, Human Actor IK, DoF Post** | [`3d/SKILL.md`](3d/SKILL.md) | `Three.js` + `three_post.js` + **`human_actor_3d.js`** + `openik_3d.js`, `Blender 5.2+` (`openik_rig.py`), procedural PBR wood/brass/plaster (`threeJS.mp4` bar), `Sculta`/`Hullyeah`/`BoneDry` |
 | **Narration, Voice, Foley Physics, Score & Sync** | [`audio/SKILL.md`](audio/SKILL.md) | `Kokoro` ONNX exact duration TTS, `VoiceStudio`, `WhisperX`, `clauses.json` voice-clock, `build_sfx.py`, `moment_finder.py --fine` |

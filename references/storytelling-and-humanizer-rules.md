@@ -39,6 +39,14 @@
    - Vary sentence length naturally (long sweeping setup followed by a crisp plain sentence).
    - Place facts and numbers first; let concrete scale carry awe without cheering.
 
+8. **The 5 Verified Audience-Retention Mechanics (Real YouTube Transcript Study, Adopted 2026-12-26):**
+   > Distilled from verbatim transcripts of **Because Science** (`HNP0OAhaSrM`, `5:11`, `472k` views, `~179 WPM`), **GetsetflySCIENCE** (`pQmGmCJQBJo`, `9:50`, `3.74M` views, Hinglish Mercury story), and **Nitish Rajput** (`6YbRFCAwydo`, `47:25`, `11.64M` views, `~190 WPM`).
+   - **Broken-Assumption Scoreboard + Clock-Time Scene Drop (`GetsetflySCIENCE`):** Pit expectations against raw numbers (*Mars: dozens of probes, Venus: landers in `464°C`, Pluto: visited... closest planet Mercury: only 2 prior missions!*), then drop straight into a real UTC/date/pad scene in **present tense** (`3 Nov 1973, 05:45 UTC, Launch Pad 36B`).
+   - **Two-Way Viewer Physics Quizzes (`GetsetflySCIENCE`):** Ask the viewer to predict the outcome *one beat before* revealing it (*"सामने Sun है, बगल में छोटा सा Mercury. अब आप बताइए, किसी probe को किसकी gravity ज़्यादा खींचेगी?"*). Let the listener solve the clue with you.
+   - **Live Interactive Self-Test + Honest Self-Correction (`Because Science`):** Put **1–2 physical/mental tests** directly in the viewer's hands (*"close your eyes, no seriously..."* → hold a `5 cm` ball / wait `8 hours` for one `"Hello"`), and bust oversimplifications openly (*"well, not technically"* — builds deep trust!).
+   - **Primary-Source Map Reset + Household Spatial Analogies (`Nitish Rajput`):** After a stark concrete montage (`0:00–0:55`, zero explanations!), reset cleanly to the **map/system layout** and **exact clock time**. Translate abstract physics into board-game, swing, or messaging analogies (*WhatsApp grey tick taking `24h` to turn blue*), and invite viewers to verify primary papers/links in the description.
+   - **One Opening Object Paid Off Full-Circle (`Nitish Rajput`):** Plant one physical artifact/photograph/command in the opening (`Voyager 1` `14 Feb 1990` backward photo / Option C memo) and land the **final minute** squarely back inside that exact frame.
+
 ---
 
 ## 2. Anti-AI Prose Rules (Distilled from `blader/humanizer` v5.0.2)
@@ -87,7 +95,7 @@ import pathlib, re, sys
 txt = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
 body = txt.split("## Full Spoken Script")[1].split("## UPSC")[0] if "## Full Spoken Script" in txt else txt
 print("Words:", len(body.split()), "| Em-dashes:", body.count("—"), "| Bullet lines:", len(re.findall(r"^\s*[-*]\s", body, re.M)))
-for pat in ["एस्ट्रोफिज","क्वांटम","इलेक्ट्रो","मैग्नेट","फोटॉन","न्यूट्रिनो","टेलीस्कोप","स्पेक्ट्रम","हीलियो","सुपरनोवा","गैलेक्सी","प्लैनेट","स्टार","किलोमीटर","अद्भुत","शानदार","ऐतिहासिक","चौंकाने वाला","कमाल की बात","एक मिनट रुकिए","चलिए","बेहद","रहस्यमयी","महाकाय","भयंकर","नहीं बल्कि"]:
+for pat in ["एस्ट्रोफिज","क्वांटम","इलेक्ट्रो","मैग्नेट","फोटॉन","न्यूट्रिनो","टेलीस्कोप","स्पेक्ट्रम","हीलियो","सुपरनोवा","गैलेक्सी","प्लैनेट","स्टार","किलोमीटर","सेंटीमीटर","क्रिस्टल","प्लैटिनम","ड्रोन","सीरीज़","अपोफिस","डायमॉर्फोस","बेपी-कोलंबो","एन्सेलेडस","एरिस","ओ-मुआ-मुआ","इमिलाक","फोबोस","अद्भुत","शानदार","ऐतिहासिक","चौंकाने वाला","कमाल की बात","कमाल का","एक मिनट रुकिए","अब ज़रा रुककर","मगर रुकिए","सवाल सिर्फ़ एक","चलिए","बेहद","रहस्यमयी","महाकाय","भयंकर","विशाल","नहीं बल्कि","नहीं, बल्कि"]:
     n = len(re.findall(pat, body))
     if n: print(f"HIT [{pat}]: {n}")
 ' path/to/script.md
