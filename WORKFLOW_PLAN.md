@@ -93,6 +93,7 @@ Use **motivated cuts** and match every sentence to the single visual form that e
 - **1 idea per shot** (`1.0–3.5s` for hooks/shorts; `3–8s` for documentary beats; meaningful causal change every **`2–4s`**). Max **2 text hierarchy levels** per beat (`bang-motion` Anti-PPT rule: one hero number/line + one world label).
 - **Audio-Locked `clauses.json` Sync (`v5.7`):** Never use blind `w:` weights on voiced stems; anchor every named object/year/discovery to exact WhisperX or silence-trough timestamps (`±1.0s`). Pass the **Mute Test** (`references/visual-comprehension-and-sync.md`) before full rendering.
 - **Hard cuts** by default; **4–6 frame directional/zoom whips** (`toon/stage/whip.py` or `StageCore.cutTheCurveExit/Entry`) only on time/place jumps; **match axis, sign, and velocity** across continuous seams.
+- **Channel Logo Wipe on Major Act Seams (Permanent Rule, 2026-12-26):** At every Intro/Trailer → Act 1 and Act → Act `[PAUSE]` boundary, overlay the transparent VP9 logo wipe (`-c:v libvpx-vp9 -i EP01_LOGO_WIPE_TRANSPARENT.webm`, `1.608s`, cut hidden at peak full-frame coverage `~0.80s`!).
 - **No static holds `> 3.0s`**, except intentional comic/reveal beats (max 2 per film).
 
 ---
