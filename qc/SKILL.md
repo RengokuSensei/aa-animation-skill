@@ -1,9 +1,9 @@
 ---
 name: aa-animation-qc
-description: Quality-gate protocol for aa-animation-skill v5.7 — enforces the 3-Gate Approval Law, Mute-Test Visual Comprehension, Clause-Sync (`clauses.json`), 360px phone-scale sheet, temporal, text-reading, motion, Anti-PPT, and broadcast loudness QC.
+description: Quality-gate protocol for aa-animation-skill v6.3 — enforces the 3-Gate Approval Law, Mute-Test, Clause-Sync, 5-min interactive review, `check_bones.cpp`, `ROUNDS.md` 3+ critique rounds, fast-motion burst sheet, 360px phone-scale sheet, temporal, text-reading, Anti-PPT, and broadcast loudness QC.
 ---
 
-# Quality Gate & Adversarial Inspection Protocol (`v5.7`)
+# Quality Gate & Adversarial Inspection Protocol (`v6.3`)
 
 > **LAW 0 — 3-GATE APPROVAL PROTOCOL (ZERO EXCEPTIONS):** (1) Before rendering **any** preview sheet, kit demo, trial image, or video, ask **Normal Full-Color** vs. **B&W Chiaroscuro Ink + 1 Accent Color** (`mono_crimson` / `mono_amber` / `mono_cyan`, `1–5%` spot-accent pixels matching `/mnt/adi/send.recive/ai img style/`). (2) Before running any full video render (`--render final.mp4`), export and show preview stills of every major beat (`--stills` + `style_gallery.py`). (3) Wait for explicit user approval or revision notes before rendering video.
 
@@ -47,3 +47,7 @@ After rendering stills, contact sheet, and final decoded frames (`ffmpeg -ss ...
    - **Clause-Sync Check:** Verify every spoken proper noun / year / object in the narration lands within **`±1.0s`** of its exact `clauses.json` timestamp (zero hand-guessed `w:` weights!).
    - **Fact-Badge Truth Audit:** Every noun claimed in a fact badge or eyebrow MUST visibly exist and animate on screen.
    - **Phone-Scale Check (`animate` rule):** Scale a contact sheet down to **`360px` wide** (`ffmpeg -vf scale=360:-1`) and verify faces, focal pointers, and key labels still read clearly.
+8. **Rig Drift, `ROUNDS.md` & Motion-Burst Gates (`v6.2–v6.3`):**
+   - **Rigid-Bone Drift (`check_bones.cpp`):** Run `check_bones` (`1%` shutter tolerance) from [`../references/cpp-3d-styles-playbook.md`](../references/cpp-3d-styles-playbook.md) on every IK/3D character chain before rendering.
+   - **3+ Harsh Screenshot Rounds (`ROUNDS.md`):** Write the **3 weakest things** each round ([`../references/material-styles-and-realism.md`](../references/material-styles-and-realism.md)); rebuild anything weak twice!
+   - **Fast-Motion Burst Sheet + Style Control (`--control`):** Render every single frame around the fastest move (catches single-frame softbox flashes & clipping!), verify `timeline.py` `assert` invariants, and check final chunks inside [`../templates/review_5min_template.html`](../templates/review_5min_template.html) ([`../references/five-min-template-and-v6-fusion.md`](../references/five-min-template-and-v6-fusion.md))!

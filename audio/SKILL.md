@@ -1,6 +1,6 @@
 ---
 name: aa-animation-audio
-description: Procedural SFX, audio moment detection, Karplus-Strong plucked synthesis, spectral/tonal key matching, loudness balancing, and CC licensing workflow for aa-animation-skill v4.0 (earshot physics, Clipwing chroma+luma moment finding, lemo-opuscar pluck, build_sfx.py, extract_audio_slice.py).
+description: Procedural SFX, audio moment detection, Karplus-Strong plucked synthesis, spectral/tonal key matching, loudness balancing, Piper ONNX Android-lite voice, and CC licensing workflow for aa-animation-skill v6.3.
 ---
 
 # Audio Supervision & Procedural Sound Guide
@@ -17,7 +17,9 @@ Measured findings across professional motion films (`earshot/docs/motion-sfx-stu
 6. **Narration Stack Options:**
    - **Local Exact Timing (Default):** `Kokoro-82M` ONNX (`~/work/video-system/audio/narrate.py` — reads millisecond phoneme/word durations directly from `/encoder/Gather_output_0 -> duration`).
    - **Local Voice Cloning Option:** `debpalash/VoiceStudio` (AGPL-3.0 — check license before commercial client delivery) or `ResembleAI/chatterbox` (MIT).
-   - **External / Hinglish Alignment:** `scripts/extract_audio_slice.py --analyze --beats --whisperx` (`vo-pauses.html` zero-ffmpeg browser fallback noted in `bang-motion`).
+   - **Mobile / Android Lite (`v6.1`):** Single-speaker **`Piper` VITS ONNX (`~60 MB`)** fine-tuned from a consented voice on `Kaggle 30h/wk GPU` / `Colab T4` — see [`references/android-termux-lite.md`](../references/android-termux-lite.md).
+   - **External / Hinglish Alignment:** `scripts/extract_audio_slice.py --analyze --beats --whisperx` (feeds exact `clauses.json` & `timeline_5min.json` `trigger_word` sync — see [`five-min-template-and-v6-fusion.md`](../references/five-min-template-and-v6-fusion.md)).
+   - **Script & Voice Hygiene:** Zero cloning of copyrighted/deceased narrators without written consent; style mimicry on original/open-source voices only ([`storytelling-and-humanizer-rules.md`](../references/storytelling-and-humanizer-rules.md)).
 
 ## 2. Pipeline Commands
 

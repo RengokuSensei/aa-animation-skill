@@ -1,19 +1,19 @@
 ---
 name: aa-animation-skill
 description: >-
-  AA Animation Skill v6.2 — Quality-gated multi-engine code-to-film studio
-  organized cleanly into WORKFLOW_PLAN.md, story/, 2d/, 3d/, audio/, qc/, and
-  sourcing/. Includes articulated Three.js 3D human actor (`human_actor_3d.js`)
-  driven by `openik_3d.js`, Blender 5.3+ `openik_rig.py`, `three_post.js`
-  (CoC DoF + bloom + ACES), `CharAI` Apache-2.0 2D human engine, Active Engine
-  Wiring Matrix, 3-Gate Law, Process-Chain Law, `clauses.json` Audio-Sync Law,
-  Mute-Test Law, 70+ repo atlas (incl. `cpp-3d-styles` 630 pure-CPU C++ 3D
-  styles, `openmotion`, `claude-blender-skills`, `threejs-shader-materials`),
-  YouTube-transcript retention playbook v2, Kaggle 30h GPU / 20h TPU + Colab T4
-  cloud offload, and freellmapi.service review consultation.
+  AA Animation Skill v6.3 — Interconnected quality-gated multi-engine
+  code-to-film studio organized cleanly into WORKFLOW_PLAN.md, story/, 2d/,
+  3d/, audio/, qc/, and sourcing/. Combines Three.js (`three_post.js` +
+  `accum_post.js` linear-float Halton AA/DoF/shutter), `human_actor_3d.js` +
+  `openik_3d.js`, Blender 5.2/5.3 (`openik_rig.py` + Cycles presets/traps),
+  `cpp-3d-styles` (630 pure-CPU C++ 3D recipes + `check_bones.cpp`), `anatomy`
+  (isometric/WebGL cutaway sandwiches), 10 material-native code styles +
+  10-step procedural realism (`krisuuu2`), `CharAI`, YouTube retention playbook
+  v2, 5-min interactive chunk review, Kaggle 30h GPU / 20h TPU + Colab T4
+  cloud offload, Android/Termux lite mode, and `freellmapi.service` review.
 ---
 
-# AA Animation Skill v6.2
+# AA Animation Skill v6.3
 
 **A script that exits `0` is NOT a finished film. The decoded frames, unbroken physical causality, layered 3D world depth, readable hold times, transition seams, and mixed audio are the product.**
 
@@ -46,6 +46,9 @@ Read [`WORKFLOW_PLAN.md`](WORKFLOW_PLAN.md) before starting any video:
 | **2D Paint, Characters, Chalk, Diagrams, Math, Reels** | [`2d/SKILL.md`](2d/SKILL.md) | `p5.brush v3.3.2`, `CharRig` (`character/` + OpenIK `softenReach`), `DoodleRig`, `CartoonRig`, `DiagramKit`, `Shutter 36`, `dynamic-article`, **`anatomy` (`kit/{lathe,tube,audit}.mjs`)**, `Manim` |
 | **Isometric Machines & Sandwiched WebGL Cutaways** | [`references/anatomy-isometric-machines.md`](references/anatomy-isometric-machines.md) | `wheresryan22/anatomy` (`★33.1k`, MIT, local!): `interactive`/`WebGL`/`3D` modifiers, 5 themes, `line ends: 0`, `raptor-engine` shader sandwich! |
 | **Pure-CPU C++ 3D Styles & Rig/Directing Audit (`v6.2`)** | [`references/cpp-3d-styles-playbook.md`](references/cpp-3d-styles-playbook.md) | `petergpt/cpp-3d-styles` (MIT, local `141 MB`): **630 searchable C++ 3D recipes** (`styles.py`), 16 films, `check_bones.cpp` drift test, 8 directing/motion/optics laws! |
+| **Material-Native Styles, 10-Step Realism & `accum_post.js` (`v6.3`)** | [`references/material-styles-and-realism.md`](references/material-styles-and-realism.md) | `krisuuu2` (`MIT`, `3.2 MB`): 10-step zero-asset Three.js world checklist, 10 material styles (`Living Woodblock`, `Light Painting`, `Blown Glass`...), Blender 5.2 Cycles presets + 7 traps, **`lib/three_kits/accum_post.js`**! |
+| **5-Minute Chunking & Interactive Review Template** | [`references/five-min-template-and-v6-fusion.md`](references/five-min-template-and-v6-fusion.md) | `≤ 300s` `timeline_5min.json` chunks (`trigger_word` + `lead_ms: 200`), real CC0 SFX, [`templates/review_5min_template.html`](templates/review_5min_template.html) Mute-Test reviewer! |
+| **Storytelling, Retention Playbook v2 & Dual-Script Lint** | [`references/storytelling-and-humanizer-rules.md`](references/storytelling-and-humanizer-rules.md) | *But/Therefore*, 5 verbatim YouTube retention mechanics (`Because Science`, `GetsetflySCIENCE`, `Nitish Rajput`), `humanizer` v5.0.2, automated lint regex! |
 | **Active Engine Wiring & Anti-Shelfware Matrix** | [`references/active-engine-wiring.md`](references/active-engine-wiring.md) | Tier A/B/C honest audit: which repos are *actually executed* vs reference-only + mandatory 3-line Active Engine Header! |
 | **3D Scenes, PBR Craft, Human Actor IK, DoF Post** | [`3d/SKILL.md`](3d/SKILL.md) | `Three.js` + `three_post.js` + **`human_actor_3d.js`** + `openik_3d.js`, `Blender 5.2+` (`openik_rig.py`), procedural PBR wood/brass/plaster (`threeJS.mp4` bar), `Sculta`/`Hullyeah`/`BoneDry` |
 | **Narration, Voice, Foley Physics, Score & Sync** | [`audio/SKILL.md`](audio/SKILL.md) | `Kokoro` ONNX exact duration TTS, `VoiceStudio`, `WhisperX`, `clauses.json` voice-clock, `build_sfx.py`, `moment_finder.py --fine` |
@@ -55,6 +58,23 @@ Read [`WORKFLOW_PLAN.md`](WORKFLOW_PLAN.md) before starting any video:
 | **Complete 64+ Repo Capability Atlas & Live Sites** | [`references/repo-capability-atlas.md`](references/repo-capability-atlas.md) & [`references/curated-sites-and-resources.md`](references/curated-sites-and-resources.md) | Verified audit of all local clones (incl. **`CharAI`**, **`animation-styles`**, **`stick-figure-shorts`**, `drawn-by-code` sparse, `VibeFilming`, `openik-unity`, `animate`, `ai-3d-animator-skill`) + live sites |
 | **Dual Scroll-Film Web Companion** | [`../aa-web-skill/references/scrolltide-motion.md`](../aa-web-skill/references/scrolltide-motion.md) | `scrolltide/ai-studio-skill` pinned scroll films & interactive web lessons |
 | **Android / Termux Lite Mode** | [`references/android-termux-lite.md`](references/android-termux-lite.md) | `5.4 MB` core audit, ARM64 `Piper` ONNX (`~60 MB`) mobile-ready workflow |
+
+## 1.5 Interconnected Studio Pipeline (End-to-End Handoffs)
+
+```mermaid
+flowchart LR
+  S["story/SKILL.md + Retention v2 + Lint"] --> A["audio/SKILL.md + clauses.json + Flow/CC0 SFX"]
+  A --> G1["Gate 1: Color Mode + Style Bake-Off (style_gallery.py)"]
+  G1 --> E2["2d/SKILL.md (CharAI, p5.brush, anatomy)"]
+  G1 --> E3["3d/SKILL.md (Three.js, accum_post, Blender 5.2, cpp-3d-styles)"]
+  E2 --> G2["Gate 2: review_5min_template.html + Mute Test + check_bones.cpp"]
+  E3 --> G2
+  G2 --> G3["Gate 3: Approved MP4 Render (render_seek.py / Blender / g++)"]
+  G3 --> Q["qc/SKILL.md (ROUNDS.md, Motion Burst, flash/motion/slop/probe)"]
+```
+
+- **Upgrades stack together — never siloed:** Design a planetary cutaway in **`anatomy`** → light its atmosphere with **`realistic-3d-prompt` 10-step realism** → drive magnetic-field strands with **`Light Painting`** (`code-animation-skill`) or **`cpp-3d-styles` `#25`** → render hero stills via **`accum_post.js`** (`N=16..32` float passes) and fast 5-min chunks via **`three_post.js`** → verify bones with **`check_bones.cpp`** → lock cues inside **`clauses.json` + `timeline_5min.json`** → review in **`review_5min_template.html`** → clear **`ROUNDS.md` + motion-burst + `qc/SKILL.md`**!
+- **Hardware & Cloud Tier Router:** Local `GTX 1650 4 GB` (`three_post.js` / EEVEE `16–32` smp) · **Pure-CPU / Android Termux** (`references/android-termux-lite.md`: `Piper` ONNX + Canvas 2D + `cpp-3d-styles` `g++ -O2`) · **Cloud GPUs** (`Kaggle 30h/wk GPU, 20h/wk TPU` + `Colab T4` for `Hunyuan3D-2`/`TRELLIS`/`UniRig`/TTS fine-tuning; see `references/huggingface-models.md` & `references/freefield-and-ai-video-routing.md`).
 
 ## 2. Six Non-Negotiable Craft Floors
 

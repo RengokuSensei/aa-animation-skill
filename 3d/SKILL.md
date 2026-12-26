@@ -1,6 +1,6 @@
 ---
 name: aa-animation-3d
-description: 3D production, CAD, conditioning, OpenIK rigging, articulated human actors, and real-time rendering router for aa-animation-skill v5.8 (Three.js + human_actor_3d.js + three_post.js CoC DoF/Bloom/ACES, Blender 5.2+ openik_rig.py, depthShot 2.5D, Sculta/Forma CAD, Hullyeah, BoneDry, Jolteon PBR).
+description: 3D production, CAD, OpenIK rigging, `accum_post.js` linear-float rendering, Blender 5.2+ Cycles presets/traps, `cpp-3d-styles` (630 pure-CPU C++ recipes), 10-step procedural realism, and 10 material-native code styles for aa-animation-skill v6.3.
 ---
 
 # 3D Animation, CAD & Postprocessing Guide
@@ -21,11 +21,16 @@ Match each 3D task to the lightest tool that delivers real geometry, physical ma
 | **Ultra-fast headless PBR still/sheet verification** | `Jolteon` (`jolteon --strict`) | OpenPBR v1.1.2 + AgX + 9-invariant oracle (`clip=0`, `hero_vis=100%`, `Y_p50`) before heavy Blender renders. |
 | **2D Inked Characters Inside Colorful 3D Worlds** | `mromidev/claude-animated-shorts` (Three.js pattern) | Flat bean-head/inked 2D character cards placed in ink-lined painted 3D sets with DoF backgrounds — huge charm on a `4 GB` laptop GPU. |
 | **Blender Speed & Audit Rules (`keep-warm`)** | `awesomeguy2323/keep-warm` + `ahujasid/mcp-for-blender` | Use **closed-form shader haze/glow** (avoid noisy sampled volumetrics), disable emission light-sampling on fog/haze cards, use camera-adaptive mesh tessellation, and verify geometry clearances/foot-planting on every frame before final render. |
-| **Procedural 3D Lookdev & Postprocessing Reference** | `petergpt/cpp-3d-styles` · `pmndrs/react-postprocessing` · `three.quarks` | Study shader aesthetics & particle emitters; offline-render via `3d/three_post.js` (no external CDN needed). |
-| **Cloud/High-VRAM Generative 3D & Auto-Rigging** | [`references/huggingface-models.md`](../references/huggingface-models.md) | `TRELLIS` (`>=16GB`), `Hunyuan3D-2` (`6/16GB`), `PartPacker` (`3090/4090`), `UniRig`, `Puppeteer`, `HY-Motion-1.0`, `HunyuanWorld-1.0`, `Pixal3D`, `sam-3d-objects` — **offload to cloud**, never force onto `4 GB` GTX 1650. |
+| **Hero multi-sample AA / true DoF / shutter blur / flat print (`v6.3`)** | [`lib/three_kits/accum_post.js`](../lib/three_kits/accum_post.js) + [`material-styles-and-realism.md`](../references/material-styles-and-realism.md) | MIT port of `krisuuu2/code-animation-skill` `accum.js` (configurable `width/height`, zero CDN). Linear 32-bit float accumulation, Halton AA, lens aperture DoF, true shutter blur, 6-level bloom, `mode: 0` flat woodblock print / `mode: 1` ACES! Use `3d/three_post.js` for fast 5-min chunks, `accum_post.js` for hero shots. |
+| **Zero-asset realistic planetary terrains & 10 material styles (`v6.3`)** | [`references/material-styles-and-realism.md`](../references/material-styles-and-realism.md) | `krisuuu2` 10-step Three.js checklist (ridged+fBm displacement, separate vertical cliffs, slope/height shader, planar Fresnel water, localized mist) + `Living Woodblock`, `Light Painting` (magnetic fields!), `Blown Glass` (`Khronos PBR Neutral`), `Clockwork Macro`, **Blender 5.2 Cycles presets + 7 traps**! |
+| **Sandwiched WebGL cutaway globes & isometric cores (`v6.1`)** | [`references/anatomy-isometric-machines.md`](../references/anatomy-isometric-machines.md) | `wheresryan22/anatomy` `raptor-engine` shader sandwich — live GLSL plasma/core sandwiched between crisp SVG isometric shells! |
+| **Procedural C++ 3D pure-CPU lane & `check_bones.cpp` (`v6.2`)** | [`references/cpp-3d-styles-playbook.md`](../references/cpp-3d-styles-playbook.md) | `petergpt/cpp-3d-styles` (MIT, `141 MB` offline, `g++ 13.3.0`): **630 searchable styles** (`styles.py`), 16 films, **`check_bones.cpp`** rigid-bone drift check (`1%` threshold), 8 directing/motion/optics laws (no flat 2D cutouts pretending to be 3D!). |
+| **Cloud/High-VRAM Generative 3D & Auto-Rigging** | [`references/huggingface-models.md`](../references/huggingface-models.md) | `TRELLIS`, `Hunyuan3D-2`, `PartPacker`, `UniRig`, `Puppeteer`, `HY-Motion-1.0`, `HunyuanWorld-1.0`, `Pixal3D`, `sam-3d-objects` — **offload to `Kaggle 30h/wk GPU` or `Colab T4`**, never force onto `4 GB` GTX 1650! |
 
 ## 2. Check Which Local CAD/3D Runtimes Are Installed
 
 ```bash
 python3 .agents/skills/aa-animation-skill/3d/cad_mesh_bridge.py --probe
 ```
+
+- **Cross-Module Links:** Story/scene briefs from [`../story/SKILL.md`](../story/SKILL.md) · 2D overlays/rig companions in [`../2d/SKILL.md`](../2d/SKILL.md) · Engine & raymarch recipes in [`engine-recipes.md`](../references/engine-recipes.md) & [`style-recipes.md`](../references/style-recipes.md) · Mobile/Termux pure-CPU C++ lane in [`../references/android-termux-lite.md`](../references/android-termux-lite.md) · Mandatory pre/post gates in [`../qc/SKILL.md`](../qc/SKILL.md) (`check_bones.cpp` + `ROUNDS.md` + motion burst!).

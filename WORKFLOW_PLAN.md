@@ -1,4 +1,4 @@
-# Master Video Production Plan & Hardware-Safe Operating Protocol (`v5.7`)
+# Master Video Production Plan & Hardware-Safe Operating Protocol (`v6.3`)
 
 Follow this exact 7-phase plan on **every** documentary, explainer, launch reel, or short so quality stays cinematic, the user approves the look early, and the laptop (**i7-11800H · GTX 1650 Max-Q 4 GB VRAM · 16 GB RAM**) never thrashes or runs out of VRAM.
 
@@ -27,7 +27,7 @@ See [`story/SKILL.md`](story/SKILL.md):
 4. **Build the Beat Map (`vox-director` / `toon-story`):**
    - Pick the right narrative arc (`how_it_works`, `timeline`, `pas`/`bab`, `man_in_hole`).
    - Hook in `<= 3–4s` with a concrete number or striking physical image.
-   - Humanize every spoken line (`blader/humanizer` discipline — zero AI filler).
+   - Humanize every spoken line ([`references/storytelling-and-humanizer-rules.md`](references/storytelling-and-humanizer-rules.md) — **YouTube retention playbook v2** + `blader/humanizer` v5.0.2 + automated lint check `0` hits).
    - **Mandatory User Gate 1:** Confirm the script/beat map before locking TTS voiceover.
 
 ---
@@ -83,7 +83,10 @@ Use **motivated cuts** and match every sentence to the single visual form that e
 | **Telling a human story, humor, emotion, or historical anecdote** | **Character 2D / 2D-in-3D:** `video-system/toon` (`1080x1920`), `CartoonRig` / `DoodleRig` (`12 fps` on-twos cel boil under `30 fps` camera), or `claude-animated-shorts` (2D inked cards inside Three.js 3D world) | Facial snaps (2-frame blink before expression change) and silhouette acting carry empathy cheaply with zero heavy raytracing |
 | **Poetic intros, chapter openers, hand-crafted painterly beats** | **Painterly 2D:** `p5.brush v3.3.2` standalone (`2d/p5_brush_bridge.js`) or `JohnHeibel/ClaudeAnimationBase` / `cloveric` procedural strokes | Breaks sterile vector monotony with pigment granulation, hatching, and textured paper |
 | **Mechanical parts, precision gears, enclosures, instruments** | **WASM CAD -> 3D:** `Sculta` / `Forma` (`5–60 ms` watertight `.glb`), conditioned via `Hullyeah`, rigged via `BoneDry` | Exact involute gears, chamfers, and zero non-manifold holes without touching heavy GPU pipelines |
-| **Cosmic scale, planets, lighting drama, optical cutaways, hero reveals** | **Cinematic 3D:** `Blender 5.2+` (EEVEE `16–32` smp + `AgX`) or `Three.js` + `three_post.js` (CoC bokeh + bloom) | True rim light, physical parallax, terminator shadows, and emotional weight |
+| **Isometric machine / planet interior cutaway (`v6.1`)** | **`anatomy` sandwich (`references/anatomy-isometric-machines.md`)** + **`cpp-3d-styles` `#52/#527`** | Sandwiched WebGL shader core + crisp SVG callouts (`line ends: 0`) beats blurry volumetric fog |
+| **Pure-CPU / Zero-GPU 3D style scenes & Android lane (`v6.2`)** | **`petergpt/cpp-3d-styles`** ([`references/cpp-3d-styles-playbook.md`](references/cpp-3d-styles-playbook.md)) | `630` searchable `g++ -O2` recipes (`#06/#25/#40/#52/#66/#69/#583/#619`), zero GPU/VRAM/Chromium! |
+| **Zero-asset realistic terrains, woodblock & light painting (`v6.3`)** | **`krisuuu2` 10-step realism & 10 material styles** ([`references/material-styles-and-realism.md`](references/material-styles-and-realism.md)) | Pairs directly with **`lib/three_kits/accum_post.js`** (Halton AA, shutter blur, `mode: 0` flat print!) |
+| **Cosmic scale, planets, lighting drama, optical cutaways, hero reveals** | **Cinematic 3D:** `Blender 5.2+` (EEVEE `16–32` smp + `AgX`; `Khronos PBR Neutral` for glass!) or `Three.js` + `three_post.js` / `accum_post.js` | True rim light, physical parallax, terminator shadows, and emotional weight |
 | **Scrollable interactive web companion / launch film** | **Dual Bridge:** `scrolltide/ai-studio-skill` + `aa-web-skill` | Turns the same visual assets into a scroll-driven interactive page (`?motion=static` accessible) |
 
 **Transition & Pacing Rules:**
@@ -128,13 +131,14 @@ Use **motivated cuts** and match every sentence to the single visual form that e
 3. **Playwright / HTML / Three.js Budget:**
    - `--workers 3` max on 16 GB RAM (`render_seek.py`), **Proof stills** -> **`--workprint` (`640x360 @ 12fps`)** -> **`--draft` (`960x540 @ 30fps`)** -> **`1080p` master** (`--shutter-subframes 2–4` when motion needs blur; note `--crf 21–23` keeps grainy procedural GLSL masters `~30–60 MB` instead of `180+ MB` at `crf 17`).
 4. **FFmpeg Thermal Cap:** Always pass `-threads 8` to `-threads 10` (leaves headroom for OS/desktop).
-5. **Cloud / High-VRAM Offload Boundary:** Models requiring `>= 6–24+ GB VRAM` (`TRELLIS`, `Hunyuan3D-2`, `PartPacker`, `UniRig`, `Puppeteer`, `HY-Motion-1.0`, `HunyuanWorld-1.0`, `Pixal3D`, `LTX-2.5`, `Wan2.2`) are **strictly cloud/workstation tier** (`references/huggingface-models.md`). Never force them onto a 4 GB laptop GPU.
+5. **Cloud / High-VRAM & Mobile Offload Boundary:** Models requiring `>= 6–24+ GB VRAM` (`TRELLIS`, `Hunyuan3D-2`, `PartPacker`, `UniRig`, `Puppeteer`, `HY-Motion-1.0`, `HunyuanWorld-1.0`, `Pixal3D`, `LTX-2.5`, `Wan2.2`) are **strictly cloud tier** (`Kaggle 30h/wk GPU / 20h/wk TPU` + `Colab T4`; see `references/huggingface-models.md`). For **Android/Termux zero-GPU builds**, follow [`references/android-termux-lite.md`](references/android-termux-lite.md) (`Piper` ONNX + Canvas 2D + `cpp-3d-styles` `g++ -O2`). Never force heavy diffusion models onto a `4 GB` laptop GPU.
+6. **5-Minute Chunking & Interactive Pre-Render Review (`v6.0`):** Never render an entire 8–48 min video blind — build `≤ 300s` `timeline_5min.json` chunks and verify inside [`templates/review_5min_template.html`](templates/review_5min_template.html) ([`references/five-min-template-and-v6-fusion.md`](references/five-min-template-and-v6-fusion.md)) before final MP4 render.
 
 ---
 
 ## Phase 6 — Build, Anti-PPT / Anti-Slop QC & Multi-Format Delivery
 
-1. **Pre-render gates:** `bpy_52_lint.py` (Blender), geometry clearance check (`keep-warm` rule: zero clipping/foot-slide), `render_seek.py --layout-check` (collision + subtitle clear band `y=930..1045` + `readcheck` reading duration), mechanical Anti-PPT check (`grep -c 'class="scene"\|<section' index.html` — never ship `>= 3` faded slide sections!).
-2. **Post-render gates:** `flash_check.py`, `motion_audit.py`, `slop_lint.py --precut`, `probe_mp4.sh` (resolution, fps, `bt709`, `tv`, `yuv420p`, `-xerror` decode, AAC True Peak), plus **direct visual inspection via `read_file`** of Frame 0, final frame, contact sheet, and both sides of every cut (*Look, Name, Change*).
+1. **Pre-render gates:** `bpy_52_lint.py` (Blender), `timeline.py` `assert` invariants (`krisuuu2`), **`check_bones.cpp`** (`1%` rigid-bone drift audit from `cpp-3d-styles`), geometry clearance check (`keep-warm` rule: zero clipping/foot-slide), `render_seek.py --layout-check` (collision + subtitle clear band `y=930..1045` + `readcheck` reading duration), mechanical Anti-PPT check (`grep -c 'class="scene"\|<section' index.html` — never ship `>= 3` faded slide sections!).
+2. **Post-render gates:** `ROUNDS.md` (`≥ 3` harsh critique rounds + **fast-motion burst sheet** around peak moves, `material-styles-and-realism.md`), `flash_check.py`, `motion_audit.py`, `slop_lint.py --precut`, `probe_mp4.sh` (resolution, fps, `bt709`, `tv`, `yuv420p`, `-xerror` decode, AAC True Peak), plus **direct visual inspection via `read_file`** of Frame 0, final frame, contact sheet, and both sides of every cut (*Look, Name, Change*).
 3. **Honest Delivery Note:** Report exact checked metrics, rendered contact sheet, editable sources, and anything you could not inspect directly (e.g., ears-only audio feel).
 4. **Optional Repurposing:** Cut vertical `9:16` Shorts/Reels (`1080x1920`, `claude-shorts` pattern + `reel-export` safe zones) or interactive web scroll films (`scrolltide/ai-studio-skill`).

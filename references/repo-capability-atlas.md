@@ -178,3 +178,12 @@ All 9 repositories were audited live via the GitHub API (`stars`, `SPDX license`
 |---|---|---|---|
 | **`petergpt/cpp-3d-styles`** *(local clone)* | `141 MB` / **MIT** (`g++ 13.3.0` verified!) | **630 searchable procedural C++ 3D style recipes** (`styles.py` + offline `index.sqlite`), **16 longer reference films** (`sora-in-cpp`, `night-shift`, `twelve-steps-from-the-sea`, `parkour`), **`check_bones.cpp`** rigid-bone drift verifier (`1%` shutter tolerance), and 8 directing/motion/optics laws — **100% pure CPU, zero GPU/VRAM!** | **Active reference & CLI** → [`cpp-3d-styles-playbook.md`](cpp-3d-styles-playbook.md) |
 | **`storytelling-and-humanizer-rules.md` (v2)** | Built-in | Added **5 Verified Audience-Retention Mechanics** from verbatim YouTube transcripts (`Because Science`, `GetsetflySCIENCE`, `Nitish Rajput`) + expanded automated lint check regex (catches Devanagari English terms & staged Hindi openers). | **Active** → [`storytelling-and-humanizer-rules.md`](storytelling-and-humanizer-rules.md) |
+
+---
+
+## 11. Newly Added in `v6.3` (2026-12-26 — `krisuuu2` Material Styles, Realism Checklist & Full Skill Interconnect)
+
+| Repo / Module | Size / License | Real Capability & Studio Value | Wiring Status |
+|---|---|---|---|
+| **`krisuuu2/realistic-3d-prompt`** *(local clone)* | `1.4 MB` / **MIT** | **10-step zero-asset Three.js realism checklist** (ridged+fBm `500×500` displacement, separate cliff mesh, height+slope shader, alpha-cut foliage, `10k+` `InstancedMesh`, `4096` cool-blue shadows, backlit SSS, planar Fresnel water, animated normals, localized golden-hour mist, selective bloom + ACES). | **Active** → [`material-styles-and-realism.md`](material-styles-and-realism.md) |
+| **`krisuuu2/code-animation-skill`** *(local clone)* | `1.8 MB` / **MIT** | **10 material-native code styles** (`Clockwork Macro`, `Living Woodblock`, `Claymation`, `Light Painting`, `Tiny World`, `Pop-Up Book`, `Blown Glass`, `Folk Art`, `Living Oil Paint`, `Knitted World`), 4 full runnable films, **Blender 5.2 Cycles presets + 7 traps**, `timeline.py` asserts, `ROUNDS.md`, fast-motion burst sheet, and **`accum.js`!** | **Ported offline!** → [`../lib/three_kits/accum_post.js`](../lib/three_kits/accum_post.js) + [`material-styles-and-realism.md`](material-styles-and-realism.md) |

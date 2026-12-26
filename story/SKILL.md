@@ -1,13 +1,14 @@
 ---
 name: aa-animation-story-director
-description: Story-making, fact-checking, anti-cliché ideation, Vox/3b1b/cartoon beat mapping, dual-axis shot direction, and shortform repurposing module for aa-animation-skill v5.0 (synthesizing vox-director, vox-explainer-skill, toon-story, toon-film, manim-composer, antialgorithm, bang-motion, claude-animated-shorts, html-anime, and claude-shorts).
+description: Story-making, fact-checking, anti-cliché ideation, YouTube retention playbook v2, Vox/3b1b/cartoon beat mapping, Missing-Shot Table, dual-axis shot direction, and shortform repurposing module for aa-animation-skill v6.3.
 ---
 
 # Story, Direction & Anti-PPT Choreography Guide
 
 Read **before** writing any narration script, storyboard, or animation code.
 
-> **Mandatory script prose & storytelling gate:** Read [`references/storytelling-and-humanizer-rules.md`](../references/storytelling-and-humanizer-rules.md) before drafting or editing any narration script (covers **But / Therefore** causal chaining, **Information Gap** openings with zero cliché hooks/recaps, **Anecdote + Reflection**, **Dual-Script Hinglish**, and **`blader/humanizer` v5.0.2** anti-AI rules + lint check).
+> **Mandatory script prose & retention gate (`v6.2`):** Read [`references/storytelling-and-humanizer-rules.md`](../references/storytelling-and-humanizer-rules.md) before drafting or editing any narration script (covers **But / Therefore** causal chaining, **5 verified YouTube transcript mechanics** from *Because Science*, *GetsetflySCIENCE*, and *Nitish Rajput*, **Dual-Script Hinglish**, **`blader/humanizer` v5.0.2**, and automated lint check `0` hits).
+> **Next handoff:** Lock voice & exact timestamps in [`../audio/SKILL.md`](../audio/SKILL.md) → build `≤ 300s` `timeline_5min.json` chunks ([`five-min-template-and-v6-fusion.md`](../references/five-min-template-and-v6-fusion.md)) → check visual readability via [`../qc/SKILL.md`](../qc/SKILL.md) **Mute Test** & [`cpp-3d-styles-playbook.md`](../references/cpp-3d-styles-playbook.md) **Missing-Shot Diagnostic Table**!
 
 ## 1. Story & Concept First
 
@@ -33,3 +34,4 @@ Read **before** writing any narration script, storyboard, or animation code.
    - Max **2 text hierarchy levels** per beat (one hero number/statement + one short world label).
    - Stagger **3–5 visual elements per scene** locked to spoken phrases, inside one shared world or continuous camera rig.
 5. **Director Sign-Off Checklist (6-Layer Shot Table):** Every shot specifies *subject/blocking*, *shot size* (alternate framings, never 3 identical in a row), *angle/height*, *lens/focus* (open sharp on subject!), *camera move*, *sound cue / harmonic note*.
+- **Deep Craft Companions:** [`camera-and-story.md`](../references/camera-and-story.md) (shot grammar & pacing) · [`director-pattern.md`](../references/director-pattern.md) (multi-agent director loop) · [`motion-grammar.md`](../references/motion-grammar.md) (curves & choreography).

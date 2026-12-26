@@ -1,6 +1,6 @@
-# AA Animation Skill (`aa-animation-skill` v5.8)
+# AA Animation Skill (`aa-animation-skill` v6.3)
 
-A local-first, quality-gated, multi-engine **code-to-film studio skill** for reusable Three.js + CoC DoF/Bloom simulations, Blender 5.2/5.3 EEVEE `AgX` scenes, `p5.brush` painterly 2D, isometric/exploded diagrams, `depthShot.js` 2.5D parallax, local `Kokoro-82M` narration + `earshot` procedural foley, offline OFL cinema fonts, and broadcast **`1920×1080` BT.709 H.264 MP4** delivery — engineered to run safely inside **`4 GB` laptop VRAM**.
+A local-first, interconnected, quality-gated, multi-engine **code-to-film studio skill** combining **Three.js** (`three_post.js` + `accum_post.js` linear-float Halton AA/DoF/shutter), **Blender 5.2/5.3** (`AgX` + `Khronos PBR Neutral` + `openik_rig.py`), **`cpp-3d-styles`** (630 pure-CPU C++ 3D recipes + `check_bones.cpp`), **`anatomy`** (isometric/WebGL cutaway sandwiches), **10 material-native code styles + 10-step procedural realism** (`krisuuu2`, MIT), **`CharAI`** / `p5.brush` 2D, `depthShot.js`, **YouTube retention playbook v2**, **5-min interactive review template**, **Kaggle 30h GPU / 20h TPU + Colab T4 cloud offload**, **Android/Termux lite mode**, local `Kokoro-82M` / `Piper` narration + `earshot` foley, and broadcast **`1920×1080` BT.709 H.264 MP4** delivery — engineered safely inside **`4 GB` laptop VRAM**.
 
 ---
 
@@ -23,7 +23,7 @@ A local-first, quality-gated, multi-engine **code-to-film studio skill** for reu
 
 ---
 
-## Core Studio Laws (`v5.8`)
+## Core Studio Laws (`v6.3`)
 
 1. **Gate 1 — Ask Color Mode First (Zero Exceptions):** Before rendering **any** preview sheet, kit demo, trial image, or video, ask: **Normal Full-Color** OR **B&W Chiaroscuro Ink + 1 Accent Color** (`mono_crimson` / `mono_amber` / `mono_cyan`, `1–5%` chromatic pixels, zero sepia sky washes).
 2. **Gate 2 — Show Preview Stills First:** Render keyframes of every major stage into a picker sheet via `scripts/style_gallery.py`.
@@ -35,7 +35,9 @@ A local-first, quality-gated, multi-engine **code-to-film studio skill** for reu
 8. **Audio-Locked Beat Sync & Zero-Drift Law (`v5.6`):** Never use hand-guessed `w:` weights across a narration stem; anchor every named object/year/discovery inside `clauses.json` from exact silence/WhisperX timestamps (`±1.0s`).
 9. **Character-Driven Story Staging Law (`v5.6` → `v5.8`):** Never hold bare bars/diagrams `> 12–15s` in a human story — stage **3D hero shots** with **`lib/three_kits/human_actor_3d.js`** + `openik_3d.js`, **2D hero side-view shots** with **`CharAI/dist/char.js`** (superseding boxy flat `CharRig` vests for flagship films), plus `Shutter 36` and `dynamic-article` callouts.
 10. **Visual Comprehension & Mute-Test Law (`v5.7`):** Watch every preview **with audio OFF**. Show a meaningful causal change every `2–4s`, draw every noun promised in a fact badge, pass the `360px` phone-scale check, and use cross-engine OpenIK (`openik_3d.js` + `openik_rig.py`) for articulated 3D motion ([`references/visual-comprehension-and-sync.md`](references/visual-comprehension-and-sync.md)).
-11. **Active Engine Wiring Law (`v5.8`):** Cloned repos count for **zero** unless actually imported. Before coding any flagship shot, write the 3-line **Active Engine Header** from [`references/active-engine-wiring.md`](references/active-engine-wiring.md) naming the real renderer (`Three.js` + `three_post.js` / `Blender 5.2+`), character engine (`human_actor_3d.js` / `CharAI`), and real media plates — matching the `threeJS.mp4` procedural PBR + multi-part hardware + motivated camera-cut bar.
+11. **Active Engine Wiring Law (`v5.8`):** Cloned repos count for **zero** unless actually imported. Before coding any flagship shot, write the 3-line **Active Engine Header** from [`references/active-engine-wiring.md`](references/active-engine-wiring.md) naming the real renderer (`Three.js` + `three_post.js` / `accum_post.js` / `Blender 5.2+` / `g++ cpp-3d-styles`), character engine (`human_actor_3d.js` / `CharAI`), and real media plates.
+12. **5-Minute Interactive Chunk & Critique Law (`v6.0–v6.3`):** Build `≤ 300s` `timeline_5min.json` chunks reviewed inside [`templates/review_5min_template.html`](templates/review_5min_template.html), run `check_bones.cpp` + `ROUNDS.md` (3+ harsh rounds) + fast-motion burst sheet before final encode!
+- **New `v6.1–v6.3` Guides:** [`anatomy-isometric-machines.md`](references/anatomy-isometric-machines.md) · [`cpp-3d-styles-playbook.md`](references/cpp-3d-styles-playbook.md) · [`material-styles-and-realism.md`](references/material-styles-and-realism.md) · [`android-termux-lite.md`](references/android-termux-lite.md) · [`storytelling-and-humanizer-rules.md`](references/storytelling-and-humanizer-rules.md) (v2).
 
 ---
 
